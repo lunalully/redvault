@@ -158,48 +158,95 @@ class LabManager:
             return False
         return result.returncode == 0
 
-    def _venv_bindable(self, python: str) -> str | None:
-        """Return a venv prefix that must be bound into the sandbox, if any.
+    def _sandbox_paths(self, python: str) -> list[str]:
+        """Directories (site-packages, venv prefixes) that must be bound.
 
-        Only relevant when the chosen interpreter is NOT a system one (Flask
-        exists only inside `.venv`). The prefix has to be visible inside bwrap
-        for the venv's `site-packages` to be found.
+        The sandbox only binds ``/usr``, ``/bin``, ``/lib``, ``/lib64`` and
+        ``/etc``. Flask can legitimately live somewhere else -- a virtualenv, a
+        Debian ``dist-packages`` copy, or the per-user site-packages that a
+        ``pip install --user`` creates (``~/.local/lib/pythonX.Y/site-packages``,
+        which Python loads through ``site.py`` even though it is not listed in
+        ``sys.prefix``). Each directory containing a ``flask`` package has to be
+        visible inside bwrap, otherwise the lab dies with
+        ``ModuleNotFoundError: No module named 'flask'`` while the platform
+        itself imports it fine.
         """
-        system_prefixes = ("/usr/", "/bin/", "/sbin/")
-        if python.startswith(system_prefixes):
-            return None
         try:
             result = subprocess.run(
-                [python, "-c", "import sys; print(sys.prefix)"],
+                [
+                    python,
+                    "-c",
+                    "import sys, site; print(sys.prefix); "
+                    "print(site.getusersitepackages() or '')",
+                ],
                 stdin=subprocess.DEVNULL,
                 capture_output=True,
                 text=True,
                 timeout=10,
             )
         except (OSError, subprocess.SubprocessError):
-            return None
-        prefix = result.stdout.strip()
-        if not prefix or prefix in ("/usr", "/usr/local", "/"):
-            return None
-        return prefix
+            return []
+        lines = [line.strip() for line in result.stdout.splitlines() if line.strip()]
+        if not lines:
+            return []
+        candidates: list[str] = []
+        prefix = lines[0]
+        if prefix and prefix not in ("/usr", "/usr/local", "/"):
+            # A venv exposes ``flask`` in its prefix path, so it is bound whole
+            # (resolving symlinks such as `.venv/bin/python3 -> /usr/bin/python3`).
+            candidates.append(os.path.realpath(prefix))
+        if len(lines) > 1 and lines[1]:
+            candidates.append(os.path.realpath(lines[1]))
+        binds: list[str] = []
+        for path in candidates:
+            if not path or not os.path.isdir(path):
+                continue
+            if any(path == system or path.startswith(system + "/") for system in ("/usr", "/bin", "/lib", "/lib64", "/etc")):
+                continue
+            if not os.path.isdir(os.path.join(path, "flask")):
+                continue
+            if self._bwrap_available():
+                # A binding target and its parents must exist inside the
+                # sandbox; `--ro-bind` of a missing path is a hard error.
+                try:
+                    os.makedirs(path, exist_ok=True)
+                except OSError:
+                    continue
+            if path not in binds:
+                binds.append(path)
+        return binds
+
+    def _venv_bindable(self, python: str) -> str | None:
+        """First extra path the sandbox has to bind, kept for older callers."""
+        binds = self._sandbox_paths(python)
+        return binds[0] if binds else None
 
     def _build_command(self, lab_dir: Path, state_dir: Path, env: dict) -> list[str]:
         python = self._lab_python()
+        entrypoint = str(lab_dir / "app.py")
         if not self._bwrap_available():
-            inner = [python, str(lab_dir / "app.py")]
+            inner = [python, entrypoint]
         else:
             binds = ["/usr", "/bin", "/lib", "/lib64", "/etc"]
-            venv_prefix = self._venv_bindable(python)
-            if venv_prefix and os.path.exists(venv_prefix):
-                # Bind the real venv prefix (resolving symlinks such as
-                # `.venv/bin/python3 -> /usr/bin/python3`) so a venv-only Flask
-                # installation keeps working under bwrap.
-                binds.append(venv_prefix)
+            # Package directories that live outside the default bind set (a
+            # venv prefix or the per-user site-packages created by
+            # `pip install --user`).
+            package_paths = [path for path in self._sandbox_paths(python) if os.path.isdir(path)]
+            existing = {path for path in binds if os.path.exists(path)}
+            for path in package_paths:
+                if path not in existing:
+                    binds.append(path)
+                    existing.add(path)
             args = ["bwrap"]
             for path in binds:
-                if os.path.exists(path):
-                    args += ["--ro-bind", path, path]
+                args += ["--ro-bind", path, path]
             args += [
+                "--setenv", "PYTHONPATH", "/shared",
+                # The platform sets HOME=/tmp so labs never touch the real home
+                # directory. Inside the sandbox `site` would therefore look for
+                # user packages in /tmp/.local and silently skip the bind below;
+                # point it back at the real user base, which is read-only here.
+                "--setenv", "PYTHONUSERBASE", Path.home().as_posix() + "/.local",
                 "--ro-bind", str(lab_dir), "/lab",
                 "--ro-bind", str(LABS_DIR / "_shared"), "/shared",
                 "--bind", str(state_dir), "/state",
