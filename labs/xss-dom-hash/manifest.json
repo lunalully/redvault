@@ -2,6 +2,7 @@
   "slug": "xss-dom-hash",
   "title": "Fragmento de execução",
   "codename": "MIRROR DOCS",
+  "subtitle": "Fragmento de execução",
   "summary": "O Mirror Docs renderiza o fragmento da URL com innerHTML. O servidor nunca vê o payload, então filtros server-side não importam. Faça o bot revisor abrir um fragmento malicioso.",
   "category": "xss",
   "difficulty": "easy",

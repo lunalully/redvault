@@ -2,6 +2,7 @@
   "slug": "xss-reflected-search",
   "title": "Refletido na query",
   "codename": "SCOUT SEARCH",
+  "subtitle": "Refletido na query",
   "summary": "A página de busca da Scout reflete a query em HTML sem encoding. Monte um payload de script, envie o bot de admin para a URL refletida e capture seu cookie de sessão legível.",
   "category": "xss",
   "difficulty": "easy",

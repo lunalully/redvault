@@ -2,6 +2,7 @@
   "slug": "sqli-order-by-case",
   "title": "Ordenação do catálogo Orchard",
   "codename": "ORCHARD CATALOG",
+  "subtitle": "Ordenação do catálogo Orchard",
   "summary": "Um catálogo de e-commerce interpola a coluna e a direção de ordenação no ORDER BY. Um teste CASE WHEN com subquery contra a tabela vault transforma a ordem do resultado em um oracle booleano que vaza o segredo.",
   "category": "sqli",
   "difficulty": "easy",

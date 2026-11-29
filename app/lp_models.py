@@ -157,6 +157,10 @@ class LearningActivity(Base):
     # hardware paths must say plainly when a task cannot be done without a
     # device, so nobody assumes the operator owns a scope or a probe.
     equipment: Mapped[str] = mapped_column(String(40), default="")
+    # Level override: "avancado" marks an optional deep dive inside a
+    # foundational programme, so an experienced operator can find (and skip
+    # to) the material that is not an introduction. Empty = inherit.
+    level: Mapped[str] = mapped_column(String(40), default="")
 
     unit: Mapped[LearningUnit] = relationship(back_populates="activities")
 

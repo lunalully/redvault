@@ -2,6 +2,7 @@
   "slug": "logic-negative-cart",
   "title": "Valor negativo",
   "codename": "CARTWHEEL",
+  "subtitle": "Valor negativo",
   "summary": "A Cartwheel aceita quantidades com sinal e liquida o total resultante contra uma carteira. Abuse de uma quantidade negativa para gerar crédito na loja e então compre o Vault Access Pack.",
   "category": "logic",
   "difficulty": "easy",

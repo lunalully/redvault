@@ -2,6 +2,7 @@
   "slug": "machine-nexus-commerce",
   "title": "Nexus Commerce",
   "codename": "NEXUS",
+  "subtitle": "Nexus Commerce",
   "summary": "Um alvo de comércio em múltiplos estágios: recupere um backup de migração do suporte, abuse de exportações exclusivos do suporte, obtenha um ops token e explore o console de diagnóstico para ler a flag de root.",
   "category": "chain",
   "difficulty": "hard",

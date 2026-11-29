@@ -2,6 +2,7 @@
   "slug": "client-cors-reflect",
   "title": "Qualquer origem serve",
   "codename": "SIGNAL DESK",
+  "subtitle": "Qualquer origem serve",
   "summary": "A API de conta reflete qualquer `Origin` em `Access-Control-Allow-Origin` e, ao mesmo tempo, permite credenciais. Um dashboard hostil de parceiro consegue ler o JSON autenticado, incluindo a flag.",
   "category": "client",
   "difficulty": "medium",

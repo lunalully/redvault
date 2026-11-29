@@ -2,6 +2,7 @@
   "slug": "auth-otp-bruteforce",
   "title": "Quatro dígitos",
   "codename": "OPERATOR GATE",
+  "subtitle": "Quatro dígitos",
   "summary": "Um login de operador protege um OTP fixo de quatro dígitos sem rate limit, atraso ou lockout. Enumere todo o keyspace e conclua o desafio.",
   "category": "auth",
   "difficulty": "easy",

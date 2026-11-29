@@ -2,6 +2,7 @@
   "slug": "api-batch-endpoint-auth",
   "title": "Uma verificação, muitas operações",
   "codename": "NORTHBEAM API",
+  "subtitle": "Uma verificação, muitas operações",
   "summary": "O endpoint de batch da Northbeam autoriza um request apenas pela primeira operação. Um membro pode colocar `invoices.list` primeiro e `admin.export` depois no mesmo batch e receber a exportação financeira, incluindo a flag do vault.",
   "category": "api",
   "difficulty": "medium",

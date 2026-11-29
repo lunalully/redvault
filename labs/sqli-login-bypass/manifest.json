@@ -2,6 +2,7 @@
   "slug": "sqli-login-bypass",
   "title": "A porta booleana",
   "codename": "PARSEC LOGIN",
+  "subtitle": "A porta booleana",
   "summary": "A query de login da Parsec é montada com concatenação de strings. Saia da condição do username, torne a cláusula WHERE verdadeira e caia na sessão do administrador.",
   "category": "sqli",
   "difficulty": "beginner",

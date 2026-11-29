@@ -2,6 +2,7 @@
   "slug": "machine-hr-onboarding",
   "title": "Atlas HR",
   "codename": "ATLAS HR",
+  "subtitle": "Atlas HR",
   "summary": "Um portal de integração de RH publica uma integração pack em um share público, vaza holerites de outros funcionários por uma rota de documentos desprotegida e aceita um `role` privilegiado na atualização de perfil. O conversor de documentos de RH então passa um nome de arquivo enviado para o shell.",
   "category": "chain",
   "difficulty": "medium",

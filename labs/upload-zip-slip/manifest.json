@@ -2,6 +2,7 @@
   "slug": "upload-zip-slip",
   "title": "Theme Forge",
   "codename": "THEMEFORGE",
+  "subtitle": "Theme Forge",
   "summary": "Um estúdio de pacotes de tema extrai entradas ZIP usando seus nomes no archive. Uma entrada forjada escapa do diretório de upload, sobrescreve o template do relatório e transforma um file upload em execução de template no servidor.",
   "category": "upload",
   "difficulty": "hard",

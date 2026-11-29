@@ -2,6 +2,7 @@
   "slug": "adv-http-host-header-reset",
   "title": "A região que nunca existiu",
   "codename": "MISTRAL ID",
+  "subtitle": "A região que nunca existiu",
   "summary": "A cache de borda do Mistral ID armazena a home page anônima apenas pelo path, mas a página embute links absolutos construídos a partir de um rótulo de tenant e de um header de sufixo da borda que não fazem parte da cache key. Um request redireciona o dashboard, o e-mail de recuperação e a aprovação de SSO de todos os visitantes seguintes para uma borda do atacante.",
   "category": "advanced",
   "difficulty": "hard",

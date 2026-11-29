@@ -2,6 +2,7 @@
   "slug": "auth-jwt-kid-traversal",
   "title": "Chave por nome",
   "codename": "GLACIER ID",
+  "subtitle": "Chave por nome",
   "summary": "A Glacier seleciona chaves de assinatura JWT pelo header `kid` não confiável. Escape do diretório de chaves, use um arquivo de teste público como segredo HMAC e forje um token de administrador.",
   "category": "auth",
   "difficulty": "hard",

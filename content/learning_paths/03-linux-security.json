@@ -63,35 +63,40 @@
               "kind": "theory",
               "title": "Fundamentos de Linux",
               "estimated_minutes": 20,
-              "kb_slug": "ht-linux-hardening-linux-basics"
+              "kb_slug": "ht-linux-hardening-linux-basics",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m0-u1-kb-files",
               "kind": "theory",
               "title": "Arquivos interessantes e permissões",
               "estimated_minutes": 20,
-              "kb_slug": "ht-linux-hardening-interesting-files-permissions"
+              "kb_slug": "ht-linux-hardening-interesting-files-permissions",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m0-u1-kb-links",
               "kind": "theory",
               "title": "Symlinks, hardlinks e descritores de arquivo",
               "estimated_minutes": 25,
-              "kb_slug": "ht-linux-hardening-main-system-information-filesystem-links-and-file-descriptors"
+              "kb_slug": "ht-linux-hardening-main-system-information-filesystem-links-and-file-descriptors",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m0-u1-kb-euid",
               "kind": "theory",
               "title": "euid, ruid e o bit SUID",
               "estimated_minutes": 20,
-              "kb_slug": "ht-linux-hardening-user-information-euid-ruid-suid"
+              "kb_slug": "ht-linux-hardening-user-information-euid-ruid-suid",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m0-u1-ex-model",
               "kind": "exercises",
               "title": "Exercício: provar o modelo de permissão",
               "estimated_minutes": 45,
-              "body_md": "Num container ou VM que você controla, execute e registre a saída:\n\n1. Crie dois usuários. Como o usuário A, crie `a.txt` modo `600`.\n2. Tente ler como B. Registre o erro exato do kernel.\n3. Adicione A ao grupo de B e repita com modo `640`.\n4. Crie um binário mínimo, aplique `chmod 4755` e imprima `id` — explique por que\n   o euid é `0` e o ruid não é.\n5. Crie um hard link e um symlink para o mesmo arquivo, apague o original e\n   explique por que um continua acessível e o outro não.\n\nEscreva a explicação em 1 parágrafo por item, citando uid/euid e o bit testado."
+              "body_md": "Num container ou VM que você controla, execute e registre a saída:\n\n1. Crie dois usuários. Como o usuário A, crie `a.txt` modo `600`.\n2. Tente ler como B. Registre o erro exato do kernel.\n3. Adicione A ao grupo de B e repita com modo `640`.\n4. Crie um binário mínimo, aplique `chmod 4755` e imprima `id` — explique por que\n   o euid é `0` e o ruid não é.\n5. Crie um hard link e um symlink para o mesmo arquivo, apague o original e\n   explique por que um continua acessível e o outro não.\n\nEscreva a explicação em 1 parágrafo por item, citando uid/euid e o bit testado.",
+              "level": "fundamentos"
             }
           ]
         },
@@ -113,28 +118,32 @@
               "kind": "theory",
               "title": "Variáveis de ambiente do Linux",
               "estimated_minutes": 30,
-              "kb_slug": "ht-linux-hardening-linux-basics-linux-environment-variables"
+              "kb_slug": "ht-linux-hardening-linux-basics-linux-environment-variables",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m0-u2-kb-proc",
               "kind": "theory",
               "title": "Enumeração de processos e caminhos de serviços",
               "estimated_minutes": 35,
-              "kb_slug": "ht-linux-hardening-processes-crontab-systemd-dbus-process-enumeration-and-service-paths"
+              "kb_slug": "ht-linux-hardening-processes-crontab-systemd-dbus-process-enumeration-and-service-paths",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m0-u2-kb-cron",
               "kind": "theory",
               "title": "Cron e timers do systemd",
               "estimated_minutes": 35,
-              "kb_slug": "ht-linux-hardening-processes-crontab-systemd-dbus-cron-and-systemd-timers"
+              "kb_slug": "ht-linux-hardening-processes-crontab-systemd-dbus-cron-and-systemd-timers",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m0-u2-kb-users",
               "kind": "theory",
               "title": "Usuários, sessões e artefatos de credenciais",
               "estimated_minutes": 20,
-              "kb_slug": "ht-linux-hardening-user-information-user-and-session-triage"
+              "kb_slug": "ht-linux-hardening-user-information-user-and-session-triage",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m0-u2-assess",
@@ -169,7 +178,8 @@
                     "unit"
                   ]
                 }
-              ]
+              ],
+              "level": "fundamentos"
             }
           ]
         }
@@ -211,49 +221,56 @@
               "kind": "theory",
               "title": "Checklist de escalada de privilégios no Linux",
               "estimated_minutes": 20,
-              "kb_slug": "ht-linux-hardening-main-system-information-linux-privilege-escalation-checklist"
+              "kb_slug": "ht-linux-hardening-main-system-information-linux-privilege-escalation-checklist",
+              "level": "intermediario"
             },
             {
               "slug": "lx-m1-u1-kb-suid",
               "kind": "theory",
               "title": "SUID, SGID, ACLs e arquivos sensíveis",
               "estimated_minutes": 35,
-              "kb_slug": "ht-linux-hardening-interesting-files-permissions-suid-sgid-and-acl-triage"
+              "kb_slug": "ht-linux-hardening-interesting-files-permissions-suid-sgid-and-acl-triage",
+              "level": "intermediario"
             },
             {
               "slug": "lx-m1-u1-kb-caps",
               "kind": "theory",
               "title": "Linux Capabilities (detalhado)",
               "estimated_minutes": 45,
-              "kb_slug": "ht-linux-hardening-interesting-files-permissions-linux-capabilities"
+              "kb_slug": "ht-linux-hardening-interesting-files-permissions-linux-capabilities",
+              "level": "intermediario"
             },
             {
               "slug": "lx-m1-u1-kb-sudo",
               "kind": "theory",
               "title": "Abuso de comandos do sudo",
               "estimated_minutes": 45,
-              "kb_slug": "ht-linux-hardening-main-system-information-sudo-command-abuse"
+              "kb_slug": "ht-linux-hardening-main-system-information-sudo-command-abuse",
+              "level": "intermediario"
             },
             {
               "slug": "lx-m1-u1-kb-groups",
               "kind": "theory",
               "title": "Grupos interessantes para privesc",
               "estimated_minutes": 30,
-              "kb_slug": "ht-linux-hardening-user-information-interesting-groups-linux-pe"
+              "kb_slug": "ht-linux-hardening-user-information-interesting-groups-linux-pe",
+              "level": "intermediario"
             },
             {
               "slug": "lx-m1-u1-kb-nfs",
               "kind": "theory",
               "title": "NFS com no_root_squash",
               "estimated_minutes": 20,
-              "kb_slug": "ht-linux-hardening-interesting-files-permissions-nfs-no-root-squash-misconfiguration-pe"
+              "kb_slug": "ht-linux-hardening-interesting-files-permissions-nfs-no-root-squash-misconfiguration-pe",
+              "level": "intermediario"
             },
             {
               "slug": "lx-m1-u1-ex-enum",
               "kind": "exercises",
               "title": "Exercício: inventário de privilégio",
               "estimated_minutes": 60,
-              "body_md": "Rode a checklist num sistema de laboratório e produza uma tabela com:\n\n- binário/arquivo/permissão encontrado;\n- por que existe (qual pacote, `dpkg -S`, ou configuração);\n- se gera privilégio e por qual mecanismo (SUID, capability, sudo, grupo);\n- esforço estimado de exploração.\n\nO objetivo não é explorar. É **priorizar** com evidência. Um `find` com SUID\nnão tem o mesmo valor de um `vim` com SUID: mostre que você sabe a diferença."
+              "body_md": "Rode a checklist num sistema de laboratório e produza uma tabela com:\n\n- binário/arquivo/permissão encontrado;\n- por que existe (qual pacote, `dpkg -S`, ou configuração);\n- se gera privilégio e por qual mecanismo (SUID, capability, sudo, grupo);\n- esforço estimado de exploração.\n\nO objetivo não é explorar. É **priorizar** com evidência. Um `find` com SUID\nnão tem o mesmo valor de um `vim` com SUID: mostre que você sabe a diferença.",
+              "level": "intermediario"
             }
           ]
         },
@@ -274,14 +291,16 @@
               "kind": "theory",
               "title": "Escalada de privilégios no Linux (documento completo)",
               "estimated_minutes": 90,
-              "kb_slug": "ht-linux-hardening-linux-basics-linux-privilege-escalation"
+              "kb_slug": "ht-linux-hardening-linux-basics-linux-privilege-escalation",
+              "level": "intermediario"
             },
             {
               "slug": "lx-m1-u2-ex-linpeas",
               "kind": "exercises",
               "title": "Exercício: ler a saída do LinPEAS como investigador",
               "estimated_minutes": 45,
-              "body_md": "Execute `linpeas.sh` num alvo de laboratório e responda:\n\n1. Liste os 5 achados que o LinPEAS marcou em vermelho. Para cada um, explique\n   com suas palavras **por que** ele é um caminho de escalada.\n2. Aponte dois falsos positivos que o LinPEAS destacou mas que não dão privilégio.\n3. Rode `pspy64` por 5 minutos e registre qualquer processo que execute como\n   root a partir de um caminho gravável por usuário comum.\n\nFerramentas de enumeração listam; o operador decide. Registre a decisão."
+              "body_md": "Execute `linpeas.sh` num alvo de laboratório e responda:\n\n1. Liste os 5 achados que o LinPEAS marcou em vermelho. Para cada um, explique\n   com suas palavras **por que** ele é um caminho de escalada.\n2. Aponte dois falsos positivos que o LinPEAS destacou mas que não dão privilégio.\n3. Rode `pspy64` por 5 minutos e registre qualquer processo que execute como\n   root a partir de um caminho gravável por usuário comum.\n\nFerramentas de enumeração listam; o operador decide. Registre a decisão.",
+              "level": "intermediario"
             }
           ]
         }
@@ -324,42 +343,48 @@
               "kind": "theory",
               "title": "GTFOBins: viver do sistema com binários legítimos",
               "estimated_minutes": 25,
-              "kb_slug": "own-gtfobins-metodologia"
+              "kb_slug": "own-gtfobins-metodologia",
+              "level": "intermediario"
             },
             {
               "slug": "lx-m2-u1-kb-ldso",
               "kind": "theory",
               "title": "Exemplo de exploit de privesc via ld.so",
               "estimated_minutes": 25,
-              "kb_slug": "ht-linux-hardening-interesting-files-permissions-ld-so-conf-example"
+              "kb_slug": "ht-linux-hardening-interesting-files-permissions-ld-so-conf-example",
+              "level": "intermediario"
             },
             {
               "slug": "lx-m2-u1-kb-suidsolib",
               "kind": "theory",
               "title": "Bibliotecas compartilhadas e linker em SUID",
               "estimated_minutes": 25,
-              "kb_slug": "ht-linux-hardening-interesting-files-permissions-suid-shared-library-and-linker-abuse"
+              "kb_slug": "ht-linux-hardening-interesting-files-permissions-suid-shared-library-and-linker-abuse",
+              "level": "intermediario"
             },
             {
               "slug": "lx-m2-u1-kb-wildcards",
               "kind": "theory",
               "title": "Truques com wildcards",
               "estimated_minutes": 30,
-              "kb_slug": "ht-linux-hardening-interesting-files-permissions-wildcards-spare-tricks"
+              "kb_slug": "ht-linux-hardening-interesting-files-permissions-wildcards-spare-tricks",
+              "level": "intermediario"
             },
             {
               "slug": "lx-m2-u1-kb-lxd",
               "kind": "theory",
               "title": "Grupo lxd/lxc e escalada de privilégios",
               "estimated_minutes": 20,
-              "kb_slug": "ht-linux-hardening-user-information-interesting-groups-linux-pe-lxd-privilege-escalation"
+              "kb_slug": "ht-linux-hardening-user-information-interesting-groups-linux-pe-lxd-privilege-escalation",
+              "level": "intermediario"
             },
             {
               "slug": "lx-m2-u1-ex-suid",
               "kind": "exercises",
               "title": "Exercício: explorar um SUID e documentar",
               "estimated_minutes": 60,
-              "body_md": "Escolha um binário encontrado no inventário do módulo anterior e:\n\n1. Prove a versão e a origem do pacote (`dpkg -S`, `--version`).\n2. Execute o primitivo do GTFOBins aplicável ao contexto (SUID, sudo ou capability).\n3. Capture a saída de `id` antes e depois.\n4. Proponha a correção: remover bit, remover capability, restringir sudoers.\n\nSe o primitivo não funcionar, registre o motivo — versão, sem TTY, `secure_path`.\nFalha documentada também é resultado válido."
+              "body_md": "Escolha um binário encontrado no inventário do módulo anterior e:\n\n1. Prove a versão e a origem do pacote (`dpkg -S`, `--version`).\n2. Execute o primitivo do GTFOBins aplicável ao contexto (SUID, sudo ou capability).\n3. Capture a saída de `id` antes e depois.\n4. Proponha a correção: remover bit, remover capability, restringir sudoers.\n\nSe o primitivo não funcionar, registre o motivo — versão, sem TTY, `secure_path`.\nFalha documentada também é resultado válido.",
+              "level": "intermediario"
             }
           ]
         },
@@ -381,49 +406,56 @@
               "kind": "theory",
               "title": "Avaliação de vulnerabilidades do kernel",
               "estimated_minutes": 25,
-              "kb_slug": "ht-linux-hardening-main-system-information-kernel-vulnerability-assessment"
+              "kb_slug": "ht-linux-hardening-main-system-information-kernel-vulnerability-assessment",
+              "level": "intermediario"
             },
             {
               "slug": "lx-m2-u2-kb-kernelcve",
               "kind": "theory",
               "title": "Material sobre kernel, LPE e CVEs",
               "estimated_minutes": 20,
-              "kb_slug": "ht-linux-hardening-main-system-information-kernel-lpe-cves"
+              "kb_slug": "ht-linux-hardening-main-system-information-kernel-lpe-cves",
+              "level": "intermediario"
             },
             {
               "slug": "lx-m2-u2-kb-modprobe",
               "kind": "theory",
               "title": "Módulos do kernel e abuso do modprobe",
               "estimated_minutes": 25,
-              "kb_slug": "ht-linux-hardening-main-system-information-kernel-modules-and-modprobe"
+              "kb_slug": "ht-linux-hardening-main-system-information-kernel-modules-and-modprobe",
+              "level": "intermediario"
             },
             {
               "slug": "lx-m2-u2-kb-dbus",
               "kind": "theory",
               "title": "D-Bus: enumeração e privesc por injeção",
               "estimated_minutes": 30,
-              "kb_slug": "ht-linux-hardening-processes-crontab-systemd-dbus-d-bus-enumeration-and-command-injection-privilege-esc"
+              "kb_slug": "ht-linux-hardening-processes-crontab-systemd-dbus-d-bus-enumeration-and-command-injection-privilege-esc",
+              "level": "intermediario"
             },
             {
               "slug": "lx-m2-u2-kb-pam",
               "kind": "theory",
               "title": "PAM — Pluggable Authentication Modules",
               "estimated_minutes": 25,
-              "kb_slug": "ht-linux-hardening-software-information-pam-pluggable-authentication-modules"
+              "kb_slug": "ht-linux-hardening-software-information-pam-pluggable-authentication-modules",
+              "level": "intermediario"
             },
             {
               "slug": "lx-m2-u2-kb-write",
               "kind": "theory",
               "title": "Escrita arbitrária de arquivos como root",
               "estimated_minutes": 50,
-              "kb_slug": "ht-linux-hardening-interesting-files-permissions-write-to-root"
+              "kb_slug": "ht-linux-hardening-interesting-files-permissions-write-to-root",
+              "level": "intermediario"
             },
             {
               "slug": "lx-m2-u2-ex-kernel",
               "kind": "exercises",
               "title": "Exercício: decidir sobre exploit de kernel",
               "estimated_minutes": 60,
-              "body_md": "Com `linux-exploit-suggester.sh` num alvo de laboratório:\n\n1. Registre a versão do kernel (`uname -r`) e a distro.\n2. Liste os candidatos sugeridos e, para cada um, o critério de aplicabilidade.\n3. Descarte os que exigem pré-requisito ausente (config de compilação, módulo,\n   namespace não permitido).\n4. Justifique por escrito por que exploit de kernel é **última** opção:\n   instabilidade, perda de evidência, detectabilidade.\n\nA resposta correta costuma ser: nenhum. O exercício vale pela justificativa."
+              "body_md": "Com `linux-exploit-suggester.sh` num alvo de laboratório:\n\n1. Registre a versão do kernel (`uname -r`) e a distro.\n2. Liste os candidatos sugeridos e, para cada um, o critério de aplicabilidade.\n3. Descarte os que exigem pré-requisito ausente (config de compilação, módulo,\n   namespace não permitido).\n4. Justifique por escrito por que exploit de kernel é **última** opção:\n   instabilidade, perda de evidência, detectabilidade.\n\nA resposta correta costuma ser: nenhum. O exercício vale pela justificativa.",
+              "level": "intermediario"
             },
             {
               "slug": "lx-m2-u2-assess",
@@ -462,7 +494,8 @@
                     "perda"
                   ]
                 }
-              ]
+              ],
+              "level": "intermediario"
             }
           ]
         }
@@ -505,56 +538,64 @@
               "kind": "theory",
               "title": "Containers e Namespaces",
               "estimated_minutes": 20,
-              "kb_slug": "ht-linux-hardening-containers-namespaces"
+              "kb_slug": "ht-linux-hardening-containers-namespaces",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m3-u1-kb-sec",
               "kind": "theory",
               "title": "Segurança de Containers",
               "estimated_minutes": 40,
-              "kb_slug": "ht-linux-hardening-containers-namespaces-container-security"
+              "kb_slug": "ht-linux-hardening-containers-namespaces-container-security",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m3-u1-kb-ns",
               "kind": "theory",
               "title": "Namespaces: PID, rede, montagem e usuário",
               "estimated_minutes": 30,
-              "kb_slug": "ht-linux-hardening-containers-namespaces-container-security-protections-namespaces"
+              "kb_slug": "ht-linux-hardening-containers-namespaces-container-security-protections-namespaces",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m3-u1-kb-caps",
               "kind": "theory",
               "title": "Capabilities em containers",
               "estimated_minutes": 40,
-              "kb_slug": "ht-linux-hardening-containers-namespaces-container-security-protections-capabilities"
+              "kb_slug": "ht-linux-hardening-containers-namespaces-container-security-protections-capabilities",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m3-u1-kb-seccomp",
               "kind": "theory",
               "title": "seccomp",
               "estimated_minutes": 25,
-              "kb_slug": "ht-linux-hardening-containers-namespaces-container-security-protections-seccomp"
+              "kb_slug": "ht-linux-hardening-containers-namespaces-container-security-protections-seccomp",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m3-u1-kb-apparmor",
               "kind": "theory",
               "title": "AppArmor",
               "estimated_minutes": 30,
-              "kb_slug": "ht-linux-hardening-containers-namespaces-container-security-protections-apparmor"
+              "kb_slug": "ht-linux-hardening-containers-namespaces-container-security-protections-apparmor",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m3-u1-kb-masked",
               "kind": "theory",
               "title": "Caminhos mascarados e somente leitura",
               "estimated_minutes": 20,
-              "kb_slug": "ht-linux-hardening-containers-namespaces-container-security-protections-masked-paths"
+              "kb_slug": "ht-linux-hardening-containers-namespaces-container-security-protections-masked-paths",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m3-u1-kb-nnp",
               "kind": "theory",
               "title": "`no_new_privs`",
               "estimated_minutes": 20,
-              "kb_slug": "ht-linux-hardening-containers-namespaces-container-security-protections-no-new-privileges"
+              "kb_slug": "ht-linux-hardening-containers-namespaces-container-security-protections-no-new-privileges",
+              "level": "fundamentos"
             }
           ]
         },
@@ -576,42 +617,48 @@
               "kind": "theory",
               "title": "Escape de containers `--privileged`",
               "estimated_minutes": 25,
-              "kb_slug": "ht-linux-hardening-containers-namespaces-container-security-privileged-containers"
+              "kb_slug": "ht-linux-hardening-containers-namespaces-container-security-privileged-containers",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m3-u2-kb-mounts",
               "kind": "theory",
               "title": "Montagens sensíveis do host",
               "estimated_minutes": 40,
-              "kb_slug": "ht-linux-hardening-containers-namespaces-container-security-sensitive-host-mounts"
+              "kb_slug": "ht-linux-hardening-containers-namespaces-container-security-sensitive-host-mounts",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m3-u2-kb-api",
               "kind": "theory",
               "title": "Exposição da API do runtime e do daemon",
               "estimated_minutes": 30,
-              "kb_slug": "ht-linux-hardening-containers-namespaces-container-security-runtime-api-and-daemon-exposure"
+              "kb_slug": "ht-linux-hardening-containers-namespaces-container-security-runtime-api-and-daemon-exposure",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m3-u2-kb-runc",
               "kind": "theory",
               "title": "Escalação de privilégios do runC",
               "estimated_minutes": 15,
-              "kb_slug": "ht-linux-hardening-containers-namespaces-runc-privilege-escalation"
+              "kb_slug": "ht-linux-hardening-containers-namespaces-runc-privilege-escalation",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m3-u2-kb-ctr",
               "kind": "theory",
               "title": "Escalação de privilégios do containerd (ctr)",
               "estimated_minutes": 15,
-              "kb_slug": "ht-linux-hardening-containers-namespaces-containerd-ctr-privilege-escalation"
+              "kb_slug": "ht-linux-hardening-containers-namespaces-containerd-ctr-privilege-escalation",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m3-u2-ex-escape",
               "kind": "exercises",
               "title": "Exercício: mapa de isolamento",
               "estimated_minutes": 75,
-              "body_md": "Suba um container deliberadamente mal configurado que **você mesmo** criou\n(nunca um terceiro). Monte uma matriz:\n\n| Configuração | Que escape é possível | Por quê |\n\nCasos mínimos: `--privileged`, `-v /:/host`, socket docker montado, `--pid=host`,\n`--cap-add SYS_ADMIN`.\n\nComprove cada linha com um comando e a saída que demonstra acesso ao host.\nSe a tentativa falhou, registre qual controle bloqueou (seccomp, AppArmor, userns)."
+              "body_md": "Suba um container deliberadamente mal configurado que **você mesmo** criou\n(nunca um terceiro). Monte uma matriz:\n\n| Configuração | Que escape é possível | Por quê |\n\nCasos mínimos: `--privileged`, `-v /:/host`, socket docker montado, `--pid=host`,\n`--cap-add SYS_ADMIN`.\n\nComprove cada linha com um comando e a saída que demonstra acesso ao host.\nSe a tentativa falhou, registre qual controle bloqueou (seccomp, AppArmor, userns).",
+              "level": "fundamentos"
             }
           ]
         },
@@ -632,28 +679,32 @@
               "kind": "theory",
               "title": "Avaliação e hardening de containers",
               "estimated_minutes": 35,
-              "kb_slug": "ht-linux-hardening-containers-namespaces-container-security-assessment-and-hardening"
+              "kb_slug": "ht-linux-hardening-containers-namespaces-container-security-assessment-and-hardening",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m3-u3-kb-img",
               "kind": "theory",
               "title": "Segurança, assinatura e secrets de imagens",
               "estimated_minutes": 30,
-              "kb_slug": "ht-linux-hardening-containers-namespaces-container-security-image-security-and-secrets"
+              "kb_slug": "ht-linux-hardening-containers-namespaces-container-security-image-security-and-secrets",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m3-u3-kb-distroless",
               "kind": "theory",
               "title": "Containers distroless",
               "estimated_minutes": 30,
-              "kb_slug": "ht-linux-hardening-containers-namespaces-container-security-distroless"
+              "kb_slug": "ht-linux-hardening-containers-namespaces-container-security-distroless",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m3-u3-kb-authz",
               "kind": "theory",
               "title": "Plugins de autorização em runtime",
               "estimated_minutes": 30,
-              "kb_slug": "ht-linux-hardening-containers-namespaces-container-security-authorization-plugins"
+              "kb_slug": "ht-linux-hardening-containers-namespaces-container-security-authorization-plugins",
+              "level": "fundamentos"
             }
           ]
         }
@@ -694,49 +745,56 @@
               "kind": "theory",
               "title": "Linux pós-exploração",
               "estimated_minutes": 45,
-              "kb_slug": "ht-linux-hardening-post-exploitation"
+              "kb_slug": "ht-linux-hardening-post-exploitation",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m4-u1-kb-fileless",
               "kind": "theory",
               "title": "Execução fileless no Linux",
               "estimated_minutes": 25,
-              "kb_slug": "ht-linux-hardening-post-exploitation-linux-fileless-execution"
+              "kb_slug": "ht-linux-hardening-post-exploitation-linux-fileless-execution",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m4-u1-kb-daemons",
               "kind": "theory",
               "title": "Daemons trojanizados e reverse proxies",
               "estimated_minutes": 20,
-              "kb_slug": "ht-linux-hardening-post-exploitation-trojanized-system-daemons-and-reverse-proxies"
+              "kb_slug": "ht-linux-hardening-post-exploitation-trojanized-system-daemons-and-reverse-proxies",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m4-u1-kb-shellstart",
               "kind": "theory",
               "title": "Inicialização do shell, aliases e histórico",
               "estimated_minutes": 20,
-              "kb_slug": "ht-linux-hardening-linux-basics-shell-startup-aliases-and-history"
+              "kb_slug": "ht-linux-hardening-linux-basics-shell-startup-aliases-and-history",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m4-u1-kb-ssh",
               "kind": "theory",
               "title": "SSH agent forwarding",
               "estimated_minutes": 15,
-              "kb_slug": "ht-linux-hardening-user-information-ssh-forward-agent-exploitation"
+              "kb_slug": "ht-linux-hardening-user-information-ssh-forward-agent-exploitation",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m4-u1-kb-payloads",
               "kind": "theory",
               "title": "Payloads de execução (cron/systemd/D-Bus)",
               "estimated_minutes": 20,
-              "kb_slug": "ht-linux-hardening-processes-crontab-systemd-dbus-payloads-to-execute"
+              "kb_slug": "ht-linux-hardening-processes-crontab-systemd-dbus-payloads-to-execute",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m4-u1-ex-persist",
               "kind": "exercises",
               "title": "Exercício: persistência auditável",
               "estimated_minutes": 45,
-              "body_md": "Num container descartável, implemente **dois** mecanismos de persistência\n(por exemplo, timer systemd de usuário e entrada em `~/.bashrc`).\n\nPara cada um entregue: artefato criado, caminho, comando de verificação,\ncomando de remoção, e como um analista o encontraria (arquivo, mtime, log).\n\nDestrua o container ao final. Este exercício ensina detecção tanto quanto persistência."
+              "body_md": "Num container descartável, implemente **dois** mecanismos de persistência\n(por exemplo, timer systemd de usuário e entrada em `~/.bashrc`).\n\nPara cada um entregue: artefato criado, caminho, comando de verificação,\ncomando de remoção, e como um analista o encontraria (arquivo, mtime, log).\n\nDestrua o container ao final. Este exercício ensina detecção tanto quanto persistência.",
+              "level": "fundamentos"
             }
           ]
         },
@@ -758,35 +816,40 @@
               "kind": "theory",
               "title": "Triagem de rede local e sockets",
               "estimated_minutes": 30,
-              "kb_slug": "ht-linux-hardening-network-information-local-network-and-socket-triage"
+              "kb_slug": "ht-linux-hardening-network-information-local-network-and-socket-triage",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m4-u2-kb-egress",
               "kind": "theory",
               "title": "Captura de tráfego, firewall e egress",
               "estimated_minutes": 20,
-              "kb_slug": "ht-linux-hardening-network-information-traffic-capture-and-firewall-egress"
+              "kb_slug": "ht-linux-hardening-network-information-traffic-capture-and-firewall-egress",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m4-u2-kb-md",
               "kind": "theory",
               "title": "Metadados de instância na nuvem a partir de Linux",
               "estimated_minutes": 15,
-              "kb_slug": "ht-linux-hardening-post-exploitation-cloud-instance-metadata"
+              "kb_slug": "ht-linux-hardening-post-exploitation-cloud-instance-metadata",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m4-u2-lab-meridian",
               "kind": "lab",
               "title": "Máquina: Meridian Bank (cadeia web → host)",
               "estimated_minutes": 60,
-              "challenge_slug": "machine-meridian-bank"
+              "challenge_slug": "machine-meridian-bank",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m4-u2-project",
               "kind": "project",
               "title": "Relatório de privesc do capstone",
               "estimated_minutes": 90,
-              "body_md": "Produza o relatório técnico do **capstone** desta trilha a partir do host\ncomprometido.\n\nEstrutura obrigatória:\n\n1. Escopo e origem loopback usada.\n2. Inventário priorizado: arquivo/binário, contexto (SUID, capability, sudo,\n   cron, grupo), por que gera privilégio.\n3. Cadeia: cada elo com comando executado e saída que prova o passo.\n4. Persistência encontrada e persistência criada, com remoção comprovada.\n5. Hardening: por achado, o arquivo/configuração e a linha exata a corrigir.\n\nCritério de aceite: outro operador reproduz cada passo a partir do relatório."
+              "body_md": "Produza o relatório técnico do **capstone** desta trilha a partir do host\ncomprometido.\n\nEstrutura obrigatória:\n\n1. Escopo e origem loopback usada.\n2. Inventário priorizado: arquivo/binário, contexto (SUID, capability, sudo,\n   cron, grupo), por que gera privilégio.\n3. Cadeia: cada elo com comando executado e saída que prova o passo.\n4. Persistência encontrada e persistência criada, com remoção comprovada.\n5. Hardening: por achado, o arquivo/configuração e a linha exata a corrigir.\n\nCritério de aceite: outro operador reproduz cada passo a partir do relatório.",
+              "level": "fundamentos"
             },
             {
               "slug": "lx-m4-u2-assess",
@@ -820,7 +883,8 @@
                     "no"
                   ]
                 }
-              ]
+              ],
+              "level": "fundamentos"
             }
           ]
         }

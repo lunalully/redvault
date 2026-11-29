@@ -2,6 +2,7 @@
   "slug": "recon-backup-vault",
   "title": "A exportação esquecida",
   "codename": "PRISM ARCHIVE",
+  "subtitle": "A exportação esquecida",
   "summary": "Um arquivo público de pesquisa deixou uma exportação de manutenção descoberta. Siga a política de crawler e recupere o segredo que a exportação deveria esconder.",
   "category": "recon",
   "difficulty": "beginner",

@@ -2,6 +2,7 @@
   "slug": "access-tenant-header",
   "title": "O header de tenant",
   "codename": "LEDGERLINE",
+  "subtitle": "O header de tenant",
   "summary": "A Ledgerline limita faturas ao tenant logado, exceto quando o cliente envia um header X-Tenant-ID. Falsifique o header, abra a fatura 2 da Globex e recupere o segredo da liquidação.",
   "category": "access",
   "difficulty": "easy",

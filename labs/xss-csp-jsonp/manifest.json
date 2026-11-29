@@ -2,6 +2,7 @@
   "slug": "xss-csp-jsonp",
   "title": "Callback JSONP da Northwire",
   "codename": "NORTHWIRE",
+  "subtitle": "Callback JSONP da Northwire",
   "summary": "Um console de operações roda sob uma CSP estrita de script-src, mas confia em um endpoint JSONP de mesma origem que reflete o nome do callback. Boletins armazenados injetam uma tag script contra esse endpoint, e a expressão do callback executa na página do operador de plantão.",
   "category": "xss",
   "difficulty": "hard",

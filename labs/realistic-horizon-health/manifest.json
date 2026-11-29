@@ -2,6 +2,7 @@
   "slug": "realistic-horizon-health",
   "title": "Horizon Health",
   "codename": "HORIZON",
+  "subtitle": "Horizon Health",
   "summary": "Um engajamento de healthcare em caixa-preta: descubra um deployment bundle retido, use a API key de suporte para obter uma sessão, explore uma verificação de autorização ausente em registros de pacientes e chegue a uma ferramenta legada de admin para root.",
   "category": "chain",
   "difficulty": "hard",

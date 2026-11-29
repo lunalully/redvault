@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block title %}Desafios{% endblock %}
+{% block crumb %}Explorar / Desafios{% endblock %}
+{% block page_title %}Desafios{% endblock %}
+
+{% block content %}
+{% set active_filters = (filters.q or filters.disciplina or filters.dificuldade or filters.tipo or filters.nivel or filters.estado != "all") %}
+<section class="page-hero page-hero--catalog">
+  <div>
+    <span class="eyebrow">Aplicações reais · vulneráveis de propósito</span>
+    <h2>Escolha um alvo e comece a atacar.</h2>
+    <p>Cada card abre um laboratório isolado, com briefing, objetivos verificáveis, dicas progressivas e um debrief que ensina a corrigir a falha. Nada aqui é simulação: são aplicações Flask reais rodando na sua máquina.</p>
+  </div>
+  <div class="catalog-summary">
+    <div class="summary-stat"><strong>{{ total_count }}</strong><span>Publicados</span></div>
+    <div class="summary-stat is-done"><strong>{{ completed_count }}</strong><span>Concluídos</span></div>
+    <div class="summary-stat"><strong>{{ in_progress_count }}</strong><span>Em andamento</span></div>
+  </div>
+</section>
+
+<form class="catalog-toolbar" method="get" action="/desafios" id="filter-form" role="search">
+  <div class="catalog-search">
+    {{ m.icon("search", 16) }}
+    <input type="search" name="q" value="{{ filters.q }}" placeholder="Buscar por título, codinome, tecnologia ou tag…" aria-label="Buscar desafios">
+  </div>
+  <div class="catalog-filters">
+    <label class="catalog-select"><span class="sr-only">Disciplina</span>
+      <select name="disciplina" class="js-auto-submit">
+        <option value="">Todas as disciplinas</option>
+        {% for cat in categories %}
+        <option value="{{ cat.slug }}" {% if filters.disciplina == cat.slug %}selected{% endif %}>{{ cat.name }} ({{ category_counts.get(cat.slug, 0) }})</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="catalog-select"><span class="sr-only">Dificuldade</span>
+      <select name="dificuldade" class="js-auto-submit">
+        <option value="">Qualquer dificuldade</option>
+        {% for difficulty in difficulties %}
+        <option value="{{ difficulty }}" {% if filters.dificuldade == difficulty %}selected{% endif %}>{{ difficulty_labels[difficulty] }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="catalog-select"><span class="sr-only">Nível</span>
+      <select name="nivel" class="js-auto-submit">
+        <option value="">Qualquer nível</option>
+        {% for key, name in level_labels.items() %}
+        <option value="{{ key }}" {% if filters.nivel == key %}selected{% endif %}>{{ name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="catalog-select"><span class="sr-only">Estado</span>
+      <select name="estado" class="js-auto-submit">
+        {% for key, label in [("all", "Qualquer estado"), ("unsolved", "Não resolvidos"), ("progress", "Em andamento"), ("solved", "Resolvidos")] %}
+        <option value="{{ key }}" {% if filters.estado == key %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    {% if filters.tipo %}<input type="hidden" name="tipo" value="{{ filters.tipo }}">{% endif %}
+    <button class="btn btn-primary btn-sm" type="submit">{{ m.icon("filter", 13) }} Aplicar</button>
+  </div>
+</form>
+
+<div class="catalog-chips" role="group" aria-label="Disciplinas">
+  <a class="filter-chip {% if not filters.disciplina %}is-active{% endif %}" href="/desafios{% if filters.q or filters.dificuldade or filters.nivel or filters.estado != 'all' or filters.tipo %}?{% if filters.q %}q={{ filters.q|urlencode }}&{% endif %}{% if filters.dificuldade %}dificuldade={{ filters.dificuldade }}&{% endif %}{% if filters.nivel %}nivel={{ filters.nivel }}&{% endif %}{% if filters.estado != 'all' %}estado={{ filters.estado }}&{% endif %}{% if filters.tipo %}tipo={{ filters.tipo|urlencode }}{% endif %}{% endif %}">Todas <b>{{ total_count }}</b></a>
+  {% for cat in categories %}
+  {% if category_counts.get(cat.slug, 0) %}
+  <a class="filter-chip tone-{{ cat.slug }} {% if filters.disciplina == cat.slug %}is-active{% endif %}" href="/desafios?disciplina={{ cat.slug }}{% if filters.dificuldade %}&dificuldade={{ filters.dificuldade }}{% endif %}{% if filters.nivel %}&nivel={{ filters.nivel }}{% endif %}{% if filters.estado != 'all' %}&estado={{ filters.estado }}{% endif %}{% if filters.q %}&q={{ filters.q|urlencode }}{% endif %}" {% if filters.disciplina == cat.slug %}aria-current="true"{% endif %}>
+    {{ m.category_icon(cat.slug, 12) }} {{ cat.name }} <b>{{ category_counts.get(cat.slug, 0) }}</b>
+  </a>
+  {% endif %}
+  {% endfor %}
+</div>
+
+{% if top_tags %}
+<div class="catalog-tags" aria-label="Tags">
+  <span class="mono-label">tags</span>
+  {% for tag, count in top_tags %}
+  <a class="filter-chip filter-chip--small {% if filters.tipo == tag %}is-active{% endif %}" href="/desafios?tipo={{ tag|urlencode }}{% if filters.disciplina %}&disciplina={{ filters.disciplina }}{% endif %}{% if filters.dificuldade %}&dificuldade={{ filters.dificuldade }}{% endif %}{% if filters.estado != 'all' %}&estado={{ filters.estado }}{% endif %}">#{{ tag }}</a>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if skill_label %}
+<div class="catalog-skill">
+  {{ m.icon("brain", 14) }}
+  <span>Filtrando pela habilidade <strong>{{ skill_label }}</strong> — alvos que treinam este eixo, além do filtro de disciplina.</span>
+  <a href="/desafios">ver todo o catálogo</a>
+</div>
+{% endif %}
+
+<div class="catalog-results">
+  <span>{{ challenges|length }} resultado{{ "s" if challenges|length != 1 }}</span>
+  {% if active_filters or filters.slugs %}<a class="link-arrow" href="/desafios">Limpar filtros {{ m.icon("x", 11) }}</a>{% endif %}
+</div>
+
+{% if challenges %}
+<div class="lab-grid">
+  {% for challenge in challenges %}
+  {{ m.lab_card(challenge, progress_map.get(challenge.id), solved.get(challenge.id), False, difficulty_labels) }}
+  {% endfor %}
+</div>
+{% elif active_filters %}
+{{ m.empty_state("search", "Nenhum alvo corresponde a este filtro", "Limpe um dos filtros para trazer o ambiente de volta. Nada fica oculto por dificuldade — apenas pela sua busca atual.", "/desafios", "Limpar filtros") }}
+{% else %}
+{{ m.empty_state("target", "Nenhum desafio publicado", "Os manifests são descobertos em labs/*/manifest.json. Adicione um alvo e reinicie a plataforma.", "", "") }}
+{% endif %}
+{% endblock %}

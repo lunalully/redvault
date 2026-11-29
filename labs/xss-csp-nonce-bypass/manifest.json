@@ -2,6 +2,7 @@
   "slug": "xss-csp-nonce-bypass",
   "title": "Console de nonce",
   "codename": "NONCE",
+  "subtitle": "Console de nonce",
   "summary": "Um console de conteúdo aplica uma Content-Security-Policy estrita baseada em nonce, mas seu feed JSON legado reflete um parâmetro callback dentro de um bloco script marcado com o nonce atual. A política entrega ao atacante exatamente a execução de script que deveria impedir.",
   "category": "xss",
   "difficulty": "hard",

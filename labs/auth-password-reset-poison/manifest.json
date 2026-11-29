@@ -2,6 +2,7 @@
   "slug": "auth-password-reset-poison",
   "title": "E-mail de reset que pertence a outra pessoa",
   "codename": "VELOCITY",
+  "subtitle": "E-mail de reset que pertence a outra pessoa",
   "summary": "O Velocity ID monta links de reset de senha a partir da origem que a request alega ter, e registra o token de reset para qualquer ID de conta que quem chama nomear. Peça um reset para o admin, leia o e-mail retransmitido e entre como administrador.",
   "category": "auth",
   "difficulty": "medium",

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% import "macros.html" as m %}
 {% block title %}Máquinas{% endblock %}
-{% block crumb %}Operações / Máquinas{% endblock %}
+{% block crumb %}Explorar / Máquinas{% endblock %}
 {% block page_title %}Máquinas completas{% endblock %}
 
 {% macro machine_platform(machine) -%}
@@ -18,16 +18,16 @@
 {%- endmacro %}
 
 {% block content %}
-<section class="machine-hero">
+<section class="page-hero page-hero--machines">
   <div>
     <span class="eyebrow">Alvos completos · exploração encadeada</span>
-    <h2>Máquinas completas</h2>
-    <p>Aplicações inteiras com múltiplas trust boundaries. O reconhecimento importa. Cada máquina carrega várias flags, estado próprio e um reset que restaura as condições iniciais. Sem lista de vulnerabilidades. Sem mão na mão.</p>
+    <h2>Máquinas multietapa.</h2>
+    <p>Uma máquina é uma aplicação inteira: várias trust boundaries, três flags (usuário, API e root), estado próprio e um reset que restaura as condições iniciais. Sem lista de vulnerabilidades. Sem mão na mão.</p>
   </div>
-  <div class="machine-hero-stats">
-    <div class="machine-hero-stat"><strong>{{ machines|length }}</strong><span>Máquinas</span></div>
-    <div class="machine-hero-stat"><strong>{{ machines|selectattr("kind","equalto","realistic")|list|length }}</strong><span>Realistas</span></div>
-    <div class="machine-hero-stat"><strong>{{ machines|selectattr("kind","equalto","machine")|list|length }}</strong><span>Dedicadas</span></div>
+  <div class="catalog-summary">
+    <div class="summary-stat"><strong>{{ machines|length }}</strong><span>Máquinas</span></div>
+    <div class="summary-stat"><strong>{{ machines|selectattr("kind","equalto","realistic")|list|length }}</strong><span>Realistas</span></div>
+    <div class="summary-stat"><strong>{{ machines|selectattr("kind","equalto","machine")|list|length }}</strong><span>Dedicadas</span></div>
   </div>
 </section>
 
@@ -38,49 +38,47 @@
   {% set completed = p and p.status == "completed" %}
   {% set in_progress = p and p.status == "in_progress" and not completed %}
   {% set required = machine.flags|selectattr("required")|list %}
-  {% set found = solved.get(machine.id, [])|list %}
-  {% set required_keys = required|map(attribute="key")|list %}
-  {% set found_count = found|select("in", required_keys)|list|length %}
+  {% set found = solved.get(machine.id, []) %}
+  {% set found_count = required|selectattr("key", "in", found)|list|length %}
   {% set platform = machine_platform(machine) %}
   <article class="machine-card diff-{{ machine.difficulty }} {% if completed %}solved{% endif %}">
     <div class="machine-plate">
       <span class="os">{{ m.os_icon(machine.tech|join(" "), 14) }} {{ platform_label(platform) }}</span>
-      <span class="tag mono">{{ "Realista" if machine.kind == "realistic" else "Dedicada" }}</span>
-      <span class="host">127.0.0.1</span>
+      <span class="machine-kind">{{ "Realista" if machine.kind == "realistic" else "Dedicada" }}</span>
+      <span class="host mono">127.0.0.1</span>
     </div>
     <div class="machine-card-body">
       <div class="machine-glyph">{{ m.icon("skull" if machine.kind == "machine" else "crosshair", 26) }}</div>
       <div class="machine-main">
-        <h3><a href="/machines/{{ machine.slug }}">{{ machine.title }}</a></h3>
-        <div class="codename">{{ machine.codename or "Alvo do ambiente privado" }}</div>
+        <div class="machine-codename">{{ machine.codename or "ALVO PRIVADO" }}</div>
+        <h3><a href="/lab/{{ machine.slug }}">{{ machine.subtitle or machine.title }}</a></h3>
         <p class="machine-desc">{{ machine.summary }}</p>
         <div class="meta-row">
           {{ m.difficulty_badge(machine.difficulty, difficulty_labels[machine.difficulty]) }}
-          <span class="tag">{{ machine.xp }} XP</span>
-          {% if machine.category %}<span class="tag">{{ machine.category.name }}</span>{% endif %}
+          <span class="machine-chip">{{ machine.xp }} XP</span>
+          {% if machine.category %}<span class="machine-chip">{{ machine.category.name }}</span>{% endif %}
         </div>
         <div class="machine-flags-row">
           <span class="flag-pips" aria-label="{{ found_count }} de {{ required|length }} flags">
             {% for flag in required %}
-            <i class="{{ 'done' if flag.key in found else '' }}" title="{{ flag.label }}">{{ m.icon("flag", 11) }}</i>
+            <i class="{{ 'done' if flag.key in found else '' }}" title="{{ flag.label }}">{{ m.icon("flag", 11) }}<span class="sr-only">{{ flag.label }}: {{ "obtida" if flag.key in found else "pendente" }}</span></i>
             {% endfor %}
           </span>
-          <span class="flag-count">{{ found_count }}/{{ required|length }} flags</span>
-          <a class="cc-open link-arrow" href="/lab/{{ machine.slug }}" title="Abrir o laboratório desta máquina" aria-label="Abrir laboratório de {{ machine.title }}">{{ m.icon("external", 13) }}</a>
+          <span class="machine-flags-count">{{ found_count }}/{{ required|length }} flags</span>
         </div>
       </div>
     </div>
     <div class="machine-card-foot">
       <div class="machine-stats">
         <span>{{ m.icon("clock", 11) }} {{ machine.estimated_minutes }} min</span>
-        <span>{{ m.icon("cpu", 11) }} {{ machine.tech[:2]|join(" · ") }}</span>
+        <span>{{ m.icon("cpu", 11) }} {{ (machine.tech or [])[:2]|join(" · ") }}</span>
       </div>
       {% if completed %}
-      <span class="root-badge">{{ m.icon("unlock", 12) }} Root</span>
+      <span class="machine-root">{{ m.icon("unlock", 12) }} root conquistado</span>
       {% elif in_progress %}
-      <span class="badge badge--warning">{{ m.icon("crosshair", 11) }} Em ataque</span>
+      <a class="btn btn-sm btn-primary" href="/lab/{{ machine.slug }}">{{ m.icon("play", 11) }} Retomar</a>
       {% else %}
-      <a class="link-arrow" href="/machines/{{ machine.slug }}">Dossiê {{ m.icon("arrow-right", 12) }}</a>
+      <a class="btn btn-sm" href="/lab/{{ machine.slug }}">Abrir máquina {{ m.icon("arrow-right", 12) }}</a>
       {% endif %}
     </div>
   </article>
@@ -90,10 +88,9 @@
 {{ m.empty_state("skull", "Nenhuma máquina provisionada", "Os manifests são descobertos em labs/*/manifest.json. Adicione um alvo multi-serviço e reinicie a plataforma.", "", "") }}
 {% endif %}
 
-<section class="section">
-  <div class="env-note">
-    {{ m.icon("shield", 16) }}
-    <span><strong>Regras de engajamento:</strong> as máquinas rodam apenas em loopback, dentro de um sandbox restrito, com dados sintéticos e sem alvos de rede externos. Use o controle de reset quando o estado ficar sujo entre tentativas. Toda flag é validada server-side.</span>
-  </div>
+<section class="machine-note">
+  {{ m.icon("shield", 16) }}
+  <p><strong>Regras de engajamento:</strong> as máquinas rodam apenas em loopback, dentro de um sandbox restrito, com dados sintéticos e sem alvos de rede externos. Use o reset no ambiente quando o estado ficar sujo entre tentativas. Todas as flags são validadas no servidor.</p>
+  <a class="btn btn-sm" href="/ambientes">Gerenciar ambientes</a>
 </section>
 {% endblock %}

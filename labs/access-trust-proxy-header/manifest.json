@@ -2,6 +2,7 @@
   "slug": "access-trust-proxy-header",
   "title": "A rede do escritório é o que você disser",
   "codename": "OPSGRID",
+  "subtitle": "A rede do escritório é o que você disser",
   "summary": "O console de admin da Opsgrid fica aberto para requests vindas dos ranges internos 10/8 (e outros privados), decidido pelo valor mais à esquerda de X-Forwarded-For enviado pelo cliente. Entre como o engenheiro de plantão e adicione o header você mesmo.",
   "category": "access",
   "difficulty": "medium",

@@ -2,6 +2,7 @@
   "slug": "xss-dom-clobber",
   "title": "Mesa de clobbering",
   "codename": "CLOBBER",
+  "subtitle": "Mesa de clobbering",
   "summary": "Um dashboard de parceiros hidrata window.store a partir do fragmento da URL e depois lê a configuração de globals que elementos nomeados podem sombrear. A combinação de DOM clobbering com um sink de nota refletido transforma uma injeção de markup aparentemente inerte em roubo de sessão.",
   "category": "xss",
   "difficulty": "hard",

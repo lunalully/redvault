@@ -2,6 +2,7 @@
   "slug": "server-blind-cmdi",
   "title": "Resolver silencioso",
   "codename": "PULSEGRID",
+  "subtitle": "Resolver silencioso",
   "summary": "O Pulsegrid enfileira verificações de host através de um shell, mas apenas confirma o pedido. Não há saída de comando na resposta, então a injeção precisa enviar sua evidência para um coletor.",
   "category": "server",
   "difficulty": "medium",

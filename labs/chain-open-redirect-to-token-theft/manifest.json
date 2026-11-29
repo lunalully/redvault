@@ -2,6 +2,7 @@
   "slug": "chain-open-redirect-to-token-theft",
   "title": "O registro de redirects",
   "codename": "WAYPOINT SSO",
+  "subtitle": "O registro de redirects",
   "summary": "O login no estilo OAuth do Waypoint armazena redirect URIs sem verificar seu host, então um authorization code pode ser entregue a uma página do atacante. O bearer token que vem em seguida vaza para o log de referrer, e um endpoint interno de captura o troca silenciosamente pelo segredo protegido.",
   "category": "chain",
   "difficulty": "hard",

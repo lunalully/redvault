@@ -2,6 +2,7 @@
   "slug": "auth-reset-host",
   "title": "O host confiável",
   "codename": "MERIDIAN ID",
+  "subtitle": "O host confiável",
   "summary": "A recuperação de senha da Meridian monta a URL de reset a partir de um header de forwarding não confiável. Envenene o link de reset, recupere o token do coletor de e-mail e assuma a conta do administrador.",
   "category": "auth",
   "difficulty": "easy",

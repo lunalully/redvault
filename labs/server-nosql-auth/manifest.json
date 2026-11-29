@@ -2,6 +2,7 @@
   "slug": "server-nosql-auth",
   "title": "O operador na query",
   "codename": "SENTRY DOCS",
+  "subtitle": "O operador na query",
   "summary": "O Sentry Docs autentica operadores comparando credenciais JSON contra um document store. O matcher suporta operadores de query, incluindo os que permitem que um valor enviado descreva uma condição em vez de um segredo.",
   "category": "server",
   "difficulty": "medium",

@@ -2,6 +2,7 @@
   "slug": "sqli-union-catalog",
   "title": "Três colunas até o cofre",
   "codename": "KITE CATALOG",
+  "subtitle": "Três colunas até o cofre",
   "summary": "A busca de produtos da Kite retorna linhas de uma query SQL crua. Determine o formato das colunas, use UNION SELECT para fundir a tabela vault oculta no resultado e extraia o segredo.",
   "category": "sqli",
   "difficulty": "easy",

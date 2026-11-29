@@ -2,6 +2,7 @@
   "slug": "xss-blind-support",
   "title": "Fila da mesa noturna",
   "codename": "NIGHTFALL",
+  "subtitle": "Fila da mesa noturna",
   "summary": "Tickets de suporte são armazenados sem tratamento e renderizados em uma fila administrativa interna que o bot da mesa noturna abre com um cookie privilegiado. Você nunca vê a página de admin; você só vê o que retorna ao seu collector.",
   "category": "xss",
   "difficulty": "hard",

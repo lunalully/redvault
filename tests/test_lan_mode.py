@@ -89,8 +89,8 @@ def test_lab_binds_to_the_configured_interface(client):
 
 def test_lab_page_advertises_lan_address(client):
     page = client.get("/lab/access-idor-invoices").text
-    assert "aceita conexões da sua rede local" in page
-    assert "lab-lan-note" in page
+    assert "aceita conexões da rede local" in page
+    assert "room-lifetime" in page
 
 def test_default_mode_keeps_the_range_on_loopback():
     """Without the opt-in, the port must not answer on the LAN address."""

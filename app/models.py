@@ -79,6 +79,10 @@ class Challenge(Base):
     slug: Mapped[str] = mapped_column(String(80), unique=True, index=True)
     kind: Mapped[str] = mapped_column(String(20), default="challenge", index=True)  # challenge|machine|realistic
     title: Mapped[str] = mapped_column(String(160))
+    # Technical subtitle shown under the codename (e.g. "O livro de visitas se
+    # lembra"). The manifest keeps both; older databases are migrated by the
+    # content seed.
+    subtitle: Mapped[str] = mapped_column(String(160), default="")
     codename: Mapped[str] = mapped_column(String(80), default="")
     summary: Mapped[str] = mapped_column(Text)
     category_id: Mapped[int | None] = mapped_column(ForeignKey("categories.id"), index=True)
@@ -288,6 +292,9 @@ class Path(Base):
     estimated_hours: Mapped[int] = mapped_column(Integer, default=8)
     icon: Mapped[str] = mapped_column(String(40), default="route")
     prerequisites: Mapped[list] = mapped_column(JSON, default=list)
+    # Trilhas de laboratório servem a um ou dois níveis de experiência;
+    # ``levels`` vive no manifesto (content/paths.json), não no banco.
+    levels: Mapped[list] = mapped_column(JSON, default=list)
     sort_order: Mapped[int] = mapped_column(Integer, default=0)
 
     items: Mapped[list["PathChallenge"]] = relationship(back_populates="path", cascade="all, delete-orphan", order_by="PathChallenge.position")

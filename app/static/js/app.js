@@ -125,6 +125,7 @@
     paletteItems = [];
   }
   $("#search-trigger")?.addEventListener("click", openPalette);
+$("#nav-search")?.addEventListener("click", openPalette);
   backdrop?.addEventListener("click", (event) => { if (event.target === backdrop) closePalette(); });
   document.addEventListener("keydown", (event) => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
@@ -143,17 +144,21 @@
       div.textContent = label;
       paletteResults.appendChild(div);
     };
-    if (data.challenges?.length) {
-      addGroup("ALVOS");
-      data.challenges.forEach((item) => {
+    const addItems = (label, items, sub) => {
+      if (!items?.length) return;
+      addGroup(label);
+      items.forEach((item) => {
         const a = document.createElement("a");
         a.className = "palette-item";
         a.href = item.url;
-        a.innerHTML = `<span>${escapeHTML(item.title)}</span><small>${escapeHTML(item.category)} · ${escapeHTML(difficultyLabel(item.difficulty))}</small>`;
+        a.innerHTML = `<span>${escapeHTML(item.title)}</span><small>${escapeHTML(sub(item))}</small>`;
         paletteResults.appendChild(a);
         paletteItems.push(a);
       });
-    }
+    };
+    addItems("TRILHAS E PROGRAMAS", data.tracks, (item) => item.category);
+    addItems("DESAFIOS", data.challenges, (item) => `${item.category} · ${difficultyLabel(item.difficulty)}`);
+    addItems("MÁQUINAS", data.machines, (item) => `${item.category} · ${difficultyLabel(item.difficulty)}`);
     if (data.articles?.length) {
       addGroup("ACADEMIA");
       data.articles.forEach((item) => {
@@ -367,6 +372,15 @@
     }
     if (url) url.textContent = active ? data.url : "não está rodando";
     if (open) { open.hidden = !active; open.href = active ? data.url : "#"; }
+    // The room page has a second copy of the URL, the activity dot and the port.
+    const roomUrl = $("#lab-url-text");
+    if (roomUrl) roomUrl.textContent = active ? data.url : "o alvo ainda não está rodando";
+    $$(".room-live").forEach((badge) => {
+      badge.classList.toggle("is-live", active);
+      badge.innerHTML = `<span class="status-dot"></span>${active ? "no ar" : "parado"}`;
+    });
+    const sidePort = $("#lab-port-side");
+    if (sidePort) sidePort.textContent = active ? String(data.port) : "—";
     if (start) start.hidden = active;
     if (stop) stop.hidden = !active;
     if (reset) reset.hidden = !active;
@@ -426,6 +440,14 @@
     }
   }
 
+  // The "Explore" step and the sidebar both carry the same controls; every
+  // lab button on the page drives the same action.
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest?.("[data-lab-action]");
+    if (!button) return;
+    event.preventDefault();
+    labAction(button.dataset.labAction);
+  });
   $$(".js-lab-start").forEach((button) => button.addEventListener("click", () => labAction("start")));
   $$(".js-lab-stop").forEach((button) => button.addEventListener("click", () => labAction("stop")));
   $$(".js-lab-reset").forEach((button) => button.addEventListener("click", () => labAction("reset")));

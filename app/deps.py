@@ -10,7 +10,7 @@ from fastapi import Depends, Request
 from markupsafe import Markup
 from sqlalchemy.orm import Session
 
-from .config import CATEGORY_META, DIFFICULTIES, DIFFICULTY_LABELS, level_for_xp
+from .config import CATEGORY_META, DIFFICULTIES, DIFFICULTY_LABELS, LEVEL_CALLSIGNS, level_for_xp
 from .database import SessionLocal
 from .lab_manager import lab_manager
 from .models import AuthSession, User
@@ -82,18 +82,21 @@ def time_ago(value: datetime | None) -> str:
 def common_context(request: Request, db: Session, user: User | None, active: str) -> dict:
     session = None
     csrf = ""
-    sidebar = {"xp": 0, "level": 1, "title": "Initiate", "percent": 0}
+    sidebar = {"xp": 0, "level": 1, "title": "Iniciado", "percent": 0, "callsign": "IDENT", "accent": "red"}
     if user:
         session = local_session(db, request)
         csrf = session.csrf_token
         xp = xp_total(db, user.id)
         level, title, floor, next_floor, _ = level_for_xp(xp)
         span = max(1, next_floor - floor) if next_floor > floor else 1
+        callsign, accent = LEVEL_CALLSIGNS.get(level, LEVEL_CALLSIGNS[1])
         sidebar = {
             "xp": xp,
             "level": level,
             "title": title,
             "percent": min(100, round((xp - floor) / span * 100)) if next_floor > floor else 100,
+            "callsign": callsign,
+            "accent": accent,
         }
     return {
         "request": request,

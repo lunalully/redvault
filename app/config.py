@@ -72,6 +72,19 @@ LEVELS = [
     (22000, "Lenda", "O vault lembra."),
 ]
 
+# Cosmetic "call sign" unlocked by level: a purely visual label next to the
+# operator name, never a gameplay reward.
+LEVEL_CALLSIGNS = {
+    1: ("IDENT", "Identidade recém-criada"),
+    2: ("PROBE", "Primeiras explorações"),
+    3: ("TRACE", "Rastreio de superfície"),
+    4: ("BREACH", "Fronteiras cruzadas"),
+    5: ("CHAIN", "Cadeias encadeadas"),
+    6: ("GHOST", "Operação sem rastro"),
+    7: ("VECTOR", "Vetor confiável"),
+    8: ("VAULT", "Guardia do vault"),
+}
+
 CATEGORY_META = {
     "recon": ("Recon & Discovery", "Mapeie o desconhecido e encontre o que não deveria estar exposto.", "radar"),
     "auth": ("Autenticação", "Quebre identidade, sessões e fluxos de recuperação.", "key"),

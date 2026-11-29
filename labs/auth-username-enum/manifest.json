@@ -2,6 +2,7 @@
   "slug": "auth-username-enum",
   "title": "A mesa de identidade",
   "codename": "NORTHSTAR SSO",
+  "subtitle": "A mesa de identidade",
   "summary": "O formulário de login da Northstar se comporta diferente para contas existentes e inexistentes. Enumere o administrador, recupere a credencial fraca e chegue ao console privilegiado.",
   "category": "auth",
   "difficulty": "beginner",

@@ -1,84 +1,200 @@
 {% extends "lab_base.html" if lab_mode else "base.html" %}
 {% import "macros.html" as m %}
-{% block title %}{{ challenge.title }}{% endblock %}
+{% block title %}{{ display_name }}{% endblock %}
 {% block crumb %}{{ "Máquina" if challenge.kind != "challenge" else "Desafio" }} / {{ challenge.category.name if challenge.category else "Geral" }}{% endblock %}
-{% block page_title %}{{ challenge.title }}{% endblock %}
+{% block page_title %}{{ display_name }}{% endblock %}
 {% block body_attrs %}data-challenge-slug="{{ challenge.slug }}"{% endblock %}
 
 {% block content %}
 {% set kind_label = {"machine": "Máquina", "realistic": "Realista"}.get(challenge.kind, "Desafio") %}
-<a class="detail-back" href="/{{ 'machines' if challenge.kind != 'challenge' else 'challenges' }}">
+{% set required = challenge.flags|selectattr("required")|list %}
+{% set found = challenge.flags|selectattr("key", "in", solved_flags)|selectattr("required")|list|length %}
+{% set display_name = (challenge.codename ~ " · " ~ challenge.subtitle) if challenge.codename and challenge.subtitle else (challenge.codename or challenge.title) %}
+{% set level_key = {"beginner": "new-recruit", "easy": "field-operator", "medium": "field-operator", "hard": "specialist", "insane": "elite-operator"}.get(challenge.difficulty, "field-operator") %}
+{% set flags_ok = found == required|length %}
+{% set debrief_unlocked = completed or progress.solution_unlocked %}
+<a class="detail-back" href="/{{ 'machines' if challenge.kind != 'challenge' else 'desafios' }}">
   {{ m.icon("arrow-left", 13) }} Voltar para {{ "máquinas" if challenge.kind != "challenge" else "desafios" }}
 </a>
 
-<section class="detail-hero tone-{{ challenge.category.slug if challenge.category else 'server' }}">
-  <div class="detail-top">
-    {{ m.difficulty_badge(challenge.difficulty, difficulty_labels[challenge.difficulty]) }}
-    <span class="cat-chip">{{ m.category_icon(challenge.category.slug, 12) if challenge.category else m.icon("target", 12) }} {{ challenge.category.name if challenge.category else "Geral" }}</span>
-    <span class="tag">{{ kind_label }}</span>
-    {% if completed %}<span class="badge badge--success">{{ m.icon("check-circle", 11) }} Concluído</span>{% endif %}
-    {% if kb_doc %}
-    <a class="tag kb-doc-tag" href="/kb/d/{{ kb_doc.slug }}" title="Ler a documentação desta técnica">
-      {{ m.icon("book", 11) }} estudar a técnica
-    </a>
-    {% endif %}
-    {% if not lab_mode %}
-    <a class="btn btn-ghost btn-sm" style="margin-left:auto" href="/lab/{{ challenge.slug }}" title="Abrir em página dedicada">
-      {{ m.icon("external", 12) }} Página do laboratório
-    </a>
-    {% endif %}
+<section class="room-hero tone-{{ challenge.category.slug if challenge.category else 'server' }}">
+  <div class="room-hero-main">
+    <div class="room-badges">
+      {{ m.difficulty_badge(challenge.difficulty, difficulty_labels[challenge.difficulty]) }}
+      <span class="room-cat">{{ m.category_icon(challenge.category.slug, 12) if challenge.category else m.icon("target", 12) }} {{ challenge.category.name if challenge.category else "Geral" }}</span>
+      <span class="room-kind">{{ kind_label }}</span>
+      {% if completed %}<span class="badge badge--success">{{ m.icon("check-circle", 11) }} Concluído</span>{% endif %}
+      {% if kb_doc %}<a class="room-link" href="/kb/d/{{ kb_doc.slug }}">{{ m.icon("book", 11) }} Estudar a técnica</a>{% endif %}
+      {% if not lab_mode %}<a class="room-link" href="/lab/{{ challenge.slug }}">{{ m.icon("external", 12) }} Página do laboratório</a>{% endif %}
+    </div>
+    {% if challenge.codename %}<div class="room-codename">{{ challenge.codename }}</div>{% endif %}
+    <h2>{{ challenge.title }}</h2>
+    <p class="room-subtitle">{{ challenge.summary }}</p>
+    <div class="room-tech">
+      {% for tech in challenge.tech %}<span class="tech-chip">{{ tech }}</span>{% endfor %}
+      {% for tag in challenge.tags[:5] %}<span class="tech-chip">#{{ tag }}</span>{% endfor %}
+    </div>
   </div>
-  <div class="codename">alvo // {{ challenge.slug }}{% if challenge.codename %} · {{ challenge.codename }}{% endif %}</div>
-  <h2>{{ challenge.title }}</h2>
-  <p class="detail-summary">{{ challenge.summary }}</p>
-  <div class="tech-row">
-    {% for tech in challenge.tech %}<span class="tech-chip">{{ tech }}</span>{% endfor %}
-    {% for tag in challenge.tags %}<span class="tech-chip">#{{ tag }}</span>{% endfor %}
-  </div>
-  <div class="detail-hero-meta">
-    <div class="hero-meta-item"><span>Recompensa</span><strong>{{ challenge.xp }} XP</strong></div>
-    <div class="hero-meta-item"><span>Estimativa</span><strong>{{ challenge.estimated_minutes }} min</strong></div>
-    <div class="hero-meta-item"><span>Flags</span><strong><span id="solved-count">{{ solved_flags|length }}</span>/{{ challenge.flags|length }}</strong></div>
-    <div class="hero-meta-item"><span>Tempo no alvo</span><strong id="time-spent">{{ duration(progress.time_spent_seconds) }}</strong></div>
-    <div class="hero-meta-item"><span>Hints</span><strong><span id="hints-used">{{ progress.hints_used }}</span>/{{ challenge.hints|length }}</strong></div>
-    {% if completed %}<div class="hero-meta-item"><span>XP concedido</span><strong class="green">+{{ progress.xp_awarded }}</strong></div>{% endif %}
-  </div>
+  <aside class="room-summary" aria-label="Resumo do alvo">
+    <div class="room-progress">
+      <div class="room-progress-ring">
+        {{ m.progress_ring((found / (required|length or 1) * 100)|round|int, 92) }}
+      </div>
+      <div>
+        <strong>{{ found }}/{{ required|length }} flags</strong>
+        <small>{{ "concluído" if completed else ("em andamento" if progress.hints_used or progress.time_spent_seconds or found else "não iniciado") }}</small>
+      </div>
+    </div>
+    <dl class="room-facts">
+      <div><dt>Recompensa</dt><dd>{{ challenge.xp }} XP</dd></div>
+      <div><dt>Estimativa</dt><dd>{{ challenge.estimated_minutes }} min</dd></div>
+      <div><dt>Hints</dt><dd><span id="hints-used">{{ progress.hints_used }}</span>/{{ challenge.hints|length }}</dd></div>
+      <div><dt>Tempo no alvo</dt><dd id="time-spent">{{ duration(progress.time_spent_seconds) }}</dd></div>
+      {% if completed %}<div><dt>XP concedido</dt><dd class="green">+{{ progress.xp_awarded }}</dd></div>{% endif %}
+    </dl>
+  </aside>
 </section>
 
+<nav class="room-steps" aria-label="Etapas do laboratório">
+  <a href="#etapa-briefing"><b class="room-step-num">1</b>{{ m.icon("file", 12) }} <span>Briefing</span></a>
+  <a href="#etapa-learn"><b class="room-step-num">2</b>{{ m.icon("book", 12) }} <span>Entenda</span></a>
+  <a href="#etapa-explore"><b class="room-step-num">3</b>{{ m.icon("terminal", 12) }} <span>Explore</span></a>
+  <a href="#etapa-execute"><b class="room-step-num">4</b>{{ m.icon("flag", 12) }} <span>Execute</span></a>
+  <a href="#etapa-hints"><b class="room-step-num">5</b>{{ m.icon("unlock", 12) }} <span>Hints</span></a>
+  <a href="#etapa-validate"><b class="room-step-num">6</b>{{ m.icon("check-circle", 12) }} <span>Valide</span>{% if completed %}<i class="done"></i>{% endif %}</a>
+  <a href="#etapa-debrief"><b class="room-step-num">7</b>{{ m.icon("brain", 12) }} <span>Debrief</span>{% if debrief_unlocked %}<i class="done"></i>{% endif %}</a>
+</nav>
+
 {% if completed %}
-<div class="flash flash-ok" style="margin-top:var(--space-4)">
+<div class="flash flash-ok room-flash">
   {{ m.icon("check-circle", 16) }}
-  <span><strong>Alvo concluído.</strong> Todas as flags obrigatórias foram aceitas{% if progress.completed_without_hints %} sem um único hint{% endif %}. Volte ao lab se quiser reproduzir a cadeia ou testar a hipótese de mitigação.</span>
+  <span><strong>Alvo concluído.</strong> Todas as flags obrigatórias foram aceitas{% if progress.completed_without_hints %} sem um único hint{% endif %}. Leia o debrief abaixo e reproduza a cadeia se quiser consolidar o aprendizado.</span>
 </div>
 {% endif %}
 
-<div class="detail-grid">
-  <div class="detail-main">
-    <section class="detail-panel">
-      <div class="detail-panel-head">
-        <h3>{{ m.icon("terminal", 15) }} Briefing</h3>
-        <span class="mono-label">leia primeiro</span>
-      </div>
-      <div class="detail-panel-body prose">
+<div class="room-layout">
+  <div class="room-main">
+    <section class="room-panel" id="etapa-briefing">
+      <header class="room-panel-head">
+        <span class="room-step">01</span>
+        <div><h3>Briefing</h3><p>Contexto e objetivo do engajamento.</p></div>
+      </header>
+      <div class="room-panel-body prose">
         {{ md(challenge.story_md) }}
         {% if challenge.objective_md %}
-        <h3 class="panel-subhead">Objetivo</h3>
-        {{ md(challenge.objective_md) }}
+        <div class="room-callout room-callout--objective">
+          <span class="room-callout-label">{{ m.icon("target", 12) }} Objetivo</span>
+          {{ md(challenge.objective_md) }}
+        </div>
         {% endif %}
         {% if challenge.rules_md %}
-        <h3 class="panel-subhead">Regras de engajamento</h3>
-        {{ md(challenge.rules_md) }}
+        <div class="room-callout room-callout--rules">
+          <span class="room-callout-label">{{ m.icon("shield", 12) }} Regras de engajamento</span>
+          {{ md(challenge.rules_md) }}
+        </div>
         {% endif %}
+        <div class="room-objectives">
+          <span class="mono-label">Objetivos verificáveis</span>
+          <ul class="room-objective-list">
+            {% for flag in challenge.flags %}
+            {% set is_solved = flag.key in solved_flags %}
+            <li class="{{ 'is-done' if is_solved else '' }}">
+              {{ m.icon("check-circle" if is_solved else "flag", 13) }}
+              <span>{{ flag.label }}</span>
+              {% if flag.requires_objective and not is_solved %}<span class="room-requires">requer exploit registrado no alvo</span>{% endif %}
+              {% if not flag.required %}<span class="room-optional">opcional</span>{% endif %}
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
       </div>
     </section>
 
-    <section class="detail-panel" id="hints">
-      <div class="detail-panel-head">
-        <h3>{{ m.icon("unlock", 15) }} Hints progressivos</h3>
-        <span class="mono-label" id="hint-total" data-total="{{ challenge.hints|length }}">{{ challenge.hints|length }} níveis · <span id="hint-penalty">{{ "-" ~ progress.hint_penalty ~ " XP" if progress.hint_penalty else "sem penalidade ainda" }}</span></span>
+    <section class="room-panel" id="etapa-learn">
+      <header class="room-panel-head">
+        <span class="room-step">02</span>
+        <div><h3>Entenda antes de atacar</h3><p>Conceito, mecânica e onde olhar.</p></div>
+        <button class="room-collapse" type="button" data-toggle="learn-body" aria-expanded="true" aria-controls="learn-body">Expandir</button>
+      </header>
+      <div class="room-panel-body" id="learn-body">
+        <div class="learn-grid">
+          <div class="learn-card">
+            <h4>{{ m.icon("brain", 14) }} Conceito</h4>
+            <p>{{ challenge.category.description if challenge.category else "Entenda a classe de falha antes de tentar explorá-la." }}</p>
+            <div class="room-tech">
+              {% for tech in challenge.tech %}<span class="tech-chip">{{ tech }}</span>{% endfor %}
+            </div>
+          </div>
+          <div class="learn-card">
+            <h4>{{ m.icon("crosshair", 14) }} Estratégia</h4>
+            <p>Comece pelo que o alvo mostra: telas, links, parâmetros e respostas. Cada hint deste alvo sugere uma pergunta de investigação, não a resposta.</p>
+            <ol class="learn-steps">
+              <li>Mapeie as rotas e os parâmetros que mudam o comportamento.</li>
+              <li>Registre a requisição que você acha que está errada.</li>
+              <li>Teste uma variação por vez e observe a resposta.</li>
+            </ol>
+          </div>
+          <div class="learn-card">
+            <h4>{{ m.icon("layers", 14) }} Pré-requisitos</h4>
+            <p>Este alvo é de nível <strong>{{ difficulty_labels[challenge.difficulty]|lower }}</strong> e estimado em {{ challenge.estimated_minutes }} minutos.</p>
+            {% if kb_doc %}<a class="btn btn-sm" href="/kb/d/{{ kb_doc.slug }}">{{ m.icon("book", 12) }} Ler a documentação da técnica</a>{% endif %}
+          </div>
+        </div>
       </div>
-      <div class="detail-panel-body">
-        <p class="t-sm" style="margin-bottom:var(--space-3)">Os hints são desbloqueados individualmente. Cada um custa XP deste alvo e fica registrado no seu histórico. Nada é revelado até você pedir.</p>
+    </section>
+
+    <section class="room-panel" id="etapa-explore">
+      <header class="room-panel-head">
+        <span class="room-step">03</span>
+        <div><h3>Explore o alvo</h3><p>Inicie o ambiente e abra o alvo numa nova aba.</p></div>
+        <span class="room-live {% if lab %}is-live{% endif %}"><span class="status-dot"></span>{{ "no ar" if lab else "parado" }}</span>
+      </header>
+      <div class="room-panel-body">
+        <div class="room-explore">
+          <div class="room-explore-main">
+            <div class="room-url">
+              {{ m.icon("external", 12) }}
+              <span id="lab-url-text">{{ lab_url or "o alvo ainda não está rodando" }}</span>
+              {% if lab %}<button class="icon-btn" type="button" data-copy="{{ lab_url }}" title="Copiar URL" aria-label="Copiar URL do alvo">{{ m.icon("copy", 13) }}</button>{% endif %}
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-primary js-lab-open" href="{{ lab_url or '#' }}" target="_blank" rel="noopener" {% if not lab %}hidden{% endif %}>{{ m.icon("external", 13) }} Abrir alvo</a>
+              <button class="btn {% if not lab %}btn-primary{% endif %} js-lab-start" type="button" data-lab-action="start" {% if lab %}hidden{% endif %}>{{ m.icon("play", 12) }} Iniciar ambiente</button>
+              <button class="btn btn-ghost js-lab-reset" type="button" data-lab-action="reset" {% if not lab %}hidden{% endif %}>{{ m.icon("refresh", 12) }} Reset</button>
+              <button class="btn btn-ghost js-lab-stop" type="button" data-lab-action="stop" {% if not lab %}hidden{% endif %}>{{ m.icon("stop", 12) }} Parar</button>
+            </div>
+            <p class="room-lifetime">{{ m.icon("clock", 12) }} Desligamento automático em {{ lab_idle_minutes }} min sem tráfego ou {{ lab_lifetime_minutes // 60 }}h de vida. {{ "O lab aceita conexões da rede local." if lan_share else "Somente este alvo é alcançável na porta atribuída." }}</p>
+          </div>
+          <div class="room-ports">
+            <div><span>porta</span><b id="lab-port">{% if lab %}:{{ lab.port }}{% else %}—{% endif %}</b></div>
+            <div><span>início</span><b id="lab-started">{% if lab %}{{ lab.started_at.strftime("%H:%M:%S") }}{% else %}—{% endif %}</b></div>
+            <div><span>sandbox</span><b>bwrap</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="room-panel" id="etapa-execute">
+      <header class="room-panel-head">
+        <span class="room-step">04</span>
+        <div><h3>Execute</h3><p>Anote o raciocínio. Você vai precisar dele no debrief.</p></div>
+      </header>
+      <div class="room-panel-body">
+        <textarea id="notes-area" class="notes-area" rows="6" placeholder="Requisições testadas, hipóteses, evidências, becos sem saída…">{{ progress.notes }}</textarea>
+        <div class="notes-foot">
+          <span class="notes-status">{{ "salvo" if progress.notes else "não salvo" }}</span>
+          <button class="btn btn-sm js-save-notes" data-slug="{{ challenge.slug }}" type="button">{{ m.icon("check", 11) }} Salvar anotações</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="room-panel" id="etapa-hints">
+      <header class="room-panel-head">
+        <span class="room-step">05</span>
+        <div><h3>Hints progressivos</h3><p>Comece pela pergunta. Cada hint custa XP do alvo.</p></div>
+        <span class="mono-label" id="hint-total" data-total="{{ challenge.hints|length }}">{{ challenge.hints|length }} níveis · <span id="hint-penalty">{{ "-" ~ progress.hint_penalty ~ " XP" if progress.hint_penalty else "sem penalidade" }}</span></span>
+      </header>
+      <div class="room-panel-body">
         <div class="hint-stack">
           {% for hint in challenge.hints %}
           {% set unlocked = hint.id in unlocked_hints %}
@@ -91,7 +207,7 @@
             <div class="hint-body prose">{% if unlocked %}{{ md(hint.body_md) }}{% endif %}</div>
             <div class="hint-actions" {% if unlocked %}hidden{% endif %}>
               <button class="btn btn-sm js-unlock-hint" data-slug="{{ challenge.slug }}" data-level="{{ hint.level }}">
-                {{ m.icon("unlock", 12) }} Desbloquear hint {{ hint.level }}
+                {{ m.icon("unlock", 12) }} Revelar hint {{ hint.level }}
               </button>
             </div>
           </div>
@@ -100,57 +216,107 @@
       </div>
     </section>
 
-    <section class="detail-panel" id="solution">
-      <div class="detail-panel-head">
-        <h3>{{ m.icon("book", 15) }} Walkthrough e causa raiz</h3>
-        <span class="mono-label">pós-ação</span>
-      </div>
-      <div class="detail-panel-body">
-        <div class="solution-gate" id="solution-gate" {% if progress.solution_unlocked %}hidden{% endif %}>
-          <p class="solution-locked-copy" {% if completed %}hidden{% endif %} style="margin:0">
-            {% if completed %}
-            Alvo concluído. O walkthrough está disponível quando você quiser comparar anotações.
-            {% else %}
-            O walkthrough completo fica criptografado até todos os {{ challenge.hints|length }} hints serem desbloqueados. Resolva sem ler a resposta antes — é aí que o aprendizado acontece.
+    <section class="room-panel" id="etapa-validate">
+      <header class="room-panel-head">
+        <span class="room-step">06</span>
+        <div><h3>Valide o objetivo</h3><p>A flag é conferida no servidor; sem atalho no frontend.</p></div>
+        <span class="mono-label"><span class="js-solved-count">{{ solved_flags|length }}</span>/{{ challenge.flags|length }} capturadas</span>
+      </header>
+      <div class="room-panel-body">
+        <div class="flag-list">
+          {% for flag in challenge.flags %}
+          {% set is_solved = flag.key in solved_flags %}
+          {% set objective = objective_states.get(flag.key) %}
+          <div class="flag-row {% if is_solved %}solved{% endif %}" data-flag="{{ flag.key }}">
+            <div class="flag-head">
+              <div class="flag-label">{{ m.icon("flag", 12) }} {{ flag.label }} <span class="flag-type">{{ flag.flag_type }}</span></div>
+              <span class="flag-state {% if is_solved %}solved{% endif %}">{% if is_solved %}capturada{% else %}aberta{% endif %}</span>
+            </div>
+            {% if flag.requires_objective and not is_solved %}
+              {% if objective and objective.met %}
+              <div class="objective-warning objective-ok">{{ m.icon("check", 11) }} Estado de exploração registrado. Flag aceita.</div>
+              {% else %}
+              <div class="objective-warning">{{ m.icon("alert", 11) }} Flag atrelada ao estado: o alvo precisa registrar o exploit antes de aceitar o envio.</div>
+              {% endif %}
             {% endif %}
+            <form class="flag-form js-flag-form" data-slug="{{ challenge.slug }}" data-flag="{{ flag.key }}">
+              <input type="text" name="value" placeholder="{% if is_solved %}capturada{% else %}RV{…}{% endif %}" autocomplete="off" spellcheck="false" {% if is_solved %}disabled{% endif %} aria-label="{{ flag.label }}">
+              <button class="btn {% if is_solved %}btn-ghost{% else %}btn-primary{% endif %}" type="submit" {% if is_solved %}disabled{% endif %}>{% if is_solved %}Capturada{% else %}Enviar{% endif %}</button>
+            </form>
+            <div class="flag-result" role="status"></div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="room-panel" id="etapa-debrief">
+      <header class="room-panel-head">
+        <span class="room-step">07</span>
+        <div><h3>Debrief</h3><p>Causa raiz, impacto e como corrigir.</p></div>
+      </header>
+      <div class="room-panel-body">
+        {% if debrief_unlocked %}
+          {% set compact = false %}{% set full = true %}
+          {% with debrief=debrief %}{% include "partials/debrief.html" %}{% endwith %}
+        {% else %}
+        <div class="room-debrief-locked">
+          {{ m.icon("brain", 22) }}
+          <div>
+            <strong>O debrief fica bloqueado até o alvo ser resolvido.</strong>
+            <p>Ele explica a causa raiz, o impacto e a correção — e não imprime valores de flag. Conclua as {{ required|length }} flag{{ "s" if required|length != 1 }} obrigatória{{ "s" if required|length != 1 }} ou, se precisar de ajuda, desbloqueie o walkthrough completo ao fim desta página.</p>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="room-panel">
+      <header class="room-panel-head">
+        <span class="room-step">{{ m.icon("book", 14) }}</span>
+        <div><h3>Walkthrough e causa raiz</h3><p>Para comparar anotações depois da exploração.</p></div>
+      </header>
+      <div class="room-panel-body">
+        <div class="solution-gate" id="solution-gate" {% if progress.solution_unlocked %}hidden{% endif %}>
+          <p class="solution-locked-copy" {% if completed %}hidden{% endif %}>
+            O walkthrough completo abre quando todos os {{ challenge.hints|length }} hints forem desbloqueados. Resolver sem ler a resposta é onde o aprendizado acontece.
           </p>
-          <button class="btn btn-danger" id="solution-unlock" data-slug="{{ challenge.slug }}"
-            {% if not completed and not all_hints_unlocked %}hidden{% endif %}>
+          <button class="btn btn-danger" id="solution-unlock" data-slug="{{ challenge.slug }}" {% if not completed and not all_hints_unlocked %}hidden{% endif %}>
             {{ m.icon("unlock", 13) }} Desbloquear walkthrough
           </button>
         </div>
         <div id="solution-slot" class="solution-content" {% if not progress.solution_unlocked %}hidden{% endif %}>
           <div class="solution-section">
-            <h4>01 / Walkthrough de exploração</h4>
+            <h4>Caminho de exploração</h4>
             <div class="prose" id="solution-walkthrough">{% if progress.solution_unlocked and challenge.solution %}{{ md(challenge.solution.walkthrough_md) }}{% endif %}</div>
           </div>
           <div class="solution-section">
-            <h4>02 / Causa raiz</h4>
+            <h4>Causa raiz</h4>
             <div class="prose" id="solution-root">{% if progress.solution_unlocked and challenge.solution %}{{ md(challenge.solution.root_cause_md) }}{% endif %}</div>
           </div>
           <div class="solution-section">
-            <h4>03 / Mitigação</h4>
+            <h4>Mitigação</h4>
             <div class="prose" id="solution-mitigation">{% if progress.solution_unlocked and challenge.solution %}{{ md(challenge.solution.mitigation_md) }}{% endif %}</div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="detail-panel">
-      <div class="detail-panel-head">
-        <h3>{{ m.icon("link", 15) }} Referências</h3>
-        <span class="mono-label">{{ challenge.references|length }} fontes</span>
-      </div>
+    <section class="room-panel">
+      <header class="room-panel-head">
+        <span class="room-step">{{ m.icon("link", 14) }}</span>
+        <div><h3>Referências</h3><p>{{ challenge.references|length }} fontes primárias deste alvo.</p></div>
+      </header>
       <div class="references">
         {% for ref in challenge.references %}
-        <div class="ref-item">
+        <a class="ref-item" href="{{ ref.url }}" target="_blank" rel="noopener noreferrer">
           {{ m.icon("external", 14) }}
           <div class="ref-main">
-            <a href="{{ ref.url }}" target="_blank" rel="noopener noreferrer">{{ ref.title }}</a>
+            <span class="ref-title">{{ ref.title }}</span>
             <small>{{ ref.description or ref.url }}</small>
           </div>
           <span class="ref-type">{{ ref.source_type }}</span>
-        </div>
+        </a>
         {% else %}
         <div class="ref-item"><div class="ref-main"><small>Nenhuma referência publicada para este alvo.</small></div></div>
         {% endfor %}
@@ -158,117 +324,57 @@
     </section>
   </div>
 
-  <aside class="detail-side">
-    <section class="lab-control {% if lab %}live{% endif %}" id="lab-control" data-slug="{{ challenge.slug }}">
-      <div class="lab-control-head">
-        <h3>{{ m.icon("server", 15) }} Ambiente do lab</h3>
-        <span class="lab-state {% if lab %}live{% endif %}">
-          <span class="status-dot"></span>{{ "Em execução" if lab else "Parado" }}
-        </span>
+  <aside class="room-side">
+    <section class="room-control {% if lab %}live{% endif %}" id="lab-control" data-slug="{{ challenge.slug }}">
+      <div class="room-control-head">
+        <span class="room-live {% if lab %}is-live{% endif %}"><span class="status-dot"></span>{{ "no ar" if lab else "parado" }}</span>
+        <span class="mono-label">ambiente do lab</span>
       </div>
-      <div class="lab-control-body">
-        <p>Uma instância descartável do alvo. O processo roda em sandbox e as flags pertencem a este desafio. Inicie, aponte o Burp ou o curl para a porta e teste a hipótese.</p>
-        {% if lan_share %}
-        <p class="lab-lan-note">{{ m.icon("server", 12) }} Este lab aceita conexões da sua rede local: outros computadores podem atacar o endereço acima, sem VPN.</p>
-        {% endif %}
-        <div class="lab-url-row">
-          <div class="lab-url">{{ m.icon("external", 12) }}<span>{{ lab_url or "não está rodando" }}</span></div>
-          {% if lab %}<button class="icon-btn" type="button" data-copy="{{ lab_url }}" title="Copiar URL do lab" aria-label="Copiar URL do lab">{{ m.icon("copy", 14) }}</button>{% endif %}
+      <p class="room-control-note">Instância descartável do alvo, em sandbox e com flags próprias deste desafio.</p>
+      <div class="room-control-url">
+        <span class="lab-url"><span>{{ lab_url or "não está rodando" }}</span></span>
+        {% if lab %}<button class="icon-btn" type="button" data-copy="{{ lab_url }}" title="Copiar URL" aria-label="Copiar URL do lab">{{ m.icon("copy", 13) }}</button>{% endif %}
+      </div>
+      <div class="room-control-actions">
+        <a class="btn btn-primary btn-block js-lab-open" href="{{ lab_url or '#' }}" target="_blank" rel="noopener" {% if not lab %}hidden{% endif %}>{{ m.icon("external", 12) }} Abrir alvo</a>
+        <button class="btn btn-primary btn-block js-lab-start" type="button" {% if lab %}hidden{% endif %}>{{ m.icon("play", 12) }} Iniciar lab</button>
+        <div class="room-control-row">
+          <button class="btn btn-ghost btn-sm js-lab-reset" type="button" {% if not lab %}hidden{% endif %}>{{ m.icon("refresh", 12) }} Reset</button>
+          <button class="btn btn-ghost btn-sm js-lab-stop" type="button" {% if not lab %}hidden{% endif %}>{{ m.icon("stop", 12) }} Parar</button>
         </div>
-        <div class="btn-row">
-          <a class="btn btn-primary js-lab-open" href="{{ lab_url or '#' }}" target="_blank" rel="noopener" {% if not lab %}hidden{% endif %}>{{ m.icon("external", 12) }} Abrir alvo</a>
-          <button class="btn btn-primary js-lab-start" type="button" {% if lab %}hidden{% endif %}>{{ m.icon("play", 12) }} Iniciar lab</button>
-          <button class="btn btn-ghost js-lab-stop" type="button" {% if not lab %}hidden{% endif %}>{{ m.icon("stop", 12) }} Parar</button>
-          <button class="btn btn-ghost js-lab-reset" type="button" {% if not lab %}hidden{% endif %}>{{ m.icon("refresh", 12) }} Reset</button>
-        </div>
-        <div class="lab-note">
-          {{ m.icon("shield", 13) }}
-          <span>Apenas este alvo é alcançável na porta atribuída. Sistemas externos nunca estão no escopo. O reset limpa o estado interno do lab e as evidências de objetivo.</span>
-        </div>
-        <p class="lab-lifetime">Desligamento automático: {{ lab_idle_minutes }} min sem tráfego ou {{ lab_lifetime_minutes // 60 }}h de vida, o que vier primeiro. Tráfego vindo de outro computador conta como atividade.</p>
-        <div class="lab-meta">
-          <span>porta <b id="lab-port">{% if lab %}:{{ lab.port }}{% else %}—{% endif %}</b></span>
-          <span>início <b id="lab-started">{% if lab %}{{ lab.started_at.strftime("%H:%M:%S") }}{% else %}—{% endif %}</b></span>
-        </div>
+      </div>
+      <div class="room-control-meta">
+        <span>porta <b id="lab-port-side">{{ lab.port if lab else "—" }}</b></span>
+        <span>reset <b>{{ progress.attempts }} envios</b></span>
       </div>
     </section>
 
-    <section class="detail-panel">
-      <div class="detail-panel-head">
-        <h3>{{ m.icon("flag", 15) }} Flags</h3>
-        <span class="mono-label"><span class="js-solved-count">{{ solved_flags|length }}</span>/{{ challenge.flags|length }} capturadas</span>
+    <section class="room-side-card">
+      <span class="mono-label">Progresso do alvo</span>
+      <div class="room-side-rows">
+        <div><span>Flags</span><b><span id="solved-count">{{ solved_flags|length }}</span>/{{ challenge.flags|length }}</b></div>
+        <div><span>Hints</span><b>{{ progress.hints_used }}/{{ challenge.hints|length }}</b></div>
+        <div><span>Tempo</span><b>{{ duration(progress.time_spent_seconds) }}</b></div>
+        <div><span>Aberto em</span><b>{{ progress.started_at.strftime("%d/%m/%Y") }}</b></div>
       </div>
-      <div class="flag-list">
-        {% for flag in challenge.flags %}
-        {% set is_solved = flag.key in solved_flags %}
-        {% set objective = objective_states.get(flag.key) %}
-        <div class="flag-row" data-flag="{{ flag.key }}">
-          <div class="flag-head">
-            <div class="flag-label">{{ m.icon("flag", 12) }} {{ flag.label }} <span class="flag-type">{{ flag.flag_type }}</span></div>
-            <span class="flag-state {% if is_solved %}solved{% endif %}">{% if is_solved %}capturada{% else %}aberta{% endif %}</span>
-          </div>
-          {% if flag.requires_objective and not is_solved %}
-            {% if objective and objective.met %}
-            <div class="objective-warning objective-ok">{{ m.icon("check", 11) }} Estado de exploração registrado. Flag aceita.</div>
-            {% else %}
-            <div class="objective-warning">{{ m.icon("alert", 11) }} Flag atrelada ao estado: o lab precisa registrar o exploit antes de aceitar o envio.</div>
-            {% endif %}
-          {% endif %}
-          <form class="flag-form js-flag-form" data-slug="{{ challenge.slug }}" data-flag="{{ flag.key }}">
-            <input type="text" name="value" placeholder="{% if is_solved %}capturada{% else %}RV{…}{% endif %}" autocomplete="off" spellcheck="false" {% if is_solved %}disabled{% endif %} aria-label="{{ flag.label }}">
-            <button class="btn {% if is_solved %}btn-ghost{% else %}btn-primary{% endif %}" type="submit" {% if is_solved %}disabled{% endif %}>{% if is_solved %}Capturada{% else %}Enviar{% endif %}</button>
-          </form>
-          <div class="flag-result"></div>
-        </div>
-        {% endfor %}
-      </div>
-    </section>
-
-    <section class="detail-panel">
-      <div class="detail-panel-head">
-        <h3>{{ m.icon("terminal", 15) }} Anotações do operador</h3>
-        <span class="mono-label">só local</span>
-      </div>
-      <div class="detail-panel-body">
-        <textarea id="notes-area" class="notes-area" rows="5" placeholder="Requests, hipóteses, evidências, becos sem saída…">{{ progress.notes }}</textarea>
-        <div class="notes-foot">
-          <span class="notes-status">{{ "salvo" if progress.notes else "não salvo" }}</span>
-          <button class="btn btn-sm js-save-notes" data-slug="{{ challenge.slug }}" type="button">{{ m.icon("check", 11) }} Salvar</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="detail-panel">
-      <div class="detail-panel-head">
-        <h3>{{ m.icon("info", 15) }} Dados do alvo</h3>
-        {{ m.category_icon(challenge.category.slug, 14) if challenge.category else m.icon("target", 14) }}
-      </div>
-      <div class="detail-panel-body">
-        <div class="meta-block">
-          <div class="meta-line"><span>Categoria</span><strong>{{ challenge.category.name if challenge.category else "Geral" }}</strong></div>
-          <div class="meta-line"><span>Dificuldade</span><strong>{{ difficulty_labels[challenge.difficulty] }}</strong></div>
-          <div class="meta-line"><span>Tipo</span><strong>{{ kind_label }}</strong></div>
-          <div class="meta-line"><span>Base XP</span><strong>{{ challenge.xp }}</strong></div>
-          <div class="meta-line"><span>Hints usados</span><strong>{{ progress.hints_used }}/{{ challenge.hints|length }}</strong></div>
-          <div class="meta-line"><span>Tentativas</span><strong>{{ progress.attempts }}</strong></div>
-          <div class="meta-line"><span>Aberto em</span><strong>{{ progress.started_at.strftime("%d %b %Y") }}</strong></div>
-        </div>
-      </div>
-    </section>
-
-    {% if submissions %}
-    <section class="detail-panel">
-      <div class="detail-panel-head"><h3>{{ m.icon("history", 15) }} Registro de envios</h3><a class="link-arrow" href="/profile">completo</a></div>
-      <div class="detail-panel-body">
+      {% if submissions %}
+      <details class="room-submissions">
+        <summary>{{ submissions|length }} envio{{ "s" if submissions|length != 1 }} recente{{ "s" if submissions|length != 1 }}</summary>
         {% for sub in submissions %}
-        <div class="meta-line" style="margin-bottom:var(--space-1)">
-          <span class="mono" style="font-size:var(--text-2xs)">{{ sub.created_at.strftime("%H:%M") }} · {{ sub.flag_key }}</span>
-          <strong class="{{ 'green' if sub.status == 'correct' else 'red' }}" style="font-size:var(--text-2xs)">{{ "correta" if sub.status == "correct" else "incorreta" }}</strong>
+        <div class="room-sub-row">
+          <span class="mono">{{ sub.created_at.strftime("%H:%M") }}</span>
+          <span class="mono dim">{{ sub.value_masked }}</span>
+          <b class="{{ 'green' if sub.status == 'correct' else 'red' }}">{{ "ok" if sub.status == "correct" else "erro" }}</b>
         </div>
         {% endfor %}
-      </div>
+      </details>
+      {% endif %}
     </section>
-    {% endif %}
+
+    <section class="room-side-card room-side-note">
+      {{ m.icon("shield", 14) }}
+      <p>Isolamento: sandbox local, somente loopback, sem alvos externos. O reset destrói o estado do lab e as evidências de objetivo.</p>
+    </section>
   </aside>
 </div>
 {% endblock %}

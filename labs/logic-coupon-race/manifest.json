@@ -2,6 +2,7 @@
   "slug": "logic-coupon-race",
   "title": "Estouro do contador de cupons",
   "codename": "MERIDIAN COUPONS",
+  "subtitle": "Estouro do contador de cupons",
   "summary": "O serviço de liquidação de cupons da Meridian verifica os usos restantes da campanha antes de creditar o cashback, mas a verificação e o decremento não são atômicos. Dispare uma rajada de resgates em paralelo para exceder os últimos usos, levar a carteira de liquidação além do founder tier e desbloquear o founder vault.",
   "category": "logic",
   "difficulty": "hard",

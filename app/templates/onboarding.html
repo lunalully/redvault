@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block title %}Bem-vindo{% endblock %}
+{% block crumb %}Comece aqui / Ponto de partida{% endblock %}
+{% block page_title %}{{ "Bem-vindo de volta" if finished else "Bem-vindo ao REDVAULT" }}{% endblock %}
+
+{% block content %}
+<section class="onb-hero">
+  <div>
+    <span class="eyebrow">Comece aqui · escolha do ponto de partida</span>
+    <h2>{{ "Seu progresso continua aqui." if summary.completed or summary.in_progress else "Você não precisa saber nada disso ainda." }}</h2>
+    <p>
+      O REDVAULT é um laboratório de segurança ofensiva local: aplicações de verdade, feitas para serem
+      exploradas, rodando na sua máquina. Nada aqui bloqueia você — mas começar no lugar certo evita
+      frustração. Escolha o nível em que você está <em>hoje</em>; você pode mudar depois em segundos.
+    </p>
+    {% if summary.completed or summary.in_progress %}
+    <div class="onb-progress">
+      <div><strong>{{ summary.completed }}</strong><span>alvos concluídos</span></div>
+      <div><strong>{{ summary.in_progress }}</strong><span>em andamento</span></div>
+      <div><strong>{{ summary.no_hint }}</strong><span>sem hints</span></div>
+      <div><strong>{{ xp }}</strong><span>XP</span></div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<div class="onb-steps">
+  <span class="onb-step is-done">1 · Visão geral</span>
+  <span class="onb-step is-current">2 · Escolha seu nível</span>
+  <span class="onb-step">3 · Primeiro laboratório</span>
+</div>
+
+<form method="post" action="/bem-vindo" class="onb-form">
+  <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+  <div class="journey-grid onb-grid">
+    {% for row in levels %}
+    {% set level = row.level %}
+    <label class="journey-card journey-card-{{ level.key }} onb-card {% if row.current %}is-selected{% endif %}">
+      <input type="radio" name="level" value="{{ level.key }}" class="onb-radio" {% if row.current %}checked{% endif %} required>
+      <div class="journey-card-top">
+        <span class="level-tag level-tag-{{ level.key }}">{{ level.name }}</span>
+        <span class="journey-tier">0{{ loop.index }}</span>
+      </div>
+      <h3>{{ level.name }}</h3>
+      <p class="onb-tagline">{{ level.tagline }}</p>
+      <p>{{ level.description }}</p>
+      <ul class="onb-starters">
+        {% for challenge in row.starters %}
+        <li>
+          <span class="dim mono">{{ challenge.estimated_minutes }}m</span>
+          {{ challenge.codename or challenge.title }}
+          <small>{{ challenge.title }}</small>
+        </li>
+        {% else %}
+        <li>Máquinas completas e cadeias de exploração.</li>
+        {% endfor %}
+      </ul>
+      <div class="onb-card-foot">
+        <span>{{ row.total }} alvos neste nível</span>
+        <span class="onb-pick">{{ m.icon("check-circle", 13) }} Selecionado</span>
+      </div>
+    </label>
+    {% endfor %}
+  </div>
+  <div class="onb-actions">
+    <button class="btn btn-primary btn-lg" type="submit">{{ m.icon("play", 14) }} {{ "Atualizar meu nível" if finished else "Começar por este nível" }}</button>
+    <a class="btn btn-ghost" href="/desafios">Prefiro explorar o catálogo direto</a>
+  </div>
+</form>
+
+<section class="onb-how">
+  <div class="section-head"><div><span class="eyebrow">Como o REDVAULT funciona</span><h3>Três ideias para não se perder</h3></div></div>
+  <div class="onb-how-grid">
+    <div class="onb-how-card">
+      <span class="onb-how-icon">{{ m.icon("terminal", 18) }}</span>
+      <h4>Laboratórios reais</h4>
+      <p>Cada alvo é uma aplicação Flask própria, em sandbox e numa porta local. Você ataca pelo navegador, pelo curl ou pelo Burp — a flag é conferida no servidor.</p>
+    </div>
+    <div class="onb-how-card">
+      <span class="onb-how-icon">{{ m.icon("unlock", 18) }}</span>
+      <h4>Hints, nunca atalhos</h4>
+      <p>Quando travar, o primeiro hint aponta uma pergunta de investigação, não a resposta. Cada hint custa um pouco de XP do alvo — e o walkthrough completo só abre depois.</p>
+    </div>
+    <div class="onb-how-card">
+      <span class="onb-how-icon">{{ m.icon("brain", 18) }}</span>
+      <h4>Debrief para entender</h4>
+      <p>Ao concluir, o debrief explica por que a falha existe, o impacto e a correção. Você aprende a defender, não só a atacar.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

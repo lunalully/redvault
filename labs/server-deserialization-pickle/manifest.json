@@ -2,6 +2,7 @@
   "slug": "server-deserialization-pickle",
   "title": "Assinado, não confiável",
   "codename": "SHIPLOG",
+  "subtitle": "Assinado, não confiável",
   "summary": "O Shiplog armazena a sessão do operador como um blob pickle assinado em um cookie. A chave de assinatura vem junto na documentação pública do SDK, e a landing page chama métodos sobre os valores que lê de volta. Forje um objeto pickled e o segredo do host se imprime sozinho.",
   "category": "server",
   "difficulty": "hard",

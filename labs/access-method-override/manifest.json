@@ -2,6 +2,7 @@
   "slug": "access-method-override",
   "title": "O método de escrita",
   "codename": "WATCHTOWER",
+  "subtitle": "O método de escrita",
   "summary": "A Watchtower nega requests GET de analistas para /admin, mas a mesma rota aceita POST e apenas o caminho de leitura verifica o papel. Troque o método, alcance a exportação de liquidação e recupere a flag.",
   "category": "access",
   "difficulty": "medium",

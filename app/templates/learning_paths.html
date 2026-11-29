@@ -1,21 +1,21 @@
 {% extends "base.html" %}
 {% import "macros.html" as m %}
-{% block title %}Learning Paths{% endblock %}
-{% block crumb %}PROGRESSÃO / LEARNING PATHS{% endblock %}
-{% block page_title %}Learning Paths{% endblock %}
+{% block title %}Programas de aprendizagem{% endblock %}
+{% block crumb %}Aprendizagem / Programas{% endblock %}
+{% block page_title %}Programas de aprendizagem{% endblock %}
 
 {% block content %}
 <div class="lp-hero">
   <div class="lp-hero-copy">
     <span class="eyebrow">PROGRAMAS DE FORMAÇÃO TÉCNICA</span>
-    <h2>Trilhas com módulos, prática e projeto final.</h2>
+    <h2>Programas com módulos, prática e projeto final.</h2>
     <p>
       Cada trilha é um programa independente: disciplinas teóricas ancoradas na biblioteca,
       exercícios guiados, laboratórios reais da plataforma e um capstone com critérios objetivos.
       O progresso é gravado por atividade — abrir a página não conclui nada.
     </p>
     <div class="lp-hero-stats">
-      <div><strong>{{ rows|length }}</strong><span>TRILHAS</span></div>
+      <div><strong>{{ rows|length }}</strong><span>PROGRAMAS</span></div>
       <div><strong>{{ unlocked }}</strong><span>LIBERADAS</span></div>
       <div><strong>{{ complete }}</strong><span>CONCLUÍDAS</span></div>
       <div><strong>{{ cert_count }}</strong><span>CERTIFICADOS</span></div>
@@ -23,13 +23,14 @@
   </div>
   <div class="lp-hero-actions">
     <a class="btn btn-primary" href="/learning-paths/recommendations">{{ m.icon("bolt", 14) }} O QUE ESTUDAR AGORA</a>
-    <button class="btn" type="button" data-toggle="lp-custom" aria-expanded="false">{{ m.icon("layers", 14) }} NOVA TRILHA</button>
+    <a class="btn" href="/aprendizagem">{{ m.icon("graduation", 14) }} POR NÍVEL</a>
+    <button class="btn" type="button" data-toggle="lp-custom" aria-expanded="false">{{ m.icon("layers", 14) }} NOVO PROGRAMA</button>
   </div>
 </div>
 
 <div class="card card-pad lp-custom" id="lp-custom" hidden>
   <div class="section-head" style="margin-bottom:14px">
-    <div><span class="eyebrow">TRILHA PERSONALIZADA</span><h3>Criar ou duplicar</h3></div>
+    <div><span class="eyebrow">PROGRAMA PERSONALIZADO</span><h3>Criar ou duplicar</h3></div>
   </div>
   <form method="post" action="/learning-paths/custom" class="form-stack">
     <input type="hidden" name="_csrf" value="{{ csrf_token }}">
@@ -48,7 +49,7 @@
           <option value="{{ row.path.slug }}">{{ row.path.title }}</option>
           {% endfor %}
         </select>
-        <small>Duplicar copia módulos, disciplinas e capstone para você editar.</small>
+        <small>Duplicar copia módulos, disciplinas e projeto final para você editar.</small>
       </label>
       <label class="field"><span>HORAS ESTIMADAS</span>
         <input type="text" name="estimated_hours" inputmode="numeric" placeholder="10">
@@ -85,7 +86,7 @@
   <a class="chip {% if not active_state %}active{% endif %}" href="/learning-paths{% if active_domain %}?domain={{ active_domain }}{% endif %}">Todas</a>
   <a class="chip {% if active_state == 'unlocked' %}active{% endif %}" href="/learning-paths?state=unlocked">Liberadas</a>
   <a class="chip {% if active_state == 'started' %}active{% endif %}" href="/learning-paths?state=started">Em andamento</a>
-  <a class="chip {% if active_state == 'done' %}active{% endif %}" href="/learning-paths?state=done">Concluídas</a>
+  <a class="chip {% if active_state == 'done' %}active{% endif %}" href="/learning-paths?state=done">Concluídos</a>
   {% for domain in domains %}
   <a class="chip {% if active_domain == domain %}active{% endif %}" href="/learning-paths?domain={{ domain }}">{{ domain_labels.get(domain, domain|upper) }}</a>
   {% endfor %}

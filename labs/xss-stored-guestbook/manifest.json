@@ -2,6 +2,7 @@
   "slug": "xss-stored-guestbook",
   "title": "O livro de visitas se lembra",
   "codename": "FIELDBOOK",
+  "subtitle": "O livro de visitas se lembra",
   "summary": "O Fieldbook armazena entradas de livro de visitas e as renderiza como HTML. Persista um payload, dispare o bot editor e capture seu cookie privilegiado na visita de revisão.",
   "category": "xss",
   "difficulty": "easy",

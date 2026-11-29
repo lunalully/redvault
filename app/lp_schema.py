@@ -17,6 +17,7 @@ VALID_KINDS = {"theory", "exercises", "lab", "assessment", "project", "external"
 #: Physical requirement of an activity. Empty means the path's own statement
 #: applies; hardware curricula set it on every activity so that a task that
 #: needs a scope is never mistaken for one that runs on the operator's machine.
+VALID_LEVELS = {"fundamentos", "intermediario", "avancado"}
 VALID_EQUIPMENT = {
     "software",     # runs entirely on the operator's existing machine
     "optional",     # best with a device, but has a software-only equivalent
@@ -107,6 +108,10 @@ def validate_activity(act: dict, where: str, ctx: ValidationContext) -> list[str
     if "quiz" in act and not isinstance(act["quiz"], bool):
         raise CurriculumError(f"{where}: 'quiz' deve ser booleano")
 
+    if act.get("level", "") and act["level"] not in VALID_LEVELS:
+        raise CurriculumError(
+            f"{where}: level inválido '{act['level']}' (válidos: {sorted(VALID_LEVELS)})"
+        )
     equipment = act.get("equipment", "")
     if equipment and equipment not in VALID_EQUIPMENT:
         raise CurriculumError(

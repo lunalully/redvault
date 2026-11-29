@@ -2,6 +2,7 @@
   "slug": "auth-mfa-bypass-response",
   "title": "Quem decide sobre o MFA é o cliente",
   "codename": "HALCYON",
+  "subtitle": "Quem decide sobre o MFA é o cliente",
   "summary": "O Halcyon Workspace verifica a senha, pede um código de uso único e depois deixa o dashboard decidir se o MFA ocorreu lendo um cookie gravável pelo cliente ou um header X-MFA-Verified. Conclua o primeiro fator e complete o segundo por conta própria.",
   "category": "auth",
   "difficulty": "medium",

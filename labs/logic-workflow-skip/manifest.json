@@ -2,6 +2,7 @@
   "slug": "logic-workflow-skip",
   "title": "Confirme sem pagar",
   "codename": "CHECKOUT FLOW",
+  "subtitle": "Confirme sem pagar",
   "summary": "O checkout rastreia carrinho, frete e pagamento separadamente, mas o endpoint de confirmação verifica apenas o carrinho. Confirme diretamente e o fulfillment vault entrega sua credencial.",
   "category": "logic",
   "difficulty": "medium",

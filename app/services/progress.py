@@ -227,6 +227,30 @@ def stats_for(db: Session, user: User) -> dict:
 
     first_solves = db.scalars(select(Progress).where(Progress.user_id == user.id, Progress.status == "completed")).all()
     avg_minutes = round((sum(p.time_spent_seconds for p in first_solves) / len(first_solves) / 60), 1) if first_solves else 0
+    owned_achievements = db.scalars(
+        select(Achievement)
+        .join(UserAchievement, UserAchievement.achievement_id == Achievement.id)
+        .where(UserAchievement.user_id == user.id)
+    ).all()
+    completed_targets = sorted(
+        (progress_map[c.id].completed_at for c in completed if progress_map[c.id].completed_at),
+        reverse=True,
+    )
+    last_activity = db.scalar(
+        select(func.max(Activity.created_at)).where(Activity.user_id == user.id)
+    )
+    in_progress = [c for c in challenges if progress_map.get(c.id) and progress_map[c.id].status == "in_progress"]
+    # Streak: consecutive days with at least one completion, ending today or
+    # yesterday (a streak is not broken until a full day has passed).
+    solved_days = {stamp.date() for stamp in completed_targets}
+    streak = 0
+    cursor = today
+    if today not in solved_days and (today - timedelta(days=1)) in solved_days:
+        cursor = today - timedelta(days=1)
+    while cursor in solved_days:
+        streak += 1
+        cursor -= timedelta(days=1)
+    categories_done = sum(1 for c in category_stats if c["completed"] > 0)
 
     return {
         "total_challenges": len(challenges_only),
@@ -237,6 +261,7 @@ def stats_for(db: Session, user: User) -> dict:
         "completed_items": len(completed),
         "completion_rate": round(len(completed) / len(challenges) * 100) if challenges else 0,
         "xp": total_xp,
+        "xp_next_level_at": next_floor if next_floor > floor else None,
         "level": level,
         "level_title": title,
         "level_description": description,
@@ -256,6 +281,12 @@ def stats_for(db: Session, user: User) -> dict:
         "activity_14d": last_14,
         "recent_activity": recent,
         "avg_minutes": avg_minutes,
+        "achievements_count": len(owned_achievements),
+        "last_activity_at": last_activity,
+        "last_solve_at": completed_targets[0] if completed_targets else None,
+        "streak_days": streak,
+        "in_progress_count": len(in_progress),
+        "categories_practiced": categories_done,
         "progress_map": progress_map,
         "completed_ids": {c.id for c in completed},
     }

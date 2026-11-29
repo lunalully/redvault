@@ -2,6 +2,7 @@
   "slug": "upload-content-type-confusion",
   "title": "Bucket de avatares do OrbitProfile",
   "codename": "ORBITPROFILE",
+  "subtitle": "Bucket de avatares do OrbitProfile",
   "summary": "Um uploader de perfil social valida um avatar confiando no Content-Type informado pelo cliente e na extensão do arquivo. O markup armazenado é depois servido inline a partir da mesma origem, e o endpoint de sessão entrega a flag para qualquer script da mesma origem.",
   "category": "upload",
   "difficulty": "medium",

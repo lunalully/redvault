@@ -2,6 +2,7 @@
   "slug": "chain-upload-to-rce",
   "title": "Três portas",
   "codename": "MERIDIAN CMS",
+  "subtitle": "Três portas",
   "summary": "Um upload de admin permite armazenar bytes arbitrários, um endpoint de template compila o que encontrar e o renderer do serviço o importa. Três recursos separados se alinham até a execução de template com a conta de serviço.",
   "category": "chain",
   "difficulty": "insane",

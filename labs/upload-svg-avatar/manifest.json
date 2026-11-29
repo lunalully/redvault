@@ -2,6 +2,7 @@
   "slug": "upload-svg-avatar",
   "title": "Arte com instruções",
   "codename": "AVATAR DOCK",
+  "subtitle": "Arte com instruções",
   "summary": "O Avatar Dock aceita uploads de SVG e os serve inline com um content type de imagem. O bot de moderação abre assets enviados diretamente enquanto carrega um cookie privilegiado legível. Envie conteúdo ativo e capture-o.",
   "category": "upload",
   "difficulty": "medium",

@@ -2,6 +2,7 @@
   "slug": "chain-idor-to-admin",
   "title": "Do objeto ao operador",
   "codename": "ATLAS SUPPORT",
+  "subtitle": "Do objeto ao operador",
   "summary": "O Atlas expõe uma API de diretório de suporte com uma falha de autorização no nível de objeto. Um token de recuperação de admin vazado, um endpoint de reset e um fluxo de migração com privilégios excessivos completam a corrente até o administrador.",
   "category": "chain",
   "difficulty": "hard",

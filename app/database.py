@@ -59,6 +59,9 @@ def _migrate_columns() -> None:
     wanted = [
         ("kb_sources", "noncommercial_reuse", "BOOLEAN DEFAULT 0"),
         ("lp_activities", "equipment", "VARCHAR(40) DEFAULT ''"),
+        ("lp_activities", "level", "VARCHAR(40) DEFAULT ''"),
+        ("challenges", "subtitle", "VARCHAR(160) DEFAULT ''"),
+        ("paths", "levels", "JSON DEFAULT '[]'"),
     ]
     inspector = inspect(engine)
     with engine.begin() as conn:

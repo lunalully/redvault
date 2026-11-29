@@ -2,6 +2,7 @@
   "slug": "machine-saas-admin-console",
   "title": "Orbit Console",
   "codename": "ORBIT",
+  "subtitle": "Orbit Console",
   "summary": "Um console de admin de SaaS B2B publica seu bundle de docs de integração, que vaza um login de preview da equipe e o segredo de assinatura HS256. Use-o para se tornar administrador, exportar o faturamento dos tenants e então abusar do diagnóstico de webhook do admin para chegar a um shell de worker interno.",
   "category": "chain",
   "difficulty": "hard",

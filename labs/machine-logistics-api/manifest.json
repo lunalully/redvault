@@ -2,6 +2,7 @@
   "slug": "machine-logistics-api",
   "title": "Wayline Logistics",
   "codename": "WAYLINE",
+  "subtitle": "Wayline Logistics",
   "summary": "Uma API de visibilidade de frete expõe sua documentação de integração, faz proxy de URLs de transportadoras do lado do servidor e armazena um token de despacho atrás de um endpoint interno. Vá de cliente a proxy interno e daí para o console de despacho.",
   "category": "chain",
   "difficulty": "hard",

@@ -2,6 +2,7 @@
   "slug": "logic-invite-reuse",
   "title": "O convite de administrador",
   "codename": "ATRIUM INVITES",
+  "subtitle": "O convite de administrador",
   "summary": "O diretório de convites da Atrium é público e retorna tokens em texto claro. Os convites nunca são consumidos após o uso e não estão vinculados ao email convidado, então o mesmo convite de administrador pode ser resgatado por um atacante para criar a própria vaga de administrador e ler o segredo do control plane.",
   "category": "logic",
   "difficulty": "easy",

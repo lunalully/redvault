@@ -108,6 +108,18 @@ RECOMMENDATION_LABELS = {
 
 STATE_ORDER = {"in_progress": 0, "review": 1, "not_started": 2, "completed": 3}
 
+# Curriculum level of an activity (``lp_activities.level``). "todos" keeps the
+# original list. An experienced operator can hide introductory material; an
+# advanced activity is marked optional so skipping it never blocks a path.
+LEVEL_ORDER = {"todos": 0, "fundamentos": 1, "intermediario": 2, "avancado": 3}
+LEVEL_PRIORITY = {"fundamentos": 0, "intermediario": 1, "avancado": 2}
+LEVEL_LABELS = {
+    "todos": "Todos os níveis",
+    "fundamentos": "Fundamentos",
+    "intermediario": "Intermediário",
+    "avancado": "Avançado",
+}
+
 
 def _user_or_redirect(request: Request, db: Session, next_url: str) -> tuple[User | None, RedirectResponse | None]:
     user = current_user(request, db)
@@ -246,6 +258,7 @@ async def learning_path_detail(
     request: Request,
     slug: str,
     focus: int | None = None,
+    nivel: str = "todos",
     db: Session = Depends(get_db),
 ):
     user, redirect = _user_or_redirect(request, db, f"/learning-paths/{slug}")
@@ -267,6 +280,10 @@ async def learning_path_detail(
             prereqs.append({"path": pre, "pp": pre_pp, "met": pre_pp.completed_all})
     unlocked = all(p["met"] for p in prereqs)
 
+    # Level filter (REDVAULT 2.0): an experienced operator can hide the
+# introductory material without losing it. ``title`` always carries the
+# operator's display title, ``activity_title`` the plain text used in inputs.
+    level = str(nivel).strip() if str(nivel).strip() in LEVEL_ORDER else "todos"
     activities_by_unit = {}
     unit_states = []
     for module in path.modules:
@@ -277,12 +294,16 @@ async def learning_path_detail(
             acts = []
             for act in unit.activities:
                 row = pmap.get(act.id)
+                act_level = act.level or "fundamentos"
                 acts.append({
                     "act": act,
                     "state": row.state if row else "not_started",
                     "row": row,
                     "target": _resolve_target(db, act),
                     "locked": not gate,
+                    "level": act_level,
+                    "hidden_by_level": LEVEL_PRIORITY[act_level] < LEVEL_ORDER[level],
+                    "optional_advanced": act_level == "avancado" and not act.required,
                 })
             activities_by_unit[unit.id] = acts
             done = sum(1 for a in acts if a["state"] == "completed")
@@ -316,6 +337,8 @@ async def learning_path_detail(
         cert=cert, can_certify=can_certify, state_labels=STATE_LABELS,
         kind_labels=KIND_LABELS, focus=focus_act,
         equipment_labels=EQUIPMENT_LABELS, inline_md=inline_md,
+        level_filter=level, level_labels=LEVEL_LABELS, level_order=LEVEL_ORDER,
+        plain=lambda value: re.sub(r"`([^`]*)`", r"\1", str(value or "")),
     )
 
 

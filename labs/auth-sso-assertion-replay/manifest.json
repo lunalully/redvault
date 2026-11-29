@@ -2,6 +2,7 @@
   "slug": "auth-sso-assertion-replay",
   "title": "Asserção assinada, agora de outra pessoa",
   "codename": "HELIOS",
+  "subtitle": "Asserção assinada, agora de outra pessoa",
   "summary": "O ACS do Helios verifica o digest HMAC da asserção indicada pela referência da assinatura e depois monta a sessão a partir da primeira <Assertion> que encontra no envelope. Envolva a asserção assinada em uma não assinada com role=admin.",
   "category": "auth",
   "difficulty": "hard",

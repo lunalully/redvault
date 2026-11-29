@@ -139,7 +139,11 @@ def test_every_category_has_challenge_labs(session):
 
 def test_catalog_counts_match_database(session):
     client = session["client"]
-    listing = client.get("/challenges")
+    # REDVAULT 2.0: /challenges is a permanent redirect to the new catalog.
+    legacy = client.get("/challenges", follow_redirects=False)
+    assert legacy.status_code == 308
+    assert legacy.headers["location"] == "/desafios"
+    listing = client.get("/desafios")
     assert listing.status_code == 200
     with SessionLocal() as db:
         total = db.query(Challenge).filter(Challenge.status == "published").count()
@@ -148,7 +152,7 @@ def test_catalog_counts_match_database(session):
             .filter(Challenge.status == "published", Challenge.kind == "machine")
             .count()
         )
-    assert listing.text.count('href="/challenges/') >= total - machines
+    assert listing.text.count('href="/lab/') >= total - machines
     search = client.get("/api/search", params={"q": "backup"})
     assert search.status_code == 200
     assert search.json()["challenges"]
@@ -260,7 +264,8 @@ def test_achievements_award_on_first_flag(session):
 
 def test_pages_have_lang_title_and_alt_text(session):
     client = session["client"]
-    for path in ("/", "/challenges", "/machines", "/paths", "/academy", "/environments", "/profile"):
+    for path in ("/", "/challenges", "/machines", "/paths", "/academy", "/environments", "/profile",
+                 "/desafios", "/trilhas", "/aprendizagem", "/conquistas", "/perfil", "/ambientes", "/bem-vindo"):
         html = client.get(path).text
         assert re.search(r'<html[^>]+lang="', html), f"{path}: missing html lang"
         assert re.search(r"<title>[^<]+</title>", html), f"{path}: missing title"

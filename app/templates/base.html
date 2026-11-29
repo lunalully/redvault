@@ -1,11 +1,20 @@
 {% import "macros.html" as m %}
+{% set path = request.url.path %}
+{% set nav_host = path == "/" or path.startswith(("/challenges", "/machines", "/lab/")) %}
+{% set nav_paths = path.startswith("/trilhas") or path.startswith("/paths") %}
+{% set nav_learn = path.startswith(("/aprendizagem", "/learning-paths")) %}
+{% set nav_ach = path.startswith(("/conquistas", "/achievements")) %}
+{% set nav_profile = path.startswith(("/perfil", "/profile", "/settings")) %}
+{% set nav_labs = path.startswith("/ambientes") or path.startswith("/environments") %}
+{% set nav_library = path.startswith(("/biblioteca", "/kb")) %}
+{% set nav_academy = path.startswith("/academy") %}
 <!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#101116">
+  <meta name="theme-color" content="#0d0d10">
   {% if csrf_token %}<meta name="csrf-token" content="{{ csrf_token }}">{% endif %}
   <title>{% block title %}REDVAULT{% endblock %} · REDVAULT</title>
   <link rel="preload" href="/static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -14,6 +23,7 @@
   <link rel="stylesheet" href="/static/css/ds.css">
   <link rel="stylesheet" href="/static/css/ui.css">
   <link rel="stylesheet" href="/static/css/learning_paths.css">
+  <link rel="stylesheet" href="/static/css/v2.css">
   <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
   {% block head %}{% endblock %}
   <script>
@@ -38,7 +48,7 @@
           </span>
           <span class="brand-text">
             <strong>RED<span>VAULT</span></strong>
-            <small>offensive lab</small>
+            <small>learn · exploit · repeat</small>
           </span>
         </a>
         <button class="icon-btn collapse-btn" id="sidebar-collapse" type="button"
@@ -48,65 +58,52 @@
       </div>
 
       <nav class="nav">
-        <div class="nav-label">Operações</div>
-        <a class="nav-item tooltip {% if active == 'dashboard' and request.url.path == '/' %}active{% endif %}" href="/" data-tip="Painel" {% if request.url.path == '/' %}aria-current="page"{% endif %}>
+        <a class="nav-item tooltip {% if path == '/' %}active{% endif %}" href="/" data-tip="Painel" {% if path == '/' %}aria-current="page"{% endif %}>
           {{ m.icon("dashboard", 18) }}<span>Painel</span>
         </a>
-        <a class="nav-item tooltip {% if active == 'challenges' %}active{% endif %}" href="/challenges" data-tip="Desafios" {% if active == 'challenges' %}aria-current="page"{% endif %}>
+        <button class="nav-item nav-search tooltip" id="nav-search" type="button" data-tip="Buscar (Ctrl K)">
+          {{ m.icon("search", 18) }}<span>Buscar</span><kbd>Ctrl K</kbd>
+        </button>
+
+        <div class="nav-label">Explorar</div>
+        <a class="nav-item tooltip {% if nav_host %}active{% endif %}" href="/desafios" data-tip="Desafios" {% if nav_host %}aria-current="page"{% endif %}>
           {{ m.icon("target", 18) }}<span>Desafios</span>
         </a>
-        <a class="nav-item tooltip {% if active == 'machines' %}active{% endif %}" href="/machines" data-tip="Máquinas" {% if active == 'machines' %}aria-current="page"{% endif %}>
-          {{ m.icon("server", 18) }}<span>Máquinas</span>
+        <a class="nav-item tooltip {% if nav_paths %}active{% endif %}" href="/trilhas" data-tip="Trilhas" {% if nav_paths %}aria-current="page"{% endif %}>
+          {{ m.icon("route", 18) }}<span>Trilhas</span>
         </a>
-
-        <div class="nav-label">Progressão</div>
-        <a class="nav-item tooltip {% if request.url.path.startswith('/learning-paths') %}active{% endif %}" href="/learning-paths" data-tip="Trilhas de aprendizado" {% if request.url.path.startswith('/learning-paths') %}aria-current="page"{% endif %}>
-          {{ m.icon("graduation", 18) }}<span>Trilhas de aprendizado</span>
+        <a class="nav-item tooltip {% if nav_learn %}active{% endif %}" href="/aprendizagem" data-tip="Aprendizagem" {% if nav_learn %}aria-current="page"{% endif %}>
+          {{ m.icon("graduation", 18) }}<span>Aprendizagem</span>
         </a>
-        <a class="nav-item tooltip {% if active == 'paths' %}active{% endif %}" href="/paths" data-tip="Trilhas de aprendizado" {% if active == 'paths' %}aria-current="page"{% endif %}>
-          {{ m.icon("route", 18) }}<span>Trilhas curadas</span>
-        </a>
-        <a class="nav-item tooltip {% if active == 'environments' %}active{% endif %}" href="/environments" data-tip="Ambientes" {% if active == 'environments' %}aria-current="page"{% endif %}>
+        <a class="nav-item tooltip {% if nav_labs %}active{% endif %}" href="/ambientes" data-tip="Ambientes" {% if nav_labs %}aria-current="page"{% endif %}>
           {{ m.icon("layers", 18) }}<span>Ambientes</span>
           {% if active_lab_count %}<span class="nav-badge live">{{ active_lab_count }}</span>{% endif %}
         </a>
-        <a class="nav-item tooltip {% if active == 'history' %}active{% endif %}" href="/profile#atividade" data-tip="Histórico de atividades">
-          {{ m.icon("history", 18) }}<span>Histórico de atividades</span>
-        </a>
 
-        <div class="nav-label">Inteligência</div>
-        <a class="nav-item tooltip {% if request.url.path == '/kb' or request.url.path.startswith('/kb/c/') or request.url.path.startswith('/kb/d/') or request.url.path.startswith('/kb/sources') %}active{% endif %}" href="/kb" data-tip="Biblioteca técnica">
-          {{ m.icon("books", 18) }}<span>Biblioteca técnica</span>
+        <div class="nav-label">Progresso</div>
+        <a class="nav-item tooltip {% if nav_ach %}active{% endif %}" href="/conquistas" data-tip="Conquistas" {% if nav_ach %}aria-current="page"{% endif %}>
+          {{ m.icon("award", 18) }}<span>Conquistas</span>
         </a>
-        <a class="nav-item tooltip {% if request.url.path == '/academy' or (request.url.path.startswith('/academy/') and not request.url.path.startswith('/academy/tools') and not request.url.path.startswith('/academy/glossary') and not request.url.path.startswith('/academy/cves') and not request.url.path.startswith('/academy/quick-reference')) %}active{% endif %}" href="/academy" data-tip="Academy">
-          {{ m.icon("book", 18) }}<span>Academy</span>
-        </a>
-        <a class="nav-item tooltip {% if request.url.path.startswith('/academy/tools') %}active{% endif %}" href="/academy/tools" data-tip="Biblioteca de ferramentas">
-          {{ m.icon("wrench", 18) }}<span>Biblioteca de ferramentas</span>
-        </a>
-        <a class="nav-item tooltip {% if request.url.path.startswith('/kb/payloads') %}active{% endif %}" href="/kb/payloads" data-tip="Payload Library">
-          {{ m.icon("package", 18) }}<span>Payload Library</span>
-        </a>
-        <a class="nav-item tooltip {% if request.url.path.startswith('/academy/quick-reference') or request.url.path.startswith('/academy/glossary') or request.url.path.startswith('/academy/cves') %}active{% endif %}" href="/academy/quick-reference" data-tip="Documentação" {% if request.url.path.startswith('/academy/quick-reference') or request.url.path.startswith('/academy/glossary') or request.url.path.startswith('/academy/cves') %}aria-current="page"{% endif %}>
-          {{ m.icon("file", 18) }}<span>Documentação</span>
-        </a>
-
-        <div class="nav-label">Operador</div>
-        <a class="nav-item tooltip {% if active == 'profile' %}active{% endif %}" href="/profile" data-tip="Perfil">
+        <a class="nav-item tooltip {% if path.startswith(('/perfil','/profile')) %}active{% endif %}" href="/perfil" data-tip="Perfil" {% if path.startswith(('/perfil','/profile')) %}aria-current="page"{% endif %}>
           {{ m.icon("user", 18) }}<span>Perfil</span>
         </a>
-        <a class="nav-item tooltip {% if active == 'settings' %}active{% endif %}" href="/settings" data-tip="Configurações">
-          {{ m.icon("settings", 18) }}<span>Configurações</span>
+
+        <div class="nav-label">Biblioteca</div>
+        <a class="nav-item tooltip {% if nav_library %}active{% endif %}" href="/biblioteca" data-tip="Biblioteca técnica" {% if nav_library %}aria-current="page"{% endif %}>
+          {{ m.icon("books", 18) }}<span>Biblioteca técnica</span>
         </a>
-        <a class="nav-item tooltip" href="/profile#progresso" data-tip="Estatísticas">
-          {{ m.icon("chart", 18) }}<span>Estatísticas</span>
+        <a class="nav-item tooltip {% if nav_academy %}active{% endif %}" href="/academy" data-tip="Academy" {% if nav_academy %}aria-current="page"{% endif %}>
+          {{ m.icon("book", 18) }}<span>Academy</span>
+        </a>
+        <a class="nav-item tooltip {% if path == '/settings' %}active{% endif %}" href="/settings" data-tip="Configurações" {% if path == '/settings' %}aria-current="page"{% endif %}>
+          {{ m.icon("settings", 18) }}<span>Configurações</span>
         </a>
       </nav>
 
       <div class="sidebar-foot">
-        <a class="level-card tooltip" href="/profile#progresso" data-tip="Nível {{ sidebar.level }} · {{ sidebar.xp }} XP">
+        <a class="level-card tooltip" href="/perfil#progressao" data-tip="Nível {{ sidebar.level }} · {{ sidebar.xp }} XP">
           <div class="level-top">
-            <span class="eyebrow">Nível {{ sidebar.level }}</span>
+            <span class="eyebrow">Nível {{ sidebar.level }} · {{ sidebar.callsign }}</span>
             <span class="level-number"><span class="when-expanded">{{ sidebar.title|upper }}</span><span class="when-collapsed">N{{ sidebar.level }}</span></span>
           </div>
           <div class="level-name">{{ sidebar.title }}<b>{{ sidebar.xp }} XP</b></div>
@@ -124,7 +121,7 @@
       <header class="topbar">
         <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Abrir navegação" aria-controls="sidebar" aria-expanded="false">{{ m.icon("menu", 20) }}</button>
         <div class="topbar-title">
-          <span class="crumb">{% block crumb %}Operações{% endblock %}</span>
+          <span class="crumb">{% block crumb %}Painel{% endblock %}</span>
           <h1>{% block page_title %}Painel{% endblock %}</h1>
         </div>
         <div class="topbar-actions">
@@ -133,14 +130,14 @@
             <span>Buscar no vault…</span>
             <kbd>Ctrl K</kbd>
           </button>
-          <a class="lab-pill {% if active_lab_count %}is-live{% endif %}" href="/environments" title="Ambientes de lab ativos">
+          <a class="lab-pill {% if active_lab_count %}is-live{% endif %}" href="/ambientes" title="Ambientes de lab ativos">
             <span class="status-dot"></span>
             <span>{{ active_lab_count }} lab{% if active_lab_count != 1 %}s{% endif %}</span>
           </a>
           {% if user %}
           <div class="user-menu">
             <button class="user-button" id="user-button" aria-haspopup="true" aria-expanded="false" aria-controls="user-dropdown">
-              <span class="avatar">{{ user.display_name[:1]|upper }}</span>
+              <span class="avatar avatar-callsign-{{ sidebar.accent }}">{{ user.display_name[:1]|upper }}</span>
               <span class="user-copy">
                 <strong>{{ user.display_name }}</strong>
                 <small>nível {{ sidebar.level }} · {{ sidebar.xp }} XP</small>
@@ -148,8 +145,9 @@
               {{ m.icon("chevron-down", 14) }}
             </button>
             <div class="user-dropdown" id="user-dropdown">
-              <a href="/profile">{{ m.icon("user", 15) }} Perfil</a>
-              <a href="/profile#progresso">{{ m.icon("chart", 15) }} Estatísticas</a>
+              <a href="/perfil">{{ m.icon("user", 15) }} Perfil</a>
+              <a href="/perfil#progressao">{{ m.icon("chart", 15) }} Progressão e habilidades</a>
+              <a href="/conquistas">{{ m.icon("award", 15) }} Conquistas</a>
               <a href="/settings">{{ m.icon("settings", 15) }} Configurações</a>
               <a href="/profile/export">{{ m.icon("copy", 15) }} Exportar progresso</a>
               <div class="dropdown-rule"></div>
@@ -176,7 +174,7 @@
       </main>
 
       <footer class="footer">
-        <span>REDVAULT · treinamento ofensivo local-first</span>
+        <span>REDVAULT · aprenda. explore. entenda. repita.</span>
         <span>uso autorizado apenas · <a href="/academy/methodology">manual de campo</a></span>
       </footer>
     </div>
@@ -186,7 +184,7 @@
     <div class="palette" role="dialog" aria-modal="true" aria-label="Busca">
       <div class="palette-input">
         {{ m.icon("search", 18) }}
-        <input type="text" id="palette-input" placeholder="Buscar desafios, máquinas e conteúdo da academia…" autocomplete="off" aria-label="Termo de busca">
+        <input type="text" id="palette-input" placeholder="Buscar desafios, máquinas, trilhas e conteúdo da academia…" autocomplete="off" aria-label="Termo de busca">
         <kbd>ESC</kbd>
       </div>
       <div class="palette-results" id="palette-results">

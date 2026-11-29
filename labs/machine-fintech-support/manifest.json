@@ -2,6 +2,7 @@
   "slug": "machine-fintech-support",
   "title": "Finch Support",
   "codename": "FINCH",
+  "subtitle": "Finch Support",
   "summary": "Um portal de suporte fintech expõe um backup de integração, confia no acesso da equipe a objetos e emite tokens de recuperação por meio de uma API de cases. Recupere o foothold do analista, faça pivot para o admin e então abuse do console de operações.",
   "category": "chain",
   "difficulty": "hard",

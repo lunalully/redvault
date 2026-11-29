@@ -2,6 +2,7 @@
   "slug": "recon-api-docs",
   "title": "Documentação para o que não está listado",
   "codename": "SENTINEL API",
+  "subtitle": "Documentação para o que não está listado",
   "summary": "O documento OpenAPI em produção inventaria um endpoint interno de resposta a incidentes e publica a sua debug key. Leia a referência gerada e reenvie a request documentada.",
   "category": "recon",
   "difficulty": "easy",

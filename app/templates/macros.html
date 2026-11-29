@@ -85,6 +85,12 @@
 {%- elif name == "info" -%}<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>
 {%- elif name == "mail" -%}<rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m3 7 9 6 9-6"/>
 {%- elif name == "git" -%}<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 3-3 3-6 3.5"/>
+{%- elif name == "compass" -%}<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>
+{%- elif name == "brain" -%}<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-1 5.5A3 3 0 0 0 7 18a3 3 0 0 0 5 1.5V5.5A2.5 2.5 0 0 0 9 4Z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 1 5.5A3 3 0 0 1 17 18a3 3 0 0 1-5 1.5"/>
+{%- elif name == "power" -%}<path d="M12 3v9"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/>
+{%- elif name == "medal" -%}<circle cx="12" cy="15" r="6"/><path d="m8.5 10-2-7h11l-2 7M12 12.5v2.5l1.6 1"/>
+{%- elif name == "flag-2" -%}<path d="M4 22V4M4 4h14l-2.5 4L18 12H4"/>
+{%- elif name == "check-list" -%}<path d="m3 6 2 2 4-4M3 14l2 2 4-4M13 6h8M13 14h8M13 20h8"/>
 {%- elif name == "sliders" -%}<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h9M17 18h3"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="18" r="2"/>
 {%- else -%}<circle cx="12" cy="12" r="8"/><path d="M12 8v5M12 16h.01"/>
 {%- endif -%}
@@ -152,4 +158,41 @@
   </div>
   {% if href %}<a class="link-arrow" href="{{ href }}">{{ cta or "VER TUDO" }} {{ icon("arrow-right", 12) }}</a>{% endif %}
 </div>
+{%- endmacro %}
+
+{# Lab catalog card (v2). Shared by Desafios, Trilhas and the dashboard. #}
+{% macro lab_card(challenge, progress=None, solved=none, compact=False, labels=None) -%}
+{%- set difficulty_labels = labels or {"beginner": "Iniciante", "easy": "Fácil", "medium": "Médio", "hard": "Difícil", "insane": "Insano"} -%}
+{%- set solved = solved or [] -%}
+{%- set completed = progress and progress.status == "completed" -%}
+{%- set started = progress and progress.status == "in_progress" and not completed -%}
+{%- set required = challenge.flags|selectattr("required")|list -%}
+{%- set found = required|selectattr("key", "in", solved)|list|length -%}
+<article class="lab-card tone-{{ challenge.category.slug if challenge.category else 'server' }} {% if completed %}is-solved{% elif started %}is-started{% endif %} {% if compact %}is-compact{% endif %}">
+  <div class="lab-card-head">
+    <span class="lab-glyph">{{ category_icon(challenge.category.slug, 16) if challenge.category else icon("target", 16) }}</span>
+    <span class="lab-cat">{{ challenge.category.name if challenge.category else "Geral" }}</span>
+    {{ difficulty_badge(challenge.difficulty, difficulty_labels.get(challenge.difficulty, challenge.difficulty)) }}
+  </div>
+  <h3 class="lab-title"><a href="/lab/{{ challenge.slug }}">{{ challenge.codename or challenge.title }}</a></h3>
+  <div class="lab-codename">{{ challenge.subtitle or challenge.title if challenge.codename else challenge.title }}</div>
+  {% if not compact %}<p class="lab-summary">{{ challenge.summary }}</p>{% endif %}
+  <div class="lab-meta">
+    <span>{{ icon("bolt", 11) }} {{ challenge.xp }} XP</span>
+    <span>{{ icon("clock", 11) }} {{ challenge.estimated_minutes }} min</span>
+    {% if required|length > 1 %}<span class="lab-flags">{{ icon("flag", 10) }} {{ found }}/{{ required|length }}</span>{% endif %}
+  </div>
+  <div class="lab-card-foot">
+    {% if completed %}
+    <span class="lab-state done">{{ icon("check-circle", 12) }} Concluído</span>
+    {% elif started %}
+    <span class="lab-state live">{{ icon("play", 11) }} Em andamento</span>
+    {% else %}
+    <span class="lab-state">{{ "Máquina" if challenge.kind != "challenge" else "Desafio" }}</span>
+    {% endif %}
+    <a class="lab-open" href="/lab/{{ challenge.slug }}" aria-label="Abrir laboratório {{ challenge.title }}">
+      {{ "Continuar" if started else "Abrir lab" }} {{ icon("arrow-right", 12) }}
+    </a>
+  </div>
+</article>
 {%- endmacro %}
