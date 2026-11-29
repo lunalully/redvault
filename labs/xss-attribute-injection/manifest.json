@@ -2,6 +2,7 @@
   "slug": "xss-attribute-injection",
   "title": "Aspas na caixa de busca",
   "codename": "SCOUTLIGHT",
+  "subtitle": "Aspas na caixa de busca",
   "summary": "Uma página de busca de campo reflete a query dentro de um atributo HTML sem escaping. Fechar o atributo permite que um event handler execute, e o bot do analista abre a URL reportada com um cookie de sessão legível.",
   "category": "xss",
   "difficulty": "easy",

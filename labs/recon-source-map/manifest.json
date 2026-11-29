@@ -2,6 +2,7 @@
   "slug": "recon-source-map",
   "title": "O mapa deixado para trás",
   "codename": "NORTHWIND RELEASE",
+  "subtitle": "O mapa deixado para trás",
   "summary": "Um bundle de produção sai junto com o source map. Recupere um token interno de release do TypeScript original e use-o para chamar um endpoint privilegiado de deployment.",
   "category": "recon",
   "difficulty": "easy",

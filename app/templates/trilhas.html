@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block title %}Trilhas{% endblock %}
+{% block crumb %}Explorar / Trilhas{% endblock %}
+{% block page_title %}Trilhas{% endblock %}
+
+{% macro level_tags(keys) -%}
+{% for key in keys %}{% set lvl = levels|selectattr("key", "equalto", key)|first %}{% if lvl %}<span class="level-tag level-tag-{{ key }}">{{ lvl.name }}</span>{% endif %}{% endfor %}
+{%- endmacro %}
+
+{% block content %}
+<section class="page-hero page-hero--paths">
+  <div>
+    <span class="eyebrow">Ordem deliberada · {{ path_cards|length }} trilhas de alvo · {{ programs|length }} programas</span>
+    <h2>Construa um método, não uma coleção.</h2>
+    <p>As <strong>trilhas de laboratório</strong> organizam os {{ total_labs }} alvos em sequência: cada degrau assume o vocabulário do anterior. Os <strong>programas</strong> são currículos completos com teoria, exercícios, avaliação e projeto final. Nenhum bloqueio é rígido — você pode abrir qualquer alvo direto do catálogo.</p>
+  </div>
+  <div class="catalog-summary">
+    <div class="summary-stat"><strong>{{ path_cards|selectattr("progress.completed", "gt", 0)|list|length }}</strong><span>Trilhas iniciadas</span></div>
+    <div class="summary-stat is-done"><strong>{{ programs|selectattr("pp.completed_all")|list|length }}</strong><span>Programas concluídos</span></div>
+  </div>
+</section>
+
+<section class="track-section">
+  <div class="section-head">
+    <div><span class="eyebrow">Por nível de experiência</span><h3>Comece pela trilha certa</h3></div>
+    <a class="link-arrow" href="/aprendizagem">Ver por nível {{ m.icon("arrow-right", 12) }}</a>
+  </div>
+  <div class="track-levels">
+    {% for level in levels %}
+    {% set level_cards = path_cards|selectattr("levels")|list %}
+    <div class="track-level">
+      <div class="track-level-head">
+        <span class="level-tag level-tag-{{ level.key }}">{{ level.name }}</span>
+        {% if level.key == current.key %}<span class="track-current">seu nível</span>{% endif %}
+      </div>
+      <p>{{ level.tagline }}</p>
+      <div class="track-level-links">
+        {% for card in path_cards if level.key in card.levels %}
+        <a href="/paths/{{ card.path.slug }}">{{ card.path.title }} <small>{{ card.progress.completed }}/{{ card.progress.total }}</small></a>
+        {% else %}
+        <span class="dim">A prática deste nível começa dentro dos programas.</span>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="track-section">
+  <div class="section-head">
+    <div><span class="eyebrow">Trilhas de laboratório</span><h3>Sequências de alvos</h3></div>
+    <span class="mono-label">{{ path_cards|length }} trilhas</span>
+  </div>
+  <div class="path-grid">
+    {% for card in path_cards %}
+    {% set path = card.path %}
+    {% set progress = card.progress %}
+    {% set done = progress.total and progress.completed == progress.total %}
+    {% set started = progress.completed > 0 and not done %}
+    <article class="path-card {% if done %}is-done{% elif started %}is-started{% endif %}">
+      <div class="path-card-head">
+        <span class="path-glyph">{{ m.icon(path.icon, 18) }}</span>
+        <div>
+          <h3><a href="/paths/{{ path.slug }}">{{ path.title }}</a></h3>
+          <div class="path-card-levels">{{ level_tags(card.levels) }}</div>
+        </div>
+        {% if not path.prerequisites %}<span class="badge badge--success">ponto de entrada</span>{% endif %}
+      </div>
+      <p class="path-card-desc">{{ path.description }}</p>
+      <div class="path-card-meta">
+        <span>{{ m.icon("target", 11) }} {{ progress.total }} alvos</span>
+        <span>{{ m.icon("clock", 11) }} ~{{ path.estimated_hours }}h</span>
+        {{ m.difficulty_badge(path.difficulty, difficulty_labels[path.difficulty]) }}
+      </div>
+      <div class="path-card-bar">
+        <div class="bar {% if done %}bar-green{% endif %}" role="progressbar" aria-valuenow="{{ progress.percent }}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso da trilha"><span style="width: {{ progress.percent }}%"></span></div>
+        <span>{{ progress.completed }}/{{ progress.total }} · {{ progress.percent }}%</span>
+      </div>
+      <div class="path-card-foot">
+        {% if done %}
+        <span class="lab-state done">{{ m.icon("check-circle", 12) }} Concluída</span>
+        {% elif started %}
+        <span class="lab-state live">{{ m.icon("play", 11) }} Em andamento</span>
+        {% else %}
+        <span class="lab-state">Não iniciada</span>
+        {% endif %}
+        <a class="btn btn-sm {% if started %}btn-primary{% endif %}" href="/paths/{{ path.slug }}">{{ "Continuar" if started else "Revisar" if done else "Abrir trilha" }} {{ m.icon("arrow-right", 12) }}</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="track-section">
+  <div class="section-head">
+    <div><span class="eyebrow">Programas de formação</span><h3>Currículos completos</h3></div>
+    <a class="link-arrow" href="/learning-paths">Explorar programas {{ m.icon("arrow-right", 12) }}</a>
+  </div>
+  <div class="program-grid">
+    {% for row in programs %}
+    {% set program = row.path %}
+    {% set pp = row.pp %}
+    <a class="program-card {% if pp.completed_all %}is-done{% endif %}" href="/learning-paths/{{ program.slug }}">
+      <div class="program-card-top">
+        <span class="program-glyph">{{ m.icon(program.icon, 17) }}</span>
+        <span class="program-domain">{{ program.domain|upper }}</span>
+        <span class="program-hours">~{{ program.estimated_hours }}h</span>
+      </div>
+      <h3>{{ program.title }}</h3>
+      <p>{{ program.summary }}</p>
+      <div class="program-card-meta">
+        <span>{{ program_modules.get(program.slug, 0) }} módulos</span>
+        <span>{{ pp.total }} atividades</span>
+        {% if program.prerequisites %}<span>{{ m.icon("lock", 10) }} {{ program.prerequisites|length }} pré-requisito{{ "s" if program.prerequisites|length != 1 }}</span>{% endif %}
+      </div>
+      <div class="path-card-bar">
+        <div class="bar {% if pp.completed_all %}bar-green{% endif %}"><span style="width: {{ pp.percent }}%"></span></div>
+        <span>{{ pp.percent }}%</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

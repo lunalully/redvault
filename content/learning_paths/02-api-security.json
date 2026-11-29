@@ -64,28 +64,32 @@
               "kind": "theory",
               "title": "Segurança de API: contratos, objetos e versões",
               "estimated_minutes": 30,
-              "academy_slug": "api-security"
+              "academy_slug": "api-security",
+              "level": "fundamentos"
             },
             {
               "slug": "api-m0-u1-lab-docs",
               "kind": "lab",
               "title": "Descobrir documentação exposta",
               "estimated_minutes": 20,
-              "challenge_slug": "recon-api-docs"
+              "challenge_slug": "recon-api-docs",
+              "level": "fundamentos"
             },
             {
               "slug": "api-m0-u1-lab-learning",
               "kind": "lab",
               "title": "Listagem de dados de aprendizado",
               "estimated_minutes": 20,
-              "challenge_slug": "recon-cloud-listing"
+              "challenge_slug": "recon-cloud-listing",
+              "level": "fundamentos"
             },
             {
               "slug": "api-m0-u1-ex-contract",
               "kind": "exercises",
               "title": "Exercício: escrever o contrato observado",
               "estimated_minutes": 45,
-              "body_md": "Escolha um lab de API no ar e, **sem ler o código do lab**, escreva o contrato observado:\n\n1. Liste cada rota com método, parâmetros (path, query, body) e status de sucesso.\n2. Marque quais rotas são idempotentes na prática (repita a request 3× e compare).\n3. Marque o que a documentação pública diz e onde a implementação diverge.\n\nA divergência entre documentação e implementação é o achado: registre as duas versões."
+              "body_md": "Escolha um lab de API no ar e, **sem ler o código do lab**, escreva o contrato observado:\n\n1. Liste cada rota com método, parâmetros (path, query, body) e status de sucesso.\n2. Marque quais rotas são idempotentes na prática (repita a request 3× e compare).\n3. Marque o que a documentação pública diz e onde a implementação diverge.\n\nA divergência entre documentação e implementação é o achado: registre as duas versões.",
+              "level": "fundamentos"
             }
           ]
         }
@@ -124,49 +128,56 @@
               "kind": "theory",
               "title": "BOLA: autorização em nível de objeto",
               "estimated_minutes": 25,
-              "kb_slug": "own-bola-autorizacao-objeto"
+              "kb_slug": "own-bola-autorizacao-objeto",
+              "level": "intermediario"
             },
             {
               "slug": "api-m1-u1-kb-access",
               "kind": "theory",
               "title": "Controle de acesso em revisão",
               "estimated_minutes": 25,
-              "academy_slug": "access-control"
+              "academy_slug": "access-control",
+              "level": "intermediario"
             },
             {
               "slug": "api-m1-u1-lab-bola",
               "kind": "lab",
               "title": "BOLA em contas",
               "estimated_minutes": 30,
-              "challenge_slug": "access-bola-accounts"
+              "challenge_slug": "access-bola-accounts",
+              "level": "intermediario"
             },
             {
               "slug": "api-m1-u1-lab-bfla",
               "kind": "lab",
               "title": "BFLA em admin",
               "estimated_minutes": 30,
-              "challenge_slug": "access-bfla-admin"
+              "challenge_slug": "access-bfla-admin",
+              "level": "intermediario"
             },
             {
               "slug": "api-m1-u1-lab-tenant",
               "kind": "lab",
               "title": "Tenant header",
               "estimated_minutes": 30,
-              "challenge_slug": "access-tenant-header"
+              "challenge_slug": "access-tenant-header",
+              "level": "intermediario"
             },
             {
               "slug": "api-m1-u1-lab-method",
               "kind": "lab",
               "title": "Method override",
               "estimated_minutes": 25,
-              "challenge_slug": "access-method-override"
+              "challenge_slug": "access-method-override",
+              "level": "intermediario"
             },
             {
               "slug": "api-m1-u1-lab-hpp",
               "kind": "lab",
               "title": "HTTP parameter pollution",
               "estimated_minutes": 30,
-              "challenge_slug": "access-http-parameter-pollution"
+              "challenge_slug": "access-http-parameter-pollution",
+              "level": "intermediario"
             }
           ]
         },
@@ -186,28 +197,32 @@
               "kind": "lab",
               "title": "Mass assignment",
               "estimated_minutes": 30,
-              "challenge_slug": "access-mass-assignment"
+              "challenge_slug": "access-mass-assignment",
+              "level": "intermediario"
             },
             {
               "slug": "api-m1-u2-lab-excessive",
               "kind": "lab",
               "title": "Excessive data exposure",
               "estimated_minutes": 30,
-              "challenge_slug": "api-excessive-data"
+              "challenge_slug": "api-excessive-data",
+              "level": "intermediario"
             },
             {
               "slug": "api-m1-u2-lab-pagination",
               "kind": "lab",
               "title": "Vazamento por paginação",
               "estimated_minutes": 35,
-              "challenge_slug": "api-pagination-leak"
+              "challenge_slug": "api-pagination-leak",
+              "level": "intermediario"
             },
             {
               "slug": "api-m1-u2-lab-version",
               "kind": "lab",
               "title": "Downgrade de versão",
               "estimated_minutes": 35,
-              "challenge_slug": "api-version-downgrade"
+              "challenge_slug": "api-version-downgrade",
+              "level": "intermediario"
             },
             {
               "slug": "api-m1-u2-assess",
@@ -243,7 +258,8 @@
                     "different role"
                   ]
                 }
-              ]
+              ],
+              "level": "intermediario"
             }
           ]
         }
@@ -282,35 +298,40 @@
               "kind": "theory",
               "title": "JWT: assinaturas, claims e chaves",
               "estimated_minutes": 30,
-              "academy_slug": "jwt"
+              "academy_slug": "jwt",
+              "level": "intermediario"
             },
             {
               "slug": "api-m2-u1-lab-weak",
               "kind": "lab",
               "title": "Chave fraca",
               "estimated_minutes": 30,
-              "challenge_slug": "auth-jwt-weak-key"
+              "challenge_slug": "auth-jwt-weak-key",
+              "level": "intermediario"
             },
             {
               "slug": "api-m2-u1-lab-alg",
               "kind": "lab",
               "title": "Algorithm confusion",
               "estimated_minutes": 40,
-              "challenge_slug": "auth-jwt-alg-confusion"
+              "challenge_slug": "auth-jwt-alg-confusion",
+              "level": "intermediario"
             },
             {
               "slug": "api-m2-u1-lab-kid",
               "kind": "lab",
               "title": "kid traversal",
               "estimated_minutes": 40,
-              "challenge_slug": "auth-jwt-kid-traversal"
+              "challenge_slug": "auth-jwt-kid-traversal",
+              "level": "intermediario"
             },
             {
               "slug": "api-m2-u1-lab-jku",
               "kind": "lab",
               "title": "jku injection",
               "estimated_minutes": 40,
-              "challenge_slug": "auth-jwt-jku-injection"
+              "challenge_slug": "auth-jwt-jku-injection",
+              "level": "intermediario"
             }
           ]
         },
@@ -331,42 +352,48 @@
               "kind": "theory",
               "title": "OpenID Connect: ID Token e validação",
               "estimated_minutes": 30,
-              "kb_slug": "own-oidc-openid-connect"
+              "kb_slug": "own-oidc-openid-connect",
+              "level": "intermediario"
             },
             {
               "slug": "api-m2-u2-kb-oauth",
               "kind": "theory",
               "title": "OAuth Misconfiguration",
               "estimated_minutes": 20,
-              "kb_slug": "patt-oauth-misconfiguration-readme"
+              "kb_slug": "patt-oauth-misconfiguration-readme",
+              "level": "intermediario"
             },
             {
               "slug": "api-m2-u2-lab-sso",
               "kind": "lab",
               "title": "Replay de assertion SSO",
               "estimated_minutes": 45,
-              "challenge_slug": "auth-sso-assertion-replay"
+              "challenge_slug": "auth-sso-assertion-replay",
+              "level": "intermediario"
             },
             {
               "slug": "api-m2-u2-lab-reset",
               "kind": "lab",
               "title": "Reset host poisoning",
               "estimated_minutes": 30,
-              "challenge_slug": "auth-reset-host"
+              "challenge_slug": "auth-reset-host",
+              "level": "intermediario"
             },
             {
               "slug": "api-m2-u2-lab-fixation",
               "kind": "lab",
               "title": "Session fixation",
               "estimated_minutes": 30,
-              "challenge_slug": "auth-session-fixation"
+              "challenge_slug": "auth-session-fixation",
+              "level": "intermediario"
             },
             {
               "slug": "api-m2-u2-lab-otp",
               "kind": "lab",
               "title": "Bruteforce de OTP",
               "estimated_minutes": 30,
-              "challenge_slug": "auth-otp-bruteforce"
+              "challenge_slug": "auth-otp-bruteforce",
+              "level": "intermediario"
             }
           ]
         }
@@ -406,21 +433,24 @@
               "kind": "theory",
               "title": "GraphQL Injection e enumeração de schema",
               "estimated_minutes": 25,
-              "kb_slug": "patt-graphql-injection-readme"
+              "kb_slug": "patt-graphql-injection-readme",
+              "level": "intermediario"
             },
             {
               "slug": "api-m3-u1-lab-field",
               "kind": "lab",
               "title": "Autorização por campo",
               "estimated_minutes": 40,
-              "challenge_slug": "api-graphql-field-auth"
+              "challenge_slug": "api-graphql-field-auth",
+              "level": "intermediario"
             },
             {
               "slug": "api-m3-u1-lab-batch",
               "kind": "lab",
               "title": "Batch endpoint auth",
               "estimated_minutes": 40,
-              "challenge_slug": "api-batch-endpoint-auth"
+              "challenge_slug": "api-batch-endpoint-auth",
+              "level": "intermediario"
             }
           ]
         },
@@ -440,21 +470,24 @@
               "kind": "lab",
               "title": "Webhook SSRF",
               "estimated_minutes": 35,
-              "challenge_slug": "server-ssrf-webhook"
+              "challenge_slug": "server-ssrf-webhook",
+              "level": "intermediario"
             },
             {
               "slug": "api-m3-u2-lab-race",
               "kind": "lab",
               "title": "Corrida em operação de API",
               "estimated_minutes": 40,
-              "challenge_slug": "logic-race-withdraw"
+              "challenge_slug": "logic-race-withdraw",
+              "level": "intermediario"
             },
             {
               "slug": "api-m3-u2-lab-otp",
               "kind": "lab",
               "title": "Ausência de rate limit em OTP",
               "estimated_minutes": 30,
-              "challenge_slug": "auth-otp-bruteforce"
+              "challenge_slug": "auth-otp-bruteforce",
+              "level": "intermediario"
             }
           ]
         }
@@ -492,21 +525,24 @@
               "kind": "lab",
               "title": "Máquina: Wayline Logistics",
               "estimated_minutes": 70,
-              "challenge_slug": "machine-logistics-api"
+              "challenge_slug": "machine-logistics-api",
+              "level": "intermediario"
             },
             {
               "slug": "api-m4-u1-lab-fintech",
               "kind": "lab",
               "title": "Máquina: Finch Support",
               "estimated_minutes": 70,
-              "challenge_slug": "machine-fintech-support"
+              "challenge_slug": "machine-fintech-support",
+              "level": "intermediario"
             },
             {
               "slug": "api-m4-u1-report",
               "kind": "project",
               "title": "Relatório de avaliação de API",
               "estimated_minutes": 90,
-              "body_md": "Produza o relatório de **uma** das máquinas deste módulo.\n\nObrigatório: inventário de endpoints com o método de descoberta; matriz de autorização (ator × objeto × função); cada achado com request/response; classificação OWASP API Top 10; correção por achado.\n\nO relatório deve permitir que outro operador reproduza cada achado."
+              "body_md": "Produza o relatório de **uma** das máquinas deste módulo.\n\nObrigatório: inventário de endpoints com o método de descoberta; matriz de autorização (ator × objeto × função); cada achado com request/response; classificação OWASP API Top 10; correção por achado.\n\nO relatório deve permitir que outro operador reproduza cada achado.",
+              "level": "intermediario"
             }
           ]
         }

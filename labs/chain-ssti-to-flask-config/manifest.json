@@ -2,6 +2,7 @@
   "slug": "chain-ssti-to-flask-config",
   "title": "Template de confiança",
   "codename": "TERRAFORM DESK",
+  "subtitle": "Template de confiança",
   "summary": "O Terraform Desk renderiza previews de notificação com render_template_string, o que expõe a config do Flask ao contexto do template. O SECRET_KEY da aplicação assina seu cookie de sessão, e uma vez conhecida essa chave um SecureCookieSession forjado torna o chamador um administrador.",
   "category": "chain",
   "difficulty": "hard",

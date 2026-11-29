@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block title %}Conquistas{% endblock %}
+{% block crumb %}Progresso / Conquistas{% endblock %}
+{% block page_title %}Conquistas e progressão{% endblock %}
+
+{% block content %}
+<section class="ach-hero">
+  <div class="ach-hero-level">
+    <span class="ach-level-badge">NÍVEL {{ stats.level }}</span>
+    <h2>{{ stats.level_title }}</h2>
+    <p>{{ stats.level_description }}</p>
+    <div class="ach-xp">
+      <strong>{{ xp }}</strong><span>XP total</span>
+    </div>
+    <div class="bar bar-xp"><span style="width: {{ stats.level_percent }}%"></span></div>
+    <div class="ach-xp-foot">
+      <span>faltam {{ stats.level_next - xp if stats.level_next > stats.level_floor else 0 }} XP para o próximo nível</span>
+      <span class="mono">{{ stats.level_floor }} → {{ stats.level_next if stats.level_next > stats.level_floor else "máx" }}</span>
+    </div>
+  </div>
+  <div class="ach-hero-stats">
+    <div><strong>{{ unlocked|length }}</strong><span>conquistas</span></div>
+    <div><strong>{{ locked|length }}</strong><span>a desbloquear</span></div>
+    <div><strong>+{{ bonus }}</strong><span>XP de bônus</span></div>
+    <div><strong>{{ stats.streak_days }}</strong><span>dias em sequência</span></div>
+  </div>
+</section>
+
+<section class="ach-section">
+  <div class="section-head">
+    <div><span class="eyebrow">Desbloqueadas · {{ unlocked|length }}</span><h3>Conquistadas</h3></div>
+    <span class="mono-label">condição verificada no servidor</span>
+  </div>
+  {% if unlocked %}
+  <div class="ach-grid">
+    {% for achievement in unlocked %}
+    {% set ua = owned[achievement.id] %}
+    <article class="ach-card is-unlocked">
+      <span class="ach-card-icon">{{ m.icon(achievement.icon, 20) }}</span>
+      <div class="ach-card-body">
+        <h4>{{ achievement.name }}</h4>
+        <p>{{ achievement.description }}</p>
+        <div class="ach-card-meta">
+          <span>{{ m.icon("check", 10) }} desbloqueada em {{ ua.unlocked_at.strftime("%d/%m/%Y") }}</span>
+          {% if achievement.xp_bonus %}<span class="ach-xp-tag">+{{ achievement.xp_bonus }} XP</span>{% endif %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="ach-empty">
+    {{ m.icon("award", 22) }}
+    <div><strong>Ainda sem conquistas.</strong> A primeira chega na primeira flag correta — comece por um alvo Curto do catálogo.</div>
+    <a class="btn btn-sm btn-primary" href="/desafios?dificuldade=beginner">Ver alvos iniciantes</a>
+  </div>
+  {% endif %}
+</section>
+
+<section class="ach-section">
+  <div class="section-head">
+    <div><span class="eyebrow">Próximas · {{ locked|length }}</span><h3>Em aberto</h3></div>
+  </div>
+  <div class="ach-grid ach-grid--locked">
+    {% for achievement in locked %}
+    <article class="ach-card">
+      <span class="ach-card-icon">{{ m.icon(achievement.icon, 20) }}</span>
+      <div class="ach-card-body">
+        <h4>{{ achievement.name }}</h4>
+        <p>{{ achievement.description }}</p>
+        <div class="ach-card-meta">
+          {% if achievement.xp_bonus %}<span class="ach-xp-tag">+{{ achievement.xp_bonus }} XP</span>{% endif %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+    {% if hidden_locked %}
+    <article class="ach-card ach-card-hidden">
+      <span class="ach-card-icon">{{ m.icon("lock", 20) }}</span>
+      <div class="ach-card-body">
+        <h4>Conquista oculta</h4>
+        <p>{{ hidden_locked|length }} conquista{{ "s" if hidden_locked|length != 1 }} secreta{{ "s" if hidden_locked|length != 1 }} ainda não revelada. Ela aparece quando a condição for cumprida.</p>
+      </div>
+    </article>
+    {% endif %}
+  </div>
+</section>
+
+<section class="ach-section">
+  <div class="section-head">
+    <div><span class="eyebrow">Progressão</span><h3>Os {{ levels|length }} níveis</h3></div>
+    <span class="mono-label">XP de laboratórios e bônus de conquista</span>
+  </div>
+  <ol class="level-ladder">
+    {% for row in levels %}
+    <li class="level-step {% if row.current %}is-current{% endif %} {% if row.reached %}is-reached{% endif %}">
+      <span class="level-step-num">{{ "%02d"|format(row.level) }}</span>
+      <div class="level-step-main">
+        <strong>{{ row.title }}</strong>
+        <small>{{ row.description }}</small>
+      </div>
+      <span class="level-step-call">{{ row.callsign }}</span>
+      <span class="level-step-xp mono">{{ row.floor }} XP{% if row.next_floor %} → {{ row.next_floor }}{% endif %}</span>
+      {% if row.current %}<span class="level-step-now">atual</span>{% elif row.reached %}<span class="level-step-done">{{ m.icon("check", 11) }}</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+{% if recent %}
+<section class="ach-section">
+  <div class="section-head"><div><span class="eyebrow">Recentes</span><h3>Trilha de desbloqueios</h3></div></div>
+  <div class="activity-list">
+    {% for item in recent %}
+    <div class="activity-row">
+      <span class="activity-icon level">{{ m.icon("award", 13) }}</span>
+      <div class="activity-body"><div>{{ item.message }}</div><small>{{ time_ago(item.created_at) }}</small></div>
+      {% if item.meta and item.meta.xp %}<span class="activity-xp">+{{ item.meta.xp }}</span>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

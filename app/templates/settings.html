@@ -16,6 +16,7 @@
 <div class="settings-grid">
   <nav class="settings-nav" aria-label="Seções de configuração">
     <a href="#identity">Identidade</a>
+    <a href="#level">Nível de experiência</a>
     <a href="#session">Sessão</a>
     <a href="#security">Postura de segurança</a>
     <a href="#data">Dados e exportação</a>
@@ -32,6 +33,23 @@
         <div class="settings-row"><div><strong>Usuário</strong><small>Identificador local imutável</small></div><code>{{ user.username }}</code></div>
         <div class="settings-row"><div><strong>Cadastrado em</strong><small>Data de criação da conta</small></div><span class="mono t-xs">{{ user.created_at.strftime("%d %b %Y · %H:%M") }}</span></div>
         <button class="btn btn-primary" type="submit">Salvar identidade</button>
+      </form>
+    </section>
+
+    <section class="form-card" id="level">
+      <h3>Nível de experiência</h3>
+      <p>O nível orienta as recomendações do painel e a trilha sugerida em <a href="/aprendizagem">Aprendizagem</a>. Nada é bloqueado: qualquer alvo continua acessível pelo catálogo.</p>
+      <form method="post" action="/bem-vindo" class="form-stack">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <div class="level-picker" role="radiogroup" aria-label="Nível de experiência">
+          {% for key, name, tier in [("new-recruit", "New Recruit", "Fundação"), ("field-operator", "Field Operator", "Intermediário"), ("specialist", "Specialist", "Avançado"), ("elite-operator", "Elite Operator", "Especialista")] %}
+          <label class="level-option level-option-{{ key }}">
+            <input type="radio" name="level" value="{{ key }}" required {% if experience.key == key %}checked{% endif %}>
+            <span><strong>{{ name }}</strong><small>{{ tier }}</small></span>
+          </label>
+          {% endfor %}
+        </div>
+        <button class="btn btn-primary" type="submit">{{ m.icon("check", 13) }} Salvar nível</button>
       </form>
     </section>
 

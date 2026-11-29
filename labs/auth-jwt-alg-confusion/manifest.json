@@ -2,6 +2,7 @@
   "slug": "auth-jwt-alg-confusion",
   "title": "O outro algoritmo",
   "codename": "CIPHERLINE",
+  "subtitle": "O outro algoritmo",
   "summary": "Um serviço de verificação aceita tokens `RS256` mas cai para `HS256`, usando a chave pública RSA como segredo HMAC. A chave pública verifica assinaturas, então também assina quando o verificador toma um atalho.",
   "category": "auth",
   "difficulty": "hard",

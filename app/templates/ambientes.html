@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block title %}Ambientes{% endblock %}
+{% block crumb %}Explorar / Ambientes{% endblock %}
+{% block page_title %}Ambientes{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero--env">
+  <div>
+    <span class="eyebrow">Gerenciador de labs · sandbox loopback</span>
+    <h2>O que está no ar agora.</h2>
+    <p>Cada laboratório é um processo separado em uma porta local dedicada. Esta é a central de controle: abra, reinicie ou pare qualquer alvo em execução. O histórico fica registrado para auditoria.</p>
+  </div>
+  <div class="catalog-summary">
+    <div class="summary-stat"><strong>{{ active_labs|length }}<small>/{{ max_labs }}</small></strong><span>slots em uso</span></div>
+    <div class="summary-stat"><strong>{{ history|length }}</strong><span>sessões recentes</span></div>
+    <a class="btn btn-primary btn-sm" href="/desafios">{{ m.icon("target", 13) }} Lançar alvo</a>
+  </div>
+</section>
+
+<div class="env-status">
+  <div class="env-status-item">
+    <span class="env-status-dot {{ 'is-ok' if bwrap else 'is-warn' }}"></span>
+    <div><strong>Isolamento</strong><span>{{ "bwrap ativo, sistema somente leitura, PID namespace privado" if bwrap else "bwrap ausente — labs rodam como processos nativos" }}</span></div>
+  </div>
+  <div class="env-status-item">
+    <span class="env-status-dot {{ 'is-ok' if bot.enabled else 'is-warn' }}"></span>
+    <div><strong>Navegador vítima</strong><span>{{ "Chromium headless habilitado para labs de XSS" if bot.enabled else "Desabilitado — labs de XSS ficam sem bot" }}</span></div>
+  </div>
+  <div class="env-status-item">
+    <span class="env-status-dot is-ok"></span>
+    <div><strong>Rede</strong><span>binding {{ lab_bind }} · desligamento em {{ idle_minutes }} min ocioso ou {{ lifetime_hours }}h de vida</span></div>
+  </div>
+</div>
+
+<section class="env-section">
+  <div class="section-head">
+    <div><span class="eyebrow">Processos ativos</span><h3>Laboratórios em execução <span class="dim" id="active-env-count">({{ active_labs|length }})</span></h3></div>
+    <span class="mono-label">máx. {{ max_labs }} simultâneos</span>
+  </div>
+  {% if active_labs %}
+  <div class="env-grid">
+    {% for entry in active_labs %}
+    <article class="env-card">
+      <div class="env-card-top">
+        <span class="env-card-glyph tone-{{ entry.challenge.category.slug if entry.challenge.category else 'server' }}">{{ m.category_icon(entry.challenge.category.slug, 16) if entry.challenge.category else m.icon("target", 16) }}</span>
+        <div>
+          <h3>{{ entry.challenge.title }}</h3>
+          <small>{{ entry.challenge.codename or "alvo" }} · PID {{ entry.lab.process.pid }}</small>
+        </div>
+        <span class="env-state"><span class="status-dot is-live"></span>no ar</span>
+      </div>
+      <div class="env-url">
+        {{ m.icon("external", 12) }}
+        <code>{{ lab_url(entry.lab.port) }}</code>
+        <button class="icon-btn" type="button" data-copy="{{ lab_url(entry.lab.port) }}" aria-label="Copiar URL">{{ m.icon("copy", 12) }}</button>
+      </div>
+      <div class="env-meta">
+        <span>{{ difficulty_labels.get(entry.challenge.difficulty, entry.challenge.difficulty) }}</span>
+        <span>início {{ entry.row.started_at.strftime("%H:%M:%S") if entry.row else "—" }}</span>
+        <span>{{ entry.row.reset_count if entry.row else 0 }} resets</span>
+      </div>
+      <div class="env-actions">
+        <a class="btn btn-primary btn-sm" href="{{ lab_url(entry.lab.port) }}" target="_blank" rel="noopener">{{ m.icon("external", 12) }} Abrir alvo</a>
+        <a class="btn btn-sm" href="/lab/{{ entry.challenge.slug }}">{{ m.icon("terminal", 12) }} Sala do lab</a>
+        <button class="btn btn-sm js-env-action" data-slug="{{ entry.challenge.slug }}" data-action="reset" type="button">{{ m.icon("refresh", 12) }} Reset</button>
+        <button class="btn btn-danger btn-sm js-env-action" data-slug="{{ entry.challenge.slug }}" data-action="stop" type="button">{{ m.icon("stop", 12) }} Parar</button>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="lab-empty">
+    {{ m.icon("server", 22) }}
+    <div>
+      <strong>Nenhum ambiente ativo.</strong>
+      <p>Abra um laboratório e clique em "Iniciar lab". O alvo aparece aqui com porta, PID e controles.</p>
+      <a class="btn btn-primary btn-sm" href="/desafios">{{ m.icon("target", 12) }} Explorar desafios</a>
+    </div>
+  </div>
+  {% endif %}
+</section>
+
+<section class="env-section">
+  <div class="section-head">
+    <div><span class="eyebrow">Registro de sessões</span><h3>Histórico recente</h3></div>
+    <span class="mono-label">últimos 24</span>
+  </div>
+  <div class="panel table-scroll">
+    <table class="history-table">
+      <thead><tr><th>Início</th><th>Alvo</th><th>Porta</th><th>Status</th><th>Resets</th><th>Observação</th></tr></thead>
+      <tbody>
+        {% for row, challenge in history %}
+        <tr>
+          <td class="mono" style="white-space:nowrap">{{ row.started_at.strftime("%d/%m %H:%M") }}</td>
+          <td><a href="/lab/{{ challenge.slug }}">{{ challenge.title }}</a></td>
+          <td class="mono">:{{ row.port }}</td>
+          <td><span class="{{ 'ok' if row.status == 'running' else 'bad' }}">{{ row.status }}</span></td>
+          <td class="mono">{{ row.reset_count }}</td>
+          <td class="muted">{{ row.error or "—" }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="muted">Nenhuma sessão ainda.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

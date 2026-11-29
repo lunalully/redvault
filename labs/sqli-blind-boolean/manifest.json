@@ -2,6 +2,7 @@
   "slug": "sqli-blind-boolean",
   "title": "O cofre de um bit",
   "codename": "GREYLOCK DIRECTORY",
+  "subtitle": "O cofre de um bit",
   "summary": "A busca de diretório da Greylock só responde se uma conta existe. O username é concatenado no SQL, então um predicado booleano sobre o cofre oculto transforma esse único bit em uma extração caractere por caractere.",
   "category": "sqli",
   "difficulty": "medium",

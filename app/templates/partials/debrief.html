@@ -1,0 +1,74 @@
+{% import "macros.html" as m %}
+{# Debrief técnico: "o que aconteceu → por quê → impacto → correção".
+   Usado no laboratório (depois de concluído ou com o walkthrough aberto) e, em
+   forma compacta, no painel. Nunca inventa texto: cada bloco lê o manifesto. #}
+<div class="debrief {% if compact %}debrief--compact{% endif %}">
+  <div class="debrief-head">
+    <span class="debrief-icon">{{ m.icon("brain", 18) }}</span>
+    <div>
+      <span class="eyebrow">debrief técnico</span>
+      <h3>Entenda o que você acabou de explorar</h3>
+    </div>
+    <span class="debrief-impact tone-{{ debrief.impact[2] }}">{{ debrief.impact[0] }}</span>
+  </div>
+
+  <div class="debrief-grid">
+    {% if debrief.happened %}
+    <section class="debrief-block">
+      <h4><span>01</span> O que aconteceu</h4>
+      <div class="prose debrief-prose">{{ md(debrief.happened) }}</div>
+    </section>
+    {% endif %}
+    {% if debrief.root_cause %}
+    <section class="debrief-block">
+      <h4><span>02</span> Por que a falha existe</h4>
+      <div class="prose debrief-prose">{{ md(debrief.root_cause) }}</div>
+    </section>
+    {% endif %}
+    {% if debrief.identification %}
+    <section class="debrief-block">
+      <h4><span>03</span> Como identificar</h4>
+      <ol class="debrief-steps">
+        {% for step in debrief.identification %}<li>{{ step }}</li>{% endfor %}
+      </ol>
+      <p class="debrief-note">Cada pergunta corresponde a um hint do alvo; os textos completos ficam no painel de hints.</p>
+    </section>
+    {% endif %}
+    <section class="debrief-block">
+      <h4><span>04</span> Impacto</h4>
+      <p class="debrief-impact-text"><strong>{{ debrief.impact[0] }}.</strong> {{ debrief.impact[1] }}</p>
+      {% if debrief.learned %}
+      <div class="debrief-tags">
+        {% for item in debrief.learned %}<span class="tech-chip">{{ item }}</span>{% endfor %}
+      </div>
+      {% endif %}
+    </section>
+    {% if debrief.mitigation %}
+    <section class="debrief-block debrief-block--fix">
+      <h4><span>05</span> Como corrigir</h4>
+      <div class="prose debrief-prose">{{ md(debrief.mitigation) }}</div>
+      <div class="debrief-fix">
+        <strong>Regra de implementação segura</strong>
+        <p>Valide no servidor, nunca no cliente. A mesma request deve ser negada para quem não é o dono do recurso — teste com duas contas, em dois navegadores.</p>
+        {% if debrief.references %}
+        <div class="debrief-refs">
+          {% for ref in debrief.references[:3] %}
+          <a href="{{ ref.url }}" target="_blank" rel="noopener noreferrer">{{ ref.title }} {{ m.icon("external", 10) }}</a>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </section>
+    {% endif %}
+  </div>
+  {% if full and debrief.references|length > 3 %}
+  <details class="debrief-more">
+    <summary>Todas as {{ debrief.references|length }} referências do alvo</summary>
+    <ul>
+      {% for ref in debrief.references %}
+      <li><a href="{{ ref.url }}" target="_blank" rel="noopener noreferrer">{{ ref.title }}</a> <span class="dim">{{ ref.source_type }}</span></li>
+      {% endfor %}
+    </ul>
+  </details>
+  {% endif %}
+</div>

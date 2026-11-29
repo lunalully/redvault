@@ -2,6 +2,7 @@
   "slug": "adv-cache-deception",
   "title": "O cache do privado",
   "codename": "CACHELINE",
+  "subtitle": "O cache do privado",
   "summary": "A borda da Cacheline trata paths de conta com `.css` como cacheáveis, mas a aplicação trata esses mesmos paths como páginas privadas. Envenene a cache com um request autenticado e depois recupere a página personalizada sem credenciais.",
   "category": "advanced",
   "difficulty": "hard",

@@ -10,6 +10,7 @@ from fastapi.templating import Jinja2Templates
 from sqlalchemy import delete, or_, select
 from sqlalchemy.orm import Session, selectinload
 
+from .catalog import catalog
 from .config import (
     CATEGORY_META,
     DIFFICULTIES,
@@ -163,6 +164,41 @@ async def dashboard(request: Request, db: Session = Depends(get_db)):
         if challenge:
             active_labs.append({"lab": lab, "challenge": challenge})
 
+    # REDVAULT 2.0 dashboard: level, onboarding and progress-based suggestions.
+    from .journey import (
+        LAB_PATH_LEVEL,
+        active_program_rows,
+        current_level,
+        has_real_activity,
+        is_onboarded,
+        load_settings,
+        next_activity_in_programs,
+        order_lab_cards,
+        programs_completed,
+        recommend_labs,
+    )
+    from .reviews import build_debrief, latest_completion
+    from .skills import skill_matrix
+
+    settings = load_settings(db, user.id)
+    experience = current_level(user.id, settings, stats["xp"])
+    progress_rows = list(progress_map.values())
+    any_activity = has_real_activity(progress_rows, db, user.id)
+    resume, next_steps = recommend_labs(challenges, progress_rows, experience, has_activity=any_activity)
+    program_steps = next_activity_in_programs(db, user.id, experience)
+    completed_programs = programs_completed(db, user)
+    matrix = skill_matrix(challenges, progress_rows)
+    last_challenge = latest_completion(challenges, progress_rows)
+    last_debrief = None
+    if last_challenge is not None:
+        last_debrief = build_debrief(last_challenge, last_challenge.hints, last_challenge.solution, last_challenge.references)
+    level_paths = [
+        card for card in path_cards if experience.key in LAB_PATH_LEVEL.get(card["path"].slug, ())
+    ]
+    level_paths = order_lab_cards(level_paths)
+    path_cards = level_paths
+    program_rows = active_program_rows(db, user, experience)
+
     recent_achievements = db.execute(
         select(Achievement, UserAchievement)
         .join(UserAchievement, UserAchievement.achievement_id == Achievement.id)
@@ -184,6 +220,16 @@ async def dashboard(request: Request, db: Session = Depends(get_db)):
         active_labs=active_labs,
         recent_achievements=recent_achievements,
         progress_map=progress_map,
+        experience=experience,
+        is_onboarded=is_onboarded(settings),
+        resume=resume,
+        next_steps=next_steps,
+        program_steps=program_steps,
+        completed_programs=completed_programs,
+        program_rows=program_rows,
+        skill_rows=matrix,
+        last_debrief=last_debrief,
+        last_debrief_challenge=last_challenge,
     )
 
 
@@ -191,81 +237,12 @@ async def dashboard(request: Request, db: Session = Depends(get_db)):
 # Challenges and machines
 # ---------------------------------------------------------------------------
 
-def _catalog(db: Session, user: User, kind: str | None = None):
-    query = select(Challenge).options(
-        selectinload(Challenge.category),
-        selectinload(Challenge.flags),
-    ).where(Challenge.status == "published")
-    if kind == "machines":
-        query = query.where(Challenge.kind.in_(["machine", "realistic"]))
-    elif kind == "challenges":
-        query = query.where(Challenge.kind == "challenge")
-    challenges = db.scalars(query).all()
-    progress_rows = db.scalars(select(Progress).where(Progress.user_id == user.id)).all()
-    progress_map = {p.challenge_id: p for p in progress_rows}
-    solved = {
-        row.challenge_id: set()
-        for row in progress_rows
-    }
-    for row in db.scalars(
-        select(FlagSubmission).where(FlagSubmission.user_id == user.id, FlagSubmission.status == "correct")
-    ).all():
-        solved.setdefault(row.challenge_id, set()).add(row.flag_key)
-    return challenges, progress_map, solved
+_catalog = catalog  # histórico: o carregador vive em app/catalog.py
 
 
-@router.get("/challenges", response_class=HTMLResponse)
-async def challenges_index(
-    request: Request,
-    category: str = "",
-    difficulty: str = "",
-    state: str = "all",
-    q: str = "",
-    tag: str = "",
-    db: Session = Depends(get_db),
-):
-    user = current_user(request, db)
-    if not user:
-        return RedirectResponse("/login?next=/challenges", status_code=303)
-    challenges, progress_map, solved = _catalog(db, user, kind="challenges")
-    filtered = []
-    for challenge in challenges:
-        progress = progress_map.get(challenge.id)
-        completed = bool(progress and progress.status == "completed")
-        if category and not (challenge.category and challenge.category.slug == category):
-            continue
-        if difficulty and challenge.difficulty != difficulty:
-            continue
-        if state == "solved" and not completed:
-            continue
-        if state == "unsolved" and completed:
-            continue
-        if state == "progress" and not (progress and progress.status == "in_progress" and not completed):
-            continue
-        if tag and tag.lower() not in [str(t).lower() for t in (challenge.tags or [])]:
-            continue
-        if q:
-            needle = q.lower()
-            haystack = " ".join(
-                [challenge.title, challenge.codename, challenge.summary, " ".join(challenge.tags or []), " ".join(challenge.tech or [])]
-            ).lower()
-            if needle not in haystack:
-                continue
-        filtered.append(challenge)
-    filtered.sort(key=lambda c: (DIFFICULTIES.index(c.difficulty), c.sort_order, c.title))
-    categories = db.scalars(select(Category).order_by(Category.sort_order)).all()
-    category_counts = {
-        c.slug: len([x for x in challenges if x.category_id == c.id]) for c in categories
-    }
-    completed_count = len([c for c in challenges if progress_map.get(c.id) and progress_map[c.id].status == "completed"])
-    all_tags = sorted({str(t) for c in challenges for t in (c.tags or [])})
-    return render(
-        request, db, "challenges.html", user, "challenges",
-        challenges=filtered, categories=categories, category_counts=category_counts,
-        progress_map=progress_map, solved=solved, completed_count=completed_count,
-        total_count=len(challenges), filters={"category": category, "difficulty": difficulty, "state": state, "q": q, "tag": tag},
-        all_tags=all_tags,
-    )
+@router.get("/challenges", include_in_schema=False)
+async def legacy_challenges_redirect() -> RedirectResponse:
+    return RedirectResponse("/desafios", status_code=308)
 
 
 @router.get("/challenges/{slug}", response_class=HTMLResponse)
@@ -282,16 +259,10 @@ async def challenge_detail(request: Request, slug: str, db: Session = Depends(ge
 
 
 @router.get("/machines", response_class=HTMLResponse)
-async def machines_index(request: Request, db: Session = Depends(get_db)):
-    user = current_user(request, db)
-    if not user:
-        return RedirectResponse("/login?next=/machines", status_code=303)
-    challenges, progress_map, solved = _catalog(db, user, kind="machines")
-    challenges.sort(key=lambda c: (DIFFICULTIES.index(c.difficulty), c.sort_order))
-    return render(
-        request, db, "machines.html", user, "machines",
-        machines=challenges, progress_map=progress_map, solved=solved,
-    )
+async def machines_index() -> RedirectResponse:
+    # The machine catalog moved to /trilhas (machines section); the detail page
+    # /machines/<slug> is unchanged.
+    return RedirectResponse("/trilhas", status_code=308)
 
 
 @router.get("/machines/{slug}", response_class=HTMLResponse)
@@ -345,6 +316,10 @@ def _render_item(request: Request, db: Session, user: User, challenge: Challenge
         ).all()
     }
     latest_lab = lab_manager.active_for(user.id, challenge.id)
+    from .reviews import build_debrief, debrief_open
+
+    debrief = build_debrief(challenge, challenge.hints, challenge.solution, challenge.references)
+    debrief_ready = debrief_open(progress)
     lab_row = None
     if latest_lab:
         from .models import LabSession
@@ -371,7 +346,7 @@ def _render_item(request: Request, db: Session, user: User, challenge: Challenge
         submissions=submissions, all_hints_unlocked=all_hints_unlocked,
         required_flags=required, completed=completed,
         remaining_required=[f for f in required if f.key not in solved],
-        lab_mode=lab_mode,
+        lab_mode=lab_mode, debrief=debrief, debrief_ready=debrief_ready,
     )
 
 
@@ -401,16 +376,9 @@ async def lab_page(request: Request, slug: str, db: Session = Depends(get_db)):
 # ---------------------------------------------------------------------------
 
 @router.get("/paths", response_class=HTMLResponse)
-async def paths_index(request: Request, db: Session = Depends(get_db)):
-    user = current_user(request, db)
-    if not user:
-        return RedirectResponse("/login?next=/paths", status_code=303)
-    paths = db.scalars(select(Path).order_by(Path.sort_order)).all()
-    cards = []
-    for path in paths:
-        prog = path_progress(db, user, path)
-        cards.append({"path": path, "progress": prog})
-    return render(request, db, "paths.html", user, "paths", cards=cards)
+async def paths_index() -> RedirectResponse:
+    # Curated lab sequences now live on /trilhas, together with the programs.
+    return RedirectResponse("/trilhas", status_code=308)
 
 
 @router.get("/paths/{slug}", response_class=HTMLResponse)
@@ -593,38 +561,10 @@ async def kb_sources(request: Request, db: Session = Depends(get_db)):
 # ---------------------------------------------------------------------------
 
 @router.get("/profile", response_class=HTMLResponse)
-async def profile(request: Request, db: Session = Depends(get_db)):
-    user = current_user(request, db)
-    if not user:
-        return RedirectResponse("/login?next=/profile", status_code=303)
-    stats = stats_for(db, user)
-    achievements = db.scalars(select(Achievement).order_by(Achievement.sort_order)).all()
-    owned = {
-        ua.achievement_id: ua
-        for ua in db.scalars(select(UserAchievement).where(UserAchievement.user_id == user.id)).all()
-    }
-    submissions = db.execute(
-        select(FlagSubmission, Challenge)
-        .join(Challenge, Challenge.id == FlagSubmission.challenge_id)
-        .where(FlagSubmission.user_id == user.id)
-        .order_by(FlagSubmission.created_at.desc())
-        .limit(60)
-    ).all()
-    hint_rows = db.execute(
-        select(Hint, Challenge, HintUnlock)
-        .join(Challenge, Challenge.id == Hint.challenge_id)
-        .join(HintUnlock, HintUnlock.hint_id == Hint.id)
-        .where(HintUnlock.user_id == user.id)
-        .order_by(HintUnlock.created_at.desc())
-        .limit(40)
-    ).all()
-    paths = db.scalars(select(Path).order_by(Path.sort_order)).all()
-    path_cards = [{"path": p, "progress": path_progress(db, user, p)} for p in paths]
-    return render(
-        request, db, "profile.html", user, "profile",
-        stats=stats, achievements=achievements, owned=owned,
-        submissions=submissions, hint_rows=hint_rows, path_cards=path_cards,
-    )
+async def profile() -> RedirectResponse:
+    # The operator dossier moved to /perfil (skill matrix, recommendations,
+    # activity). /profile/export keeps its original path.
+    return RedirectResponse("/perfil", status_code=308)
 
 
 @router.get("/profile/export")
@@ -664,7 +604,7 @@ async def export_profile(request: Request, db: Session = Depends(get_db)):
             for s in submissions
         ],
         "achievements": [row[0] for row in owned],
-        "summary": {k: v for k, v in stats.items() if k not in {"progress_map", "completed_ids", "recent_activity", "category_stats", "difficulty_stats", "activity_14d", "mastered_categories", "weakest_categories"}},
+        "summary": {k: v for k, v in stats.items() if k not in {"progress_map", "completed_ids", "recent_activity", "category_stats", "difficulty_stats", "activity_14d", "mastered_categories", "weakest_categories", "last_activity_at", "last_solve_at"}},
     }
     response = JSONResponse(payload)
     response.headers["Content-Disposition"] = 'attachment; filename="redvault-progress.json"'
@@ -684,25 +624,8 @@ def _lab_view(db: Session) -> dict:
 
 
 @router.get("/environments", response_class=HTMLResponse)
-async def environments(request: Request, db: Session = Depends(get_db)):
-    user = current_user(request, db)
-    if not user:
-        return RedirectResponse("/login?next=/environments", status_code=303)
-    from .bot import bot_status
-
-    lab_view = _lab_view(db)
-    history = db.execute(
-        select(LabSession, Challenge)
-        .join(Challenge, Challenge.id == LabSession.challenge_id)
-        .where(LabSession.user_id == user.id)
-        .order_by(LabSession.started_at.desc())
-        .limit(24)
-    ).all()
-    return render(
-        request, db, "environments.html", user, "environments",
-        active_labs=lab_view["active"], max_labs=MAX_ACTIVE_LABS,
-        history=history, bot=bot_status(), bwrap=USE_BWRAP,
-    )
+async def environments() -> RedirectResponse:
+    return RedirectResponse("/ambientes", status_code=308)
 
 
 @router.get("/settings", response_class=HTMLResponse)
@@ -711,7 +634,14 @@ async def settings_page(request: Request, db: Session = Depends(get_db)):
     if not user:
         return RedirectResponse("/login?next=/settings", status_code=303)
     stats = stats_for(db, user)
-    return render(request, db, "settings.html", user, "settings", stats=stats)
+    from .journey import current_level, load_settings
+
+    settings = load_settings(db, user.id)
+    experience = current_level(user.id, settings, stats["xp"])
+    return render(
+        request, db, "settings.html", user, "settings",
+        stats=stats, settings=settings, experience=experience,
+    )
 
 
 @router.post("/settings/profile")

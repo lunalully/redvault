@@ -2,6 +2,7 @@
   "slug": "sqli-second-order",
   "title": "O relatório lembra",
   "codename": "LEDGERLINE CRM",
+  "subtitle": "O relatório lembra",
   "summary": "A Ledgerline parametriza corretamente a criação de contas, mas depois reutiliza o username armazenado numa query de relatório sem binding. Plante um payload no username e dispare uma query posterior.",
   "category": "sqli",
   "difficulty": "medium",

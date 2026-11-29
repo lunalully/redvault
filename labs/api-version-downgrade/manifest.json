@@ -2,6 +2,7 @@
   "slug": "api-version-downgrade",
   "title": "A porta obsoleta",
   "codename": "LEGACY LEDGER",
+  "subtitle": "A porta obsoleta",
   "summary": "O Legacy Ledger ainda serve um endpoint de contas v1 sem autenticação. A API v2 atual mascara dados e exige auth, mas o handler antigo aceita um parâmetro `user` arbitrário e serializa o modelo legado.",
   "category": "api",
   "difficulty": "easy",

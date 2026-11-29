@@ -2,6 +2,7 @@
   "slug": "sqli-stacked-update",
   "title": "Busca de suporte empilhada da Nimbus",
   "codename": "HELPDESK NIMBUS",
+  "subtitle": "Busca de suporte empilhada da Nimbus",
   "summary": "Um help desk monta um script SQLite por concatenação de strings e o executa com executescript. Um UPDATE stacked promove uma conta de cliente a administrador.",
   "category": "sqli",
   "difficulty": "medium",

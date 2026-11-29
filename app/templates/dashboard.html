@@ -1,232 +1,231 @@
 {% extends "base.html" %}
 {% import "macros.html" as m %}
 {% block title %}Painel{% endblock %}
-{% block crumb %}Operações / Visão geral{% endblock %}
+{% block crumb %}Painel / Visão geral{% endblock %}
 {% block page_title %}Painel{% endblock %}
 
 {% block content %}
 {% set name = (user.display_name or user.username).split(" ")[0] %}
-{% set next_item = active_path.path.items[active_path.progress.completed] if active_path and active_path.path.items|length > active_path.progress.completed else None %}
+{% set level_paths = path_cards|selectattr("levels")|list %}
 
-<section class="dash-hero">
-  <div class="hero-copy">
-    <div class="hero-kicker">
+{# Bloco 1 — Boas-vindas: quem é você, onde está e o que fazer agora. #}
+<section class="home-hero">
+  <div class="home-hero-copy">
+    <div class="home-kicker">
       <span class="status-dot is-live"></span>
-      <span class="eyebrow">{{ stats.completed_items }}/{{ stats.total_items }} alvos concluídos · ambiente online</span>
+      <span class="eyebrow">{{ experience.name }} · nível {{ stats.level }} · {{ sidebar.callsign }}</span>
     </div>
-    <h2>Bem-vindo de volta, <span class="grad">{{ name }}</span>.<br>{{ "Cada sistema tem uma superfície de ataque." }}</h2>
-    <p class="hero-lede">
-      {{ "Encontre a sua próxima." }}
-      {% if next_item %}
-      Sua próxima etapa em <strong>{{ active_path.path.title }}</strong> é <strong>{{ next_item.challenge.title }}</strong>.
-      {% elif active_labs %}
-      Você tem {{ active_labs|length }} ambiente{{ "s" if active_labs|length != 1 }} no ar agora — retome de onde parou.
+    <h2>{{ "Bem-vindo de volta" if stats.completed_items else "Bem-vindo" }}, <span class="home-name">{{ name }}</span>.</h2>
+    <p class="home-lede">
+      {% if resume %}
+      Você tem <strong>{{ resume.challenge.title }}</strong> em andamento. Retome a hipótese que ficou aberta.
+      {% elif program_steps %}
+      O próximo passo em <strong>{{ program_steps[0].program_title }}</strong> é <strong>{{ program_steps[0].title }}</strong>.
+      {% elif next_steps %}
+      Nenhum alvo aberto. Um bom próximo degrau para o seu nível é <strong>{{ next_steps[0].challenge.title }}</strong>.
+      {% elif stats.completed_items %}
+      Todo o catálogo publicado está concluído. Revise as cadeias ou repita um alvo sem hints.
       {% else %}
-      Comece por um alvo curto, capture uma flag e deixe o rastro em evidência.
+      Comece pela trilha de fundamentos: a superfície de ataque mais simples é a que ensina o método.
       {% endif %}
     </p>
-    <div class="hero-actions">
-      {% if next_item %}
-      <a class="btn btn-primary btn-lg" href="/challenges/{{ next_item.challenge.slug }}">
-        {{ m.icon("play", 14) }} Continuar trilha
-      </a>
+    <div class="home-actions">
+      {% if resume %}
+      <a class="btn btn-primary btn-lg" href="/lab/{{ resume.challenge.slug }}">{{ m.icon("play", 14) }} Continuar laboratório</a>
+      {% elif program_steps %}
+      <a class="btn btn-primary btn-lg" href="{{ program_steps[0].url }}">{{ m.icon("play", 14) }} Continuar aprendendo</a>
       {% else %}
-      <a class="btn btn-primary btn-lg" href="/challenges">{{ m.icon("target", 15) }} Explorar desafios</a>
+      <a class="btn btn-primary btn-lg" href="/desafios?dificuldade=beginner">{{ m.icon("target", 14) }} Escolher um alvo</a>
       {% endif %}
-      <a class="btn btn-lg" href="/machines">{{ m.icon("server", 15) }} Máquinas completas</a>
-      {% if active_labs %}
-      <a class="btn btn-ghost btn-lg" href="/environments">{{ m.icon("layers", 15) }} {{ active_labs|length }} lab{{ "s" if active_labs|length != 1 }} ativo{{ "s" if active_labs|length != 1 }}</a>
-      {% endif %}
+      <a class="btn btn-lg" href="/trilhas">{{ m.icon("route", 14) }} Ver trilhas</a>
+      <a class="btn btn-ghost btn-lg" href="/perfil#recomendacoes">Recomendações para mim</a>
     </div>
   </div>
-
-  <div class="hero-side">
-    <div class="hero-level">
-      <div class="hero-level-top">
-        <div>
-          <span class="eyebrow">credencial do operador</span>
-          <div class="hero-level-name">{{ stats.level_title }}</div>
-        </div>
-        <span class="level-number">nível {{ stats.level }}</span>
-      </div>
-      <div class="hero-level-xp">{{ stats.xp }}<small>XP</small></div>
-      <div class="bar bar-xp"><span style="width: {{ stats.level_percent }}%"></span></div>
-      <div class="hero-level-foot">
-        <span>{{ stats.level_percent }}% para o próximo nível</span>
-        <span class="mono">{{ stats.level_floor }} → {{ stats.level_next if stats.level_next > stats.level_floor else "máx" }}</span>
-      </div>
+  <div class="home-hero-level">
+    <div class="home-level-top">
+      <span class="eyebrow">credencial do operador</span>
+      <span class="level-pill">NÍVEL {{ stats.level }}</span>
     </div>
-    <div class="hero-mini-grid">
-      <div class="hero-mini">
-        <strong>{{ stats.completed_challenges }}</strong>
-        <span>desafios</span>
-      </div>
-      <div class="hero-mini">
-        <strong>{{ stats.completed_machines }}</strong>
-        <span>máquinas</span>
-      </div>
-      <div class="hero-mini is-success">
-        <strong>{{ stats.accuracy }}%</strong>
-        <span>precisão</span>
-      </div>
+    <div class="home-level-title">{{ stats.level_title }}</div>
+    <div class="home-level-xp">{{ stats.xp }}<small>XP</small></div>
+    <div class="bar bar-xp"><span style="width: {{ stats.level_percent }}%"></span></div>
+    <div class="home-level-foot">
+      <span>{{ stats.level_percent }}% para o próximo nível</span>
+      <span class="mono">{{ stats.level_floor }} → {{ stats.level_next if stats.level_next > stats.level_floor else "máx" }}</span>
+    </div>
+    <div class="home-level-stats">
+      <div><strong>{{ stats.completed_items }}</strong><span>alvos</span></div>
+      <div><strong>{{ stats.achievements_count }}</strong><span>conquistas</span></div>
+      <div><strong>{{ stats.streak_days }}</strong><span>dias seguidos</span></div>
     </div>
   </div>
 </section>
 
-<div class="stat-grid">
-  <div class="stat-tile tone-sqli">
-    <div class="stat-top"><span class="stat-label">XP total</span><span class="stat-icon">{{ m.icon("bolt", 15) }}</span></div>
-    <div class="stat-value">{{ stats.xp }}</div>
-    <div class="stat-foot"><span>{{ stats.level_title }} · nível {{ stats.level }}</span></div>
-  </div>
-  <div class="stat-tile tone-api">
-    <div class="stat-top"><span class="stat-label">Conclusão</span><span class="stat-icon">{{ m.icon("chart", 15) }}</span></div>
-    <div class="stat-value">{{ stats.completion_rate }}<small>%</small></div>
-    <div class="stat-foot">
-      <span>{{ stats.completed_items }} de {{ stats.total_items }}</span>
-      {{ m.progress_bar(stats.completion_rate) }}
+{# Bloco 2 — Estatísticas reais (todas persistidas no banco). #}
+{% if not stats.completed_items and not stats.in_progress_count %}
+{# Início do zero: primeiro passo evidente, sem depender de dados que ainda não existem. #}
+<section class="home-onboard">
+  <div class="home-onboard-copy">
+    <span class="eyebrow">{{ "Passo zero" if not is_onboarded else "Primeiro alvo" }}</span>
+    <h3>{{ "Nunca usou um terminal? Comece por aqui." if not is_onboarded else "Escolha o primeiro alvo e capture a primeira flag." }}</h3>
+    <p>Antes de atacar, entenda o que um serviço expõe: uma URL, um parâmetro, um cookie. A trilha de fundamentos conduz do reconhecimento à primeira flag em ordem, com explicação antes de cada ataque — e cada laboratório mostra o alvo passo a passo.</p>
+    <div class="home-actions">
+      {% if not is_onboarded %}
+      <a class="btn btn-primary" href="/bem-vindo">{{ m.icon("compass", 13) }} Escolher meu ponto de partida</a>
+      {% endif %}
+      <a class="btn {% if is_onboarded %}btn-primary{% endif %}" href="/paths/web-pentest-fundamentals">Abrir Fundamentos de Pentest Web</a>
+      <a class="btn btn-ghost" href="/aprendizagem">Ver os 4 níveis</a>
     </div>
   </div>
-  <div class="stat-tile tone-upload">
-    <div class="stat-top"><span class="stat-label">Sem hint</span><span class="stat-icon">{{ m.icon("eye-off", 15) }}</span></div>
-    <div class="stat-value">{{ stats.no_hint_solves }}</div>
-    <div class="stat-foot"><span>{{ stats.hints_used }} hint{{ "s" if stats.hints_used != 1 }} usados</span></div>
-  </div>
-  <div class="stat-tile tone-auth">
-    <div class="stat-top"><span class="stat-label">Tempo de lab</span><span class="stat-icon">{{ m.icon("clock", 15) }}</span></div>
-    <div class="stat-value">{{ duration(stats.time_spent_seconds) }}</div>
-    <div class="stat-foot"><span>{{ stats.submissions_total }} envios de flag</span></div>
-  </div>
-</div>
+  <ol class="home-start-steps">
+    <li><span>01</span><div><strong>Reconheça</strong><small>A exportação esquecida · 12 min · iniciante</small></div><a href="/lab/recon-backup-vault">Abrir</a></li>
+    <li><span>02</span><div><strong>Entenda HTTP</strong><small>Manual de campo · leitura</small></div><a href="/academy/methodology">Ler</a></li>
+    <li><span>03</span><div><strong>Valide acesso</strong><small>Acesso sequencial · 15 min · iniciante</small></div><a href="/lab/access-idor-invoices">Abrir</a></li>
+  </ol>
+</section>
+{% endif %}
 
-<div class="dash-columns">
-  <div class="dash-col">
-    {% if active_path %}
-    <section class="continue-card">
-      <div class="continue-head">
-        <div>
-          <span class="eyebrow">continuar estudando</span>
-          <div class="continue-title">{{ active_path.path.title }}</div>
-          <p class="continue-desc">{{ active_path.path.description[:150] }}{% if active_path.path.description|length > 150 %}…{% endif %}</p>
-        </div>
-        <span class="badge badge--accent tone-auth">{{ active_path.progress.percent }}%</span>
-      </div>
-      {% if next_item %}
-      <div class="continue-next">
-        <span class="continue-next-icon">{{ m.category_icon(next_item.challenge.category.slug, 16) if next_item.challenge.category else m.icon("target", 16) }}</span>
-        <div class="continue-next-main">
-          <strong>Próxima atividade · {{ next_item.challenge.title }}</strong>
-          <small>
-            {% if next_item.challenge.category %}{{ next_item.challenge.category.name }} · {% endif %}
-            {{ difficulty_labels[next_item.challenge.difficulty] }} · {{ next_item.challenge.estimated_minutes }} min · {{ next_item.challenge.xp }} XP
-          </small>
-        </div>
-        <a class="btn btn-primary btn-sm" href="/challenges/{{ next_item.challenge.slug }}">{{ m.icon("play", 12) }} Abrir</a>
-      </div>
-      {% endif %}
-      <div class="seg-steps" aria-hidden="true">
-        {% for item in active_path.path.items %}
-        <i class="{% if loop.index <= active_path.progress.completed %}done{% elif loop.index == active_path.progress.completed + 1 %}current{% endif %}"></i>
-        {% endfor %}
-      </div>
-      <div class="continue-foot">
-        <span class="continue-meta">
-          <span>{{ active_path.progress.completed }}/{{ active_path.progress.total }} etapas</span>
-          <span>~{{ active_path.path.estimated_hours }}h estimadas</span>
-        </span>
-        <a class="link-arrow" href="/paths/{{ active_path.path.slug }}">Ver trilha {{ m.icon("arrow-right", 12) }}</a>
-      </div>
-    </section>
-    {% endif %}
+<section class="home-stats" aria-label="Estatísticas do operador">
+  <div class="home-stat"><span class="home-stat-icon">{{ m.icon("bolt", 14) }}</span><div><strong>{{ stats.xp }}</strong><span>XP total</span></div></div>
+  <div class="home-stat"><span class="home-stat-icon">{{ m.icon("target", 14) }}</span><div><strong>{{ stats.completed_challenges }}<small>/{{ stats.total_challenges }}</small></strong><span>desafios</span></div></div>
+  <div class="home-stat"><span class="home-stat-icon">{{ m.icon("skull", 14) }}</span><div><strong>{{ stats.completed_machines }}<small>/{{ stats.total_machines }}</small></strong><span>máquinas</span></div></div>
+  <div class="home-stat"><span class="home-stat-icon">{{ m.icon("award", 14) }}</span><div><strong>{{ stats.achievements_count }}</strong><span>conquistas</span></div></div>
+  <div class="home-stat"><span class="home-stat-icon">{{ m.icon("graduation", 14) }}</span><div><strong>{{ completed_programs }}</strong><span>programas</span></div></div>
+  <div class="home-stat"><span class="home-stat-icon">{{ m.icon("chart", 14) }}</span><div><strong>{{ stats.completion_rate }}<small>%</small></strong><span>do catálogo</span></div></div>
+</section>
 
-    <section class="panel">
-      <div class="panel-head">
-        <div><span class="eyebrow">próximo objetivo</span><h3>Alvos recomendados</h3></div>
-        <a class="link-arrow" href="/challenges">Todos os alvos {{ m.icon("arrow-right", 12) }}</a>
-      </div>
-      <div class="rec-list">
-        {% for challenge in recommended %}
-        <a class="rec-row tone-{{ challenge.category.slug if challenge.category else 'server' }}" href="/challenges/{{ challenge.slug }}">
-          <span class="rec-icon">{{ m.category_icon(challenge.category.slug, 17) if challenge.category else m.icon("target", 17) }}</span>
-          <div class="rec-main">
-            <strong>{{ challenge.title }}</strong>
-            <small>
-              {% if challenge.category %}<span>{{ challenge.category.name }}</span>{% endif %}
-              <span>·</span><span>{{ challenge.estimated_minutes }} min</span>
-              <span>·</span>
-              {{ m.difficulty_badge(challenge.difficulty, difficulty_labels[challenge.difficulty]) }}
-            </small>
-          </div>
-          <div class="rec-side">
-            <span class="rec-xp">{{ challenge.xp }} XP</span>
-            {{ m.icon("chevron", 14) }}
-          </div>
-        </a>
-        {% else %}
-        <div class="panel-body">
-          <div class="empty-state" style="border:0;padding:var(--space-8) var(--space-4)">
-            <div class="empty-icon">{{ m.icon("trophy", 24) }}</div>
-            <h3>Todos os alvos estão concluídos</h3>
-            <p>Nada publicado ficou para trás. Explore as máquinas completas para encadear exploração.</p>
-            <a class="btn" href="/machines">{{ m.icon("server", 13) }} Ver máquinas</a>
-          </div>
-        </div>
-        {% endfor %}
-      </div>
-    </section>
-
-    <section class="panel">
-      <div class="panel-head">
-        <div><span class="eyebrow">mapa de capacidades</span><h3>Proficiência por disciplina</h3></div>
-        <a class="link-arrow" href="/profile#progresso">Estatísticas {{ m.icon("arrow-right", 12) }}</a>
-      </div>
-      <div class="panel-body">
-        <div class="cap-list">
-          {% for cat in stats.category_stats %}
-          <div class="cap-row tone-{{ cat.slug }}">
-            <div class="cap-name">
-              {{ m.category_icon(cat.slug, 14) }}
-              <span>{{ cat.name }}</span>
-              {% if cat.mastered %}<span class="badge badge--success">dominada</span>{% endif %}
-            </div>
-            <span class="cap-pct">{{ cat.completed }}/{{ cat.total }} · {{ cat.percent }}%</span>
-            <div class="bar {% if cat.mastered %}bar-green{% endif %}"><span style="width: {{ cat.percent }}%"></span></div>
-          </div>
-          {% endfor %}
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <div class="dash-col">
-    {% if active_labs %}
-    <section class="panel">
-      <div class="panel-head">
-        <div><span class="eyebrow">ambientes ativos</span><h3>Labs em execução</h3></div>
+{# Bloco 3 — Continuar de onde parou. #}
+{% if resume or active_labs or program_steps %}
+<section class="home-continue">
+  {% if resume %}
+  <article class="continue-card">
+    <div class="continue-head">
+      <span class="eyebrow">Continuar de onde parou</span>
+      <span class="lab-state live">{{ m.icon("play", 11) }} em andamento</span>
+    </div>
+    <h3><a href="/lab/{{ resume.challenge.slug }}">{{ resume.challenge.title }}</a></h3>
+    <div class="continue-sub">{{ resume.challenge.codename }} · {{ resume.challenge.category.name if resume.challenge.category else "" }} · {{ difficulty_labels[resume.challenge.difficulty] }} · {{ resume.challenge.estimated_minutes }} min</div>
+    <p>{{ resume.challenge.summary }}</p>
+    <div class="continue-meta">
+      <span>{{ m.icon("unlock", 11) }} {{ resume.progress.hints_used }} hint{{ "s" if resume.progress.hints_used != 1 }}</span>
+      <span>{{ m.icon("clock", 11) }} {{ duration(resume.progress.time_spent_seconds) }} no alvo</span>
+      <span>{{ m.icon("bolt", 11) }} {{ resume.challenge.xp }} XP</span>
+    </div>
+    <div class="continue-actions">
+      <a class="btn btn-primary" href="/lab/{{ resume.challenge.slug }}">{{ m.icon("play", 13) }} Retomar</a>
+      <span class="dim">aberto há {{ time_ago(resume.progress.started_at) }}</span>
+    </div>
+  </article>
+  {% endif %}
+  {% for step in program_steps[:1] %}
+  <article class="continue-card continue-card--program">
+    <div class="continue-head">
+      <span class="eyebrow">Aprendizagem</span>
+      <span class="tag">{{ step.program_title }}</span>
+    </div>
+    <h3>{{ step.title }}</h3>
+    <p>{{ step.reason }}</p>
+    <div class="continue-actions"><a class="btn" href="{{ step.url }}">{{ m.icon("arrow-right", 13) }} Abrir atividade</a></div>
+  </article>
+  {% endfor %}
+  {% if active_labs %}
+  <article class="continue-card continue-card--lab">
+    <div class="continue-head">
+      <span class="eyebrow">No ar agora</span>
+      <span class="status-dot is-live"></span>
+    </div>
+    <ul class="home-labs">
+      {% for entry in active_labs %}
+      <li>
         <span class="status-dot is-live"></span>
+        <div><strong>{{ entry.challenge.title }}</strong><small>127.0.0.1:{{ entry.lab.port }}</small></div>
+        <a href="http://127.0.0.1:{{ entry.lab.port }}/" target="_blank" rel="noopener">abrir {{ m.icon("external", 10) }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+    <a class="btn btn-sm btn-block btn-ghost" href="/ambientes">Gerenciar ambientes</a>
+  </article>
+  {% endif %}
+</section>
+{% endif %}
+
+<div class="home-columns">
+  <div class="home-col home-col--main">
+    {# Bloco 4 — Próximos alvos. #}
+    <section class="panel home-panel">
+      <div class="panel-head">
+        <div><span class="eyebrow">Recomendado para você</span><h3>Próximos laboratórios</h3></div>
+        <a class="link-arrow" href="/desafios">Catálogo completo {{ m.icon("arrow-right", 12) }}</a>
+      </div>
+      <div class="lab-grid lab-grid--home">
+        {% for item in next_steps %}
+        {% set challenge = item.challenge %}
+        {{ m.lab_card(challenge, progress_map.get(challenge.id), none, True, difficulty_labels) }}
+        {% else %}
+        <p class="dim">Todo o catálogo publicado foi concluído.</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    {# Bloco 5 — Debrief do último alvo concluído. #}
+    {% if last_debrief %}
+    <section class="panel home-panel" id="debrief">
+      <div class="panel-head">
+        <div><span class="eyebrow">Último aprendizado</span><h3>{{ last_debrief_challenge.title }}</h3></div>
+        <a class="link-arrow" href="/lab/{{ last_debrief_challenge.slug }}#etapa-debrief">Debrief completo {{ m.icon("arrow-right", 12) }}</a>
       </div>
       <div class="panel-body">
-        <div class="lab-list">
-          {% for entry in active_labs %}
-          <div class="lab-row">
-            <span class="status-dot is-live"></span>
-            <div class="lab-row-main">
-              <strong>{{ entry.challenge.title }}</strong>
-              <small>127.0.0.1:{{ entry.lab.port }}</small>
-            </div>
-            <a class="open" href="http://127.0.0.1:{{ entry.lab.port }}/" target="_blank" rel="noopener">abrir {{ m.icon("external", 11) }}</a>
-          </div>
-          {% endfor %}
-        </div>
-        <a class="btn btn-ghost btn-sm btn-block" href="/environments" style="margin-top:var(--space-3)">Gerenciar ambientes</a>
+        {% set compact = true %}{% set full = false %}
+        {% with debrief=last_debrief %}{% include "partials/debrief.html" %}{% endwith %}
       </div>
     </section>
     {% endif %}
 
-    <section class="panel">
+    {# Bloco 6 — Onde estou nas trilhas. #}
+    <section class="panel home-panel">
       <div class="panel-head">
-        <div><span class="eyebrow">trilha de auditoria</span><h3>Atividade recente</h3></div>
-        <a class="link-arrow" href="/profile#atividade">Histórico</a>
+        <div><span class="eyebrow">Formação</span><h3>Seus programas</h3></div>
+        <a class="link-arrow" href="/aprendizagem?nivel={{ experience.key }}">Trilha do meu nível {{ m.icon("arrow-right", 12) }}</a>
+      </div>
+      <div class="panel-body">
+        <div class="home-programs">
+          {% for row in program_rows %}
+          <a class="home-program" href="/learning-paths/{{ row.path.slug }}">
+            <span class="home-program-icon">{{ m.icon(row.path.icon, 15) }}</span>
+            <div class="home-program-main">
+              <strong>{{ row.path.title }}</strong>
+              <div class="bar {% if row.pp.completed_all %}bar-green{% endif %}"><span style="width: {{ row.pp.percent }}%"></span></div>
+            </div>
+            <span class="home-program-pct mono">{{ row.pp.percent }}%</span>
+          </a>
+          {% else %}
+          <a class="home-program home-program--empty" href="/aprendizagem?nivel={{ experience.key }}">
+            <span class="home-program-icon">{{ m.icon("graduation", 15) }}</span>
+            <div class="home-program-main"><strong>Escolher um programa para começar</strong><span class="dim">18 currículos: web, API, Linux, AD, cloud, forense e mais</span></div>
+            {{ m.icon("arrow-right", 13) }}
+          </a>
+          {% endfor %}
+        </div>
+        {% if level_paths %}
+        <div class="home-tracks">
+          {% for card in level_paths %}
+          <a class="home-track" href="/paths/{{ card.path.slug }}">
+            <span>{{ card.path.title }}</span>
+            <b class="mono">{{ card.progress.completed }}/{{ card.progress.total }}</b>
+          </a>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </section>
+  </div>
+
+  <aside class="home-col home-col--side">
+    {# Bloco 7 — Atividade recente. #}
+    <section class="panel home-panel">
+      <div class="panel-head">
+        <div><span class="eyebrow">Trilha de auditoria</span><h3>Atividade recente</h3></div>
+        <a class="link-arrow" href="/perfil#atividade">Histórico</a>
       </div>
       <div class="activity-list">
         {% for item in stats.recent_activity[:7] %}
@@ -234,57 +233,47 @@
           <span class="activity-icon {% if item.kind == 'challenge_completed' %}solve{% elif item.kind == 'flag_accepted' %}flag{% elif item.kind == 'hint_unlocked' %}hint{% elif item.kind in ('lab_started','lab_reset') %}lab{% elif item.kind == 'achievement' %}level{% endif %}">
             {{ m.icon("check" if item.kind == "challenge_completed" else "flag" if item.kind == "flag_accepted" else "unlock" if item.kind == "hint_unlocked" else "award" if item.kind == "achievement" else "terminal", 13) }}
           </span>
-          <div class="activity-body">
-            <div>{{ item.message }}</div>
-            <small>{{ time_ago(item.created_at) }}</small>
-          </div>
+          <div class="activity-body"><div>{{ item.message }}</div><small>{{ time_ago(item.created_at) }}</small></div>
           {% if item.meta and item.meta.xp %}<span class="activity-xp">+{{ item.meta.xp }}</span>{% endif %}
         </div>
         {% else %}
-        <div class="activity-row"><div class="activity-body"><div class="muted">Nenhuma atividade ainda. Inicie um lab e faça o primeiro movimento.</div></div></div>
+        <div class="activity-row"><div class="activity-body"><div class="muted">Nenhuma atividade ainda. Inicie um laboratório e faça o primeiro movimento.</div></div></div>
         {% endfor %}
       </div>
     </section>
 
-    {% if recent_achievements %}
-    <section class="panel">
+    {# Bloco 8 — Habilidades (resumo real da matriz). #}
+    <section class="panel home-panel">
       <div class="panel-head">
-        <div><span class="eyebrow">reconhecimento</span><h3>Conquistas recentes</h3></div>
-        <a class="link-arrow" href="/profile#conquistas">Todas</a>
+        <div><span class="eyebrow">Matriz de habilidades</span><h3>Eixos em desenvolvimento</h3></div>
+        <a class="link-arrow" href="/perfil#habilidades">Detalhes</a>
       </div>
       <div class="panel-body">
-        <div class="ach-strip">
-          {% for achievement, ua in recent_achievements %}
-          <div class="ach-pill">
-            <span class="icon-wrap">{{ m.icon(achievement.icon, 14) }}</span>
-            <div>
-              <strong>{{ achievement.name }}</strong>
-              <small>{{ achievement.description }}</small>
-            </div>
+        <div class="home-skills">
+          {% for row in skill_rows[:6] %}
+          <div class="home-skill">
+            <span class="home-skill-name">{{ m.icon(row.track.icon, 13) }} {{ row.track.name }}</span>
+            <div class="bar"><span style="width: {{ row.percent }}%"></span></div>
+            <span class="mono">{{ row.label if row.practiced else "—" }}</span>
           </div>
           {% endfor %}
         </div>
+        {% if not stats.completed_items %}<p class="t-xs dim home-skill-note">Sem prática registrada: conclua um alvo e a habilidade aparece aqui.</p>{% endif %}
       </div>
     </section>
-    {% endif %}
 
-    <section class="panel">
-      <div class="panel-head">
-        <div><span class="eyebrow">programas</span><h3>Trilhas de aprendizado</h3></div>
-        <a class="link-arrow" href="/learning-paths">Explorar</a>
-      </div>
-      <div class="panel-body">
-        <div class="path-mini-list">
-          {% for card in path_cards[:4] %}
-          <div class="path-mini-row">
-            <a href="/paths/{{ card.path.slug }}">{{ card.path.title }}</a>
-            <div class="bar"><span style="width: {{ card.progress.percent }}%"></span></div>
-            <span class="mono dim" style="font-size:var(--text-2xs)">{{ card.progress.percent }}%</span>
-          </div>
-          {% endfor %}
-        </div>
+    {# Bloco 9 — Exploração. #}
+    <section class="panel home-panel">
+      <div class="panel-head"><div><span class="eyebrow">Explorar</span><h3>Descubra novos eixos</h3></div></div>
+      <div class="home-explore">
+        <a href="/desafios?dificuldade=beginner">{{ m.icon("flag", 13) }} Iniciantes <small>sem pré-requisito</small></a>
+        <a href="/desafios?dificuldade=hard">{{ m.icon("flame", 13) }} Difíceis <small>cadeia de falhas</small></a>
+        <a href="/trilhas">{{ m.icon("route", 13) }} Trilhas <small>sequências de alvos</small></a>
+        <a href="/biblioteca">{{ m.icon("books", 13) }} Biblioteca técnica <small>documentação</small></a>
+        <a href="/academy">{{ m.icon("book", 13) }} Academy <small>explicações por falha</small></a>
+        <a href="/ambientes">{{ m.icon("layers", 13) }} Ambientes <small>o que está no ar</small></a>
       </div>
     </section>
-  </div>
+  </aside>
 </div>
 {% endblock %}

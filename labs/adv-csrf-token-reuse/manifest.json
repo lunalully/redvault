@@ -2,6 +2,7 @@
   "slug": "adv-csrf-token-reuse",
   "title": "Um token que qualquer um pode usar",
   "codename": "GRAYTIDE",
+  "subtitle": "Um token que qualquer um pode usar",
   "summary": "Os tokens anti-CSRF da Graytide são desvinculados, nunca expiram e são publicados na página pública de press kit. Um request de outro site que carregue qualquer token reconhecido altera o e-mail de notificação da vítima e coloca a flag no registro da conta.",
   "category": "advanced",
   "difficulty": "medium",

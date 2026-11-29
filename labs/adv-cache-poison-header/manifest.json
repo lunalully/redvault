@@ -2,6 +2,7 @@
   "slug": "adv-cache-poison-header",
   "title": "Um visitante envenena a página",
   "codename": "EDGELINE",
+  "subtitle": "Um visitante envenena a página",
   "summary": "A cache de borda usa como chave apenas o path das páginas, mas a home page reflete `X-Forwarded-Host` sem escape. Um request envenenado armazena script na cache compartilhada, e o próximo visitante o executa com a própria sessão.",
   "category": "advanced",
   "difficulty": "hard",

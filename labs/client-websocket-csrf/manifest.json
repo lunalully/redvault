@@ -2,6 +2,7 @@
   "slug": "client-websocket-csrf",
   "title": "O socket confia no cookie",
   "codename": "PILOTLINE",
+  "subtitle": "O socket confia no cookie",
   "summary": "O console de operações do Pilotline mantém aberto um canal no estilo WebSocket que autentica a partir do cookie de sessão e nunca valida `Origin`. Uma página cross-origin consegue enviar frames privilegiados para desativar o 2FA e ler o vault do operador.",
   "category": "client",
   "difficulty": "medium",

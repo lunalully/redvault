@@ -2,6 +2,7 @@
   "slug": "chain-ssrf-internal",
   "title": "A corrente da lâmpada",
   "codename": "LAMPWORK",
+  "subtitle": "A corrente da lâmpada",
   "summary": "Um único SSRF percorre o perímetro de serviços: o fetcher adiciona uma identidade interna, o endpoint de chaves entrega um token de admin e o console de admin executa diagnósticos com a conta de serviço. Três trust boundaries, uma corrente.",
   "category": "chain",
   "difficulty": "insane",

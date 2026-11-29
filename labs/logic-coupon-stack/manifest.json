@@ -2,6 +2,7 @@
   "slug": "logic-coupon-stack",
   "title": "Aplique de novo",
   "codename": "TICKETFORGE",
+  "subtitle": "Aplique de novo",
   "summary": "A Ticketforge permite que o mesmo código promocional seja aplicado repetidamente. Acumule o desconto até que o Vault Pass custe nada e então conclua o checkout.",
   "category": "logic",
   "difficulty": "easy",

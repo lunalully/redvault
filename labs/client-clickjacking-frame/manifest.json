@@ -2,6 +2,7 @@
   "slug": "client-clickjacking-frame",
   "title": "Transferência enquadrada",
   "codename": "WIREBOX",
+  "subtitle": "Transferência enquadrada",
   "summary": "Uma página de confirmação de transferência bancária é entregue sem X-Frame-Options nem CSP frame-ancestors. Uma página do atacante a enquadra em um iframe e sobrepõe um botão-isca, fazendo a vítima confirmar uma transferência que nunca escolheu.",
   "category": "client",
   "difficulty": "easy",

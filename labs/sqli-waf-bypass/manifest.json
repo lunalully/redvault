@@ -2,6 +2,7 @@
   "slug": "sqli-waf-bypass",
   "title": "O filtro que não era",
   "codename": "NORTHWIND SUPPLY",
+  "subtitle": "O filtro que não era",
   "summary": "Um console legado de busca de suprimentos anexa um fragmento de filtro fornecido pelo chamador a uma query de três colunas. Uma blocklist de palavras-chave remove termos perigosos uma única vez, o que é exatamente o suficiente para ser bypassada re-dividindo-os.",
   "category": "sqli",
   "difficulty": "hard",

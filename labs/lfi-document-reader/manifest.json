@@ -2,6 +2,7 @@
   "slug": "lfi-document-reader",
   "title": "Fora do document root",
   "codename": "DOCVAULT",
+  "subtitle": "Fora do document root",
   "summary": "O Docvault concatena um nome de arquivo fornecido pelo usuário ao seu diretório de documentos e lê o resultado. Saia do diretório, alcance o estado privado do serviço e capture o arquivo que deveria ter permanecido interno.",
   "category": "server",
   "difficulty": "easy",

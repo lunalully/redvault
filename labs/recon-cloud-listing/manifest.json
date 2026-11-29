@@ -2,6 +2,7 @@
   "slug": "recon-cloud-listing",
   "title": "O bucket que continuou público",
   "codename": "VAULTLINE STORAGE",
+  "subtitle": "O bucket que continuou público",
   "summary": "Um navegador de object storage expõe a listagem de um bucket público. Percorra os prefixos, abra um backup retido de environment de produção e recupere a flag de release deixada dentro.",
   "category": "recon",
   "difficulty": "easy",

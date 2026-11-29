@@ -96,6 +96,7 @@ def _upsert_activity(db: Session, unit: LearningUnit, data: dict, position: int)
     act.challenge_slug = data.get("challenge_slug", "")
     act.gap = data.get("gap", "")
     act.equipment = data.get("equipment", "")
+    act.level = data.get("level", "")
     key = {"questions": data.get("questions", []), "quiz": data.get("quiz", False)}
     if data.get("answer_key"):
         key["answer_key"] = data["answer_key"]
@@ -269,7 +270,7 @@ def duplicate_path(db: Session, source_slug: str, new_slug: str, new_title: str)
                     estimated_minutes=act.estimated_minutes, kb_slug=act.kb_slug,
                     academy_slug=act.academy_slug, challenge_slug=act.challenge_slug,
                     answer_key=act.answer_key or {}, gap=act.gap,
-                    equipment=act.equipment,
+                    equipment=act.equipment, level=act.level,
                 ))
     if src.capstone:
         c = src.capstone

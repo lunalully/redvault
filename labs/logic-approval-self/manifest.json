@@ -2,6 +2,7 @@
   "slug": "logic-approval-self",
   "title": "Assine o próprio cheque",
   "codename": "LEDGER LANE PA",
+  "subtitle": "Assine o próprio cheque",
   "summary": "O setor de reembolsos da Ledger Lane verifica se um aprovador possui o papel de aprovador, mas nunca se o aprovador é diferente do solicitante. O tesoureiro pode registrar uma despesa alta e aprová-la sozinho, liberando o voucher de pagamento que carrega a flag.",
   "category": "logic",
   "difficulty": "medium",

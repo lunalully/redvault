@@ -2,6 +2,7 @@
   "slug": "upload-filename-xss",
   "title": "Dê um nome ao seu próprio payload",
   "codename": "DROPZONE",
+  "subtitle": "Dê um nome ao seu próprio payload",
   "summary": "O dock de upload preserva os nomes originais dos arquivos e a galeria os renderiza sem tratamento. Um nome de arquivo contendo um event handler é executado quando o revisor abre a galeria.",
   "category": "upload",
   "difficulty": "medium",

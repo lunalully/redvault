@@ -2,6 +2,7 @@
   "slug": "command-ping",
   "title": "Sonda com shell",
   "codename": "NETPULSE",
+  "subtitle": "Sonda com shell",
   "summary": "O Netpulse aceita um hostname e executa uma verificação de conectividade via shell. O campo host é interpolado diretamente no comando. Saia do contexto, leia o arquivo de flag do serviço e prove a execução de comandos.",
   "category": "server",
   "difficulty": "easy",

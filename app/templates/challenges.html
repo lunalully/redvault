@@ -9,7 +9,7 @@
 {% set completed = p and p.status == "completed" %}
 {% set in_progress = p and p.status == "in_progress" and not completed %}
 {% set flags_total = challenge.flags|selectattr("required")|list|length %}
-{% set flags_done = solved.get(challenge.id, [])|select("in", challenge.flags|selectattr("required")|map(attribute="key")|list)|list|length %}
+{% set flags_done = challenge.flags|selectattr("required")|selectattr("key", "in", solved.get(challenge.id, []))|list|length %}
 <article class="challenge-card card-edge tone-{{ challenge.category.slug if challenge.category else 'server' }} {% if completed %}solved{% elif in_progress %}in-progress{% endif %}">
   <div class="cc-top">
     <span class="cc-icon">{{ m.category_icon(challenge.category.slug, 17) if challenge.category else m.icon("target", 17) }}</span>

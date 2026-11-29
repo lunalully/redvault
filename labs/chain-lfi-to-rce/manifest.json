@@ -2,6 +2,7 @@
   "slug": "chain-lfi-to-rce",
   "title": "Leitor, log, compilador",
   "codename": "PAPERTRAIL OPS",
+  "subtitle": "Leitor, log, compilador",
   "summary": "O leitor de operações do Papertrail concatena o nome de uma página em um caminho do sistema de arquivos, o webserver de borda anexa headers controlados pelo usuário a um log dentro do caminho de busca de templates, e o compilador de preview compila qualquer arquivo que consiga resolver. Três recursos comuns se alinham até remote code execution.",
   "category": "chain",
   "difficulty": "insane",

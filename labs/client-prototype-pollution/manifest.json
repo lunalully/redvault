@@ -2,6 +2,7 @@
   "slug": "client-prototype-pollution",
   "title": "Estúdio de preferências",
   "codename": "PREFTOWN",
+  "subtitle": "Estúdio de preferências",
   "summary": "Uma API de preferências faz deep-merge do JSON do usuário sem filtrar `__proto__` nem constructor.prototype. O prototype poluído altera o preço de licença renderizado e desbloqueia um tier interno.",
   "category": "client",
   "difficulty": "medium",

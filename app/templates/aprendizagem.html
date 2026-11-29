@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block title %}Aprendizagem{% endblock %}
+{% block crumb %}Progresso / Aprendizagem{% endblock %}
+{% block page_title %}Aprendizagem{% endblock %}
+
+{% block content %}
+<section class="learn-hero">
+  <div class="learn-hero-copy">
+    <span class="eyebrow">Quatro níveis · um caminho</span>
+    <h2>Novo em segurança? Comece pelo começo.</h2>
+    <p>O REDVAULT não assume que você conhece Linux, HTTP ou o terminal. Escolha o nível em que você está: a trilha e os laboratórios indicados partem desse ponto. O nível <strong>orienta</strong>, não bloqueia — qualquer alvo continua acessível pelo catálogo.</p>
+  </div>
+  <form class="learn-hero-level" method="get" action="/aprendizagem" aria-label="Selecionar nível">
+    <span class="mono-label">Selecione seu nível</span>
+    <div class="level-picker">
+      {% for level in levels %}
+      <label class="level-option level-option-{{ level.key }}">
+        <input type="radio" name="nivel" value="{{ level.key }}" {% if level.key == selected.key %}checked{% endif %}>
+        <span><strong>{{ level.name }}</strong><small>{{ tier_labels[level.key] }}</small></span>
+      </label>
+      {% endfor %}
+    </div>
+    <button class="btn btn-primary btn-sm" type="submit">Ver este nível</button>
+    <a class="link-arrow" href="/bem-vindo?refazer=1">Comparar os quatro níveis {{ m.icon("arrow-right", 12) }}</a>
+  </form>
+</section>
+
+<section class="learn-level-banner learn-level-{{ selected.key }}">
+  <div>
+    <span class="eyebrow">{{ tier_labels[selected.key]|upper }}</span>
+    <h3>{{ selected.name }}</h3>
+    <p>{{ selected.description }}</p>
+  </div>
+  <div class="learn-level-facts">
+    <div><strong>{{ programs|length }}</strong><span>programas</span></div>
+    <div><strong>{{ path_cards|length }}</strong><span>trilhas de lab</span></div>
+    <div><strong>{{ completed_programs }}</strong><span>concluídos</span></div>
+  </div>
+</section>
+
+<div class="learn-columns">
+  <section class="learn-section">
+    <div class="section-head">
+      <div><span class="eyebrow">Currículo completo</span><h3>Programas recomendados</h3></div>
+      <a class="link-arrow" href="/learning-paths">Todos os 18 {{ m.icon("arrow-right", 12) }}</a>
+    </div>
+    <div class="learn-programs">
+      {% for row in programs %}
+      {% set program = row.path %}
+      {% set pp = row.pp %}
+      <article class="learn-program">
+        <span class="learn-program-icon">{{ m.icon(program.icon, 18) }}</span>
+        <div class="learn-program-main">
+          <h4><a href="/learning-paths/{{ program.slug }}">{{ program.title }}</a></h4>
+          <p>{{ program.summary }}</p>
+          <div class="learn-program-meta">
+            <span>{{ pp.total }} atividades</span>
+            <span>~{{ program.estimated_hours }}h</span>
+            <span>entrada: {{ program.entry_level }}</span>
+            {% if pp.completed_all %}<span class="lab-state done">{{ m.icon("check-circle", 11) }} concluído</span>{% endif %}
+          </div>
+        </div>
+        <div class="learn-program-side">
+          <div class="bar {% if pp.completed_all %}bar-green{% endif %}" role="progressbar" aria-valuenow="{{ pp.percent }}" aria-valuemin="0" aria-valuemax="100"><span style="width: {{ pp.percent }}%"></span></div>
+          <span>{{ pp.completed }}/{{ pp.total }} · {{ pp.percent }}%</span>
+          <a class="btn btn-sm {% if pp.started and not pp.completed_all %}btn-primary{% endif %}" href="/learning-paths/{{ program.slug }}">{{ "Continuar" if pp.started and not pp.completed_all else "Revisar" if pp.completed_all else "Começar" }}</a>
+        </div>
+      </article>
+      {% else %}
+      {{ m.empty_state("graduation", "Nenhum programa neste nível", "Escolha outro nível para ver os programas disponíveis.", "/aprendizagem", "Ver todos") }}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="learn-section">
+    <div class="section-head">
+      <div><span class="eyebrow">Prática imediata</span><h3>Laboratórios para este nível</h3></div>
+      <a class="link-arrow" href="/desafios?nivel={{ selected.key }}">Filtrar catálogo {{ m.icon("arrow-right", 12) }}</a>
+    </div>
+    {% if path_cards %}
+    <div class="path-grid">
+      {% for card in path_cards %}
+      {% set progress = card.progress %}
+      {% set done = progress.total and progress.completed == progress.total %}
+      <article class="path-card {% if done %}is-done{% elif progress.completed %}is-started{% endif %}">
+        <div class="path-card-head">
+          <span class="path-glyph">{{ m.icon(card.path.icon, 18) }}</span>
+          <div><h3><a href="/paths/{{ card.path.slug }}">{{ card.path.title }}</a></h3>
+          <span class="dim">{{ card.path.estimated_hours }}h · {{ progress.total }} alvos</span></div>
+        </div>
+        <div class="path-card-bar">
+          <div class="bar {% if done %}bar-green{% endif %}"><span style="width: {{ progress.percent }}%"></span></div>
+          <span>{{ progress.completed }}/{{ progress.total }}</span>
+        </div>
+        <a class="btn btn-sm {% if progress.completed and not done %}btn-primary{% endif %}" href="/paths/{{ card.path.slug }}">{{ "Continuar" if progress.completed and not done else "Revisar" if done else "Abrir trilha" }}</a>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="learn-empty">
+      {{ m.icon("route", 20) }}
+      <div>
+        <strong>Este nível é servido por programas, não por trilhas de laboratório.</strong>
+        <p>A prática deste nível começa dentro dos programas acima: as primeiras atividades de laboratório levam aos alvos reais. Para praticar agora, filtre o catálogo por nível — os alvos iniciantes não exigem experiência prévia.</p>
+        <a class="btn btn-sm" href="/desafios?nivel={{ selected.key }}">{{ m.icon("target", 12) }} Abrir catálogo filtrado</a>
+      </div>
+    </div>
+    {% endif %}
+  </section>
+</div>
+
+<section class="learn-section">
+  <div class="section-head">
+    <div><span class="eyebrow">Visão geral</span><h3>Os quatro níveis</h3></div>
+    <span class="mono-label">níveis orientam, não bloqueiam</span>
+  </div>
+  <div class="journey-grid">
+    {% for level in levels %}
+    <article class="journey-card journey-card-{{ level.key }} {% if level.key == selected.key %}is-selected{% endif %}">
+      <div class="journey-card-top">
+        <span class="level-tag level-tag-{{ level.key }}">{{ level.name }}</span>
+        <span class="journey-tier">0{{ loop.index }}</span>
+      </div>
+      <h3>{{ level.name }}</h3>
+      <p>{{ level.description }}</p>
+      <ul class="journey-list">
+        {% for slug in level.paths %}
+        {% for row in all_programs %}{% if row.path.slug == slug %}
+        <li><a href="/learning-paths/{{ slug }}">{{ row.path.title }}</a><span>{{ row.pp.percent }}%</span></li>
+        {% endif %}{% endfor %}
+        {% endfor %}
+      </ul>
+      <a class="btn btn-sm {% if level.key == selected.key %}btn-primary{% endif %}" href="/aprendizagem?nivel={{ level.key }}">Explorar {{ level.name }}</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

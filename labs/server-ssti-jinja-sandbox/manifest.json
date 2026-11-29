@@ -2,6 +2,7 @@
   "slug": "server-ssti-jinja-sandbox",
   "title": "Em sandbox, disseram",
   "codename": "PAPERFORM",
+  "subtitle": "Em sandbox, disseram",
   "summary": "O Paperform renderiza templates de operadores através de um Jinja SandboxedEnvironment customizado. A allow-list foi ampliada para que previews pudessem introspectar helpers, e o escape genérico do Jinja está aberto de novo: leia o segredo do host de cobrança.",
   "category": "server",
   "difficulty": "hard",

@@ -2,6 +2,7 @@
   "slug": "server-ssrf-webhook",
   "title": "O loopback do webhook",
   "codename": "HOOKLINE",
+  "subtitle": "O loopback do webhook",
   "summary": "O preview de webhook bloqueia as strings literais `localhost` e `127.0.0.1` e depois anexa uma identidade de proxy interna em cada fetch. Uma notação alternativa de loopback entra direto no endpoint interno.",
   "category": "server",
   "difficulty": "medium",

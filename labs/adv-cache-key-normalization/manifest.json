@@ -2,6 +2,7 @@
   "slug": "adv-cache-key-normalization",
   "title": "O cache nunca leu a query",
   "codename": "SAILMAKER",
+  "subtitle": "O cache nunca leu a query",
   "summary": "A borda da Sailmaker armazena a página de preços apenas pelo path, mas a renderiza a partir de um parâmetro de query `lang` que é interpolado sem encoding. Um único request com uma linguagem elaborada é servido da cache para todos os visitantes.",
   "category": "advanced",
   "difficulty": "medium",

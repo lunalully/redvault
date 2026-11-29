@@ -2,6 +2,7 @@
   "slug": "logic-cart-quantity-rounding",
   "title": "Arredondado a nada",
   "codename": "CARTPOINT",
+  "subtitle": "Arredondado a nada",
   "summary": "A Cartpoint recalcula o preço por atacado a partir de uma quantidade fornecida pelo usuário usando floats, trunca o total a pagar para créditos inteiros e só verifica se o resultado não ultrapassa a carteira. Uma quantidade fracionária arredonda uma linha para baixo até uma fração de crédito, e uma quantidade negativa gera um crédito de margem, produzindo um total a pagar que você consegue realmente pagar.",
   "category": "logic",
   "difficulty": "medium",

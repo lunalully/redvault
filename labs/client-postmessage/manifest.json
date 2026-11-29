@@ -2,6 +2,7 @@
   "slug": "client-postmessage",
   "title": "Confiança em mensagens",
   "codename": "MESSAGE PIER",
+  "subtitle": "Confiança em mensagens",
   "summary": "O receiver do Message Pier valida a origem do postMessage, mas injeta o corpo da mensagem como HTML. Um sender da mesma origem consegue entregar um payload ao receiver privilegiado e exfiltrar seu cookie.",
   "category": "client",
   "difficulty": "medium",

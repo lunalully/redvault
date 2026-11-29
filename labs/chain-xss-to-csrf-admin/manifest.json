@@ -2,6 +2,7 @@
   "slug": "chain-xss-to-csrf-admin",
   "title": "O reflexo do moderador",
   "codename": "LANTERN LEDGER",
+  "subtitle": "O reflexo do moderador",
   "summary": "O Lantern Ledger armazena comentários de leitores sem escapar, e revisa páginas denunciadas com um bot moderador que carrega o cookie da equipe. O endpoint de promoção confia apenas nesse cookie, então um comentário público se torna uma cross-site request que transforma o leitor em administrador.",
   "category": "chain",
   "difficulty": "hard",

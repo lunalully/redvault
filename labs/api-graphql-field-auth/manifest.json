@@ -2,6 +2,7 @@
   "slug": "api-graphql-field-auth",
   "title": "Vazamento de campo no Ledgerlink",
   "codename": "LEDGERLINK",
+  "subtitle": "Vazamento de campo no Ledgerlink",
   "summary": "Um gateway no estilo GraphQL aplica permissões em nível de objeto em registros financeiros, mas nunca verifica a autorização por campo de um campo sensível oculto. A introspection, somada ao comentário de debug, revela finance.flag, e o token de analyst consegue lê-lo.",
   "category": "api",
   "difficulty": "medium",

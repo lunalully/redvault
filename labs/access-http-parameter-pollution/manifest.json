@@ -2,6 +2,7 @@
   "slug": "access-http-parameter-pollution",
   "title": "Divida a duplicata",
   "codename": "CLEARING",
+  "subtitle": "Divida a duplicata",
   "summary": "O console de tesouraria da Clearing Corp executa um guard de compliance que rejeita parâmetros duplicados na URL e parâmetros duplicados no body, mas nunca um nome que aparece nos dois. A lógica de negócio mescla as duas fontes e usa o último valor, então o guard aprova um papel (role) enquanto o perfil é gravado com outro.",
   "category": "access",
   "difficulty": "medium",

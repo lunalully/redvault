@@ -2,6 +2,7 @@
   "slug": "ssti-card",
   "title": "Hello, {{ Operator }}",
   "codename": "GREETING CARD",
+  "subtitle": "Hello, {{ Operator }}",
   "summary": "O Greeting Card compila o nome do destinatário como parte de um template Jinja. Confirme a avaliação de template, pivot através do grafo de objetos do Jinja e leia o arquivo de flag do serviço.",
   "category": "server",
   "difficulty": "medium",

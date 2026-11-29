@@ -2,6 +2,7 @@
   "slug": "upload-archive-traversal",
   "title": "Importação de bundle no FieldLens",
   "codename": "FIELDLENS",
+  "subtitle": "Importação de bundle no FieldLens",
   "summary": "Um portal de documentação de campo descompacta bundles tar enviados por fotógrafos sem validar os paths dos membros. Um archive forjado escapa do seu workspace e sobrescreve um template que a página de relatório renderiza.",
   "category": "upload",
   "difficulty": "hard",

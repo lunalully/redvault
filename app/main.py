@@ -14,6 +14,7 @@ from .lab_manager import lab_manager
 from .security import apply_session_cookie, decode_flash, local_user
 from .content import seed_platform_content
 from .lp_web import router as learning_paths_router
+from .v2_web import router as v2_router
 from .web import router as web_router
 from .api import router as api_router
 from .internal import router as internal_router
@@ -89,6 +90,7 @@ app = FastAPI(
 )
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 app.include_router(web_router)
+app.include_router(v2_router)
 app.include_router(learning_paths_router)
 app.include_router(api_router)
 app.include_router(internal_router)

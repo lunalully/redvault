@@ -2,6 +2,7 @@
   "slug": "logic-race-withdraw",
   "title": "Dois relógios, um saldo",
   "codename": "PACE BANK",
+  "subtitle": "Dois relógios, um saldo",
   "summary": "O Pace Bank verifica o saldo de um saque, aguarda uma consulta de risco e então deduz. Envie requisições simultâneas dentro dessa janela para deixar o saldo negativo e abrir o premium vault.",
   "category": "logic",
   "difficulty": "medium",

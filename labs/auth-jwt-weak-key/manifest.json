@@ -2,6 +2,7 @@
   "slug": "auth-jwt-weak-key",
   "title": "Assinado com luz do sol",
   "codename": "HELIOS GATEWAY",
+  "subtitle": "Assinado com luz do sol",
   "summary": "A Helios emite tokens HS256 com uma chave de assinatura fraca e adivinhável. Recupere a chave, forje um token de administrador e chegue ao console restrito.",
   "category": "auth",
   "difficulty": "easy",

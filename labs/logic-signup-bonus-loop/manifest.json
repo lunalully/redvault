@@ -2,6 +2,7 @@
   "slug": "logic-signup-bonus-loop",
   "title": "Loop do bônus de boas-vindas",
   "codename": "KILN SIGNUP",
+  "subtitle": "Loop do bônus de boas-vindas",
   "summary": "O integração da Kiln concede um bônus de boas-vindas de 250 créditos em GET /api/welcome, mas nada marca o bônus como resgatado. Chame o endpoint repetidamente até a carteira pagar o artisan founder pass de 2000 créditos e seu founder locker.",
   "category": "logic",
   "difficulty": "easy",

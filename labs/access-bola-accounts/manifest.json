@@ -2,6 +2,7 @@
   "slug": "access-bola-accounts",
   "title": "Objeto de interesse",
   "codename": "VAULTLINE API",
+  "subtitle": "Objeto de interesse",
   "summary": "A API de parceiros da Vaultline autentica o chamador, mas nunca verifica qual objeto de conta foi solicitado. Percorra os IDs de conta, encontre o administrador e extraia a nota privada.",
   "category": "access",
   "difficulty": "easy",

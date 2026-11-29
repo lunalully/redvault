@@ -346,7 +346,7 @@ async def save_notes(slug: str, request: Request, db: Session = Depends(get_db),
 def search(q: str, db: Session = Depends(get_db), user: User = Depends(get_user)):
     q = q.strip()
     if len(q) < 2:
-        return {"challenges": [], "articles": []}
+        return {"challenges": [], "articles": [], "tracks": [], "machines": []}
     needle = f"%{q.lower()}%"
     challenges = db.scalars(
         select(Challenge)
@@ -358,16 +358,51 @@ def search(q: str, db: Session = Depends(get_db), user: User = Depends(get_user)
         .limit(8)
     ).all()
     articles = search_articles(q)[:6]
+    from .lp_models import LearningPath
+    from .models import Path as LabPath
+
+    tracks = db.scalars(
+        select(LearningPath)
+        .where(LearningPath.title.ilike(needle) | LearningPath.summary.ilike(needle))
+        .limit(4)
+    ).all()
+    lab_paths = db.scalars(
+        select(LabPath)
+        .where(LabPath.title.ilike(needle) | LabPath.description.ilike(needle))
+        .limit(4)
+    ).all()
+    labs = [c for c in challenges if c.kind == "challenge"]
+    machines = [c for c in challenges if c.kind != "challenge"]
     return {
         "challenges": [
             {
                 "title": c.title,
                 "slug": c.slug,
                 "difficulty": c.difficulty,
-                "url": f"/machines/{c.slug}" if c.kind != "challenge" else f"/challenges/{c.slug}",
+                "url": f"/lab/{c.slug}",
                 "category": c.category.name if c.category else "",
             }
-            for c in challenges
+            for c in labs
+        ],
+        "machines": [
+            {
+                "title": c.title,
+                "slug": c.slug,
+                "difficulty": c.difficulty,
+                "url": f"/lab/{c.slug}",
+                "category": c.category.name if c.category else "",
+            }
+            for c in machines
+        ],
+        "tracks": [
+            *[
+                {"title": t.title, "url": f"/learning-paths/{t.slug}", "category": "Programa", "kind": "program"}
+                for t in tracks
+            ],
+            *[
+                {"title": p.title, "url": f"/paths/{p.slug}", "category": "Trilha", "kind": "track"}
+                for p in lab_paths
+            ],
         ],
         "articles": [
             {"title": a["title"], "slug": a["slug"], "url": f"/academy/{a['slug']}", "category": a["category"]}

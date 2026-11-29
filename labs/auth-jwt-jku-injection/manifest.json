@@ -2,6 +2,7 @@
   "slug": "auth-jwt-jku-injection",
   "title": "Injeção de chave jku no Harborline",
   "codename": "HARBORLINE",
+  "subtitle": "Injeção de chave jku no Harborline",
   "summary": "Um gateway de identidade de frota verifica tokens de acesso RS256, mas busca o key set no header `jku` sem fixá-lo a uma origem confiável. Um atacante hospeda seu próprio JWKS, assina um token de admin e assume o controle do console da frota.",
   "category": "auth",
   "difficulty": "hard",

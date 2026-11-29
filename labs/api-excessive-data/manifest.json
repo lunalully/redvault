@@ -2,6 +2,7 @@
   "slug": "api-excessive-data",
   "title": "O objeto inteiro",
   "codename": "TEAMSPACE API",
+  "subtitle": "O objeto inteiro",
   "summary": "A UI do diretório público da Teamspace mostra apenas nomes e bios, mas `/api/v1/team` serializa o modelo interno de time inteiro. Encontre o campo que a página nunca deveria expor.",
   "category": "api",
   "difficulty": "beginner",

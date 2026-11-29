@@ -2,6 +2,7 @@
   "slug": "ssrf-image-fetcher",
   "title": "O proxy de preview",
   "codename": "IMAGEFETCH",
+  "subtitle": "O proxy de preview",
   "summary": "O Imagefetch busca imagens remotas server-side. A blocklist só rejeita o hostname literal `localhost`. Alcançe a rota interna de metadados a partir da própria posição de rede do serviço.",
   "category": "server",
   "difficulty": "easy",

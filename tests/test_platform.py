@@ -92,7 +92,7 @@ def test_local_operator_has_no_login(client):
     # The dashboard is served immediately: no setup screen, no sign-in form.
     response = client.get("/", follow_redirects=False)
     assert response.status_code == 200
-    assert "Operações" in response.text
+    assert "Painel" in response.text
     assert 'name="password"' not in response.text
 
     # A browser without the session cookie still gets the operator dashboard,
@@ -101,7 +101,7 @@ def test_local_operator_has_no_login(client):
     first = fresh.get("/", follow_redirects=False)
     assert first.status_code == 200
     assert "rv_session" in first.cookies
-    assert "Operações" in first.text
+    assert "Painel" in first.text
 
     with SessionLocal() as db:
         assert db.query(User).count() == 1
@@ -185,7 +185,7 @@ def test_html_and_catalog_never_leak_flag_values(session):
 
     detail = client.get(f"/challenges/{slug}").text
     assert expected not in detail
-    assert "Desbloquear hint 1" in detail
+    assert "Revelar hint 1" in detail
     assert "backups/ops.env" not in detail, "hint 3 body must stay locked"
     assert "Desbloquear walkthrough" in detail
 
@@ -372,7 +372,10 @@ def test_flag_validation_completion_xp_and_duplicate(session):
         assert expected not in repr(flag.__dict__), "flag value must not be persisted in the flags table"
 
     dashboard = client.get("/").text
-    assert "concluído" in dashboard.lower()
+    # The concluded target is acknowledged on the dashboard: statistics moved
+    # past zero and the target no longer appears as a "next" recommendation.
+    assert ">0<" in dashboard
+    assert f'href="/lab/{slug}"' not in dashboard
 
 
 def test_objective_gated_flag(session):

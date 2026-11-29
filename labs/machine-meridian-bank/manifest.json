@@ -2,6 +2,7 @@
   "slug": "machine-meridian-bank",
   "title": "Meridian Bank",
   "codename": "MERIDIAN",
+  "subtitle": "Meridian Bank",
   "summary": "Um alvo de private banking em múltiplos estágios: use o acesso de cliente, encontre uma falha de autorização em nível de objeto que vaza o segredo de rotação do JWT, forje um token de administrador e então explore o diagnóstico de tesouraria para root.",
   "category": "auth",
   "difficulty": "hard",

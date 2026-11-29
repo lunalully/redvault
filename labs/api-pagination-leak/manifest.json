@@ -2,6 +2,7 @@
   "slug": "api-pagination-leak",
   "title": "A página de reconciliação",
   "codename": "LEDGERLINE",
+  "subtitle": "A página de reconciliação",
   "summary": "Uma API de pedidos aplica um filtro de propriedade em páginas normais, mas um ramo de reconciliação em lote usado por valores altos de `limit` pagina a tabela inteira de pedidos. Um pedido de admin carrega a flag.",
   "category": "api",
   "difficulty": "easy",

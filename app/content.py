@@ -165,6 +165,7 @@ def seed_platform_content(db: Session) -> dict:
         challenge = existing or Challenge(slug=data["slug"])
         challenge.kind = data.get("kind", "challenge")
         challenge.title = data["title"]
+        legacy_title = challenge.title
         challenge.codename = data.get("codename", "")
         challenge.summary = data["summary"]
         challenge.category_id = categories[data["category"]].id
@@ -176,6 +177,19 @@ def seed_platform_content(db: Session) -> dict:
         challenge.story_md = data.get("story", "")
         challenge.objective_md = data.get("objective", "")
         challenge.rules_md = data.get("rules", "")
+        # Naming contract (REDVAULT 2.0): the manifest keeps ``codename`` as the
+        # memorable identity ("SCOUT SEARCH"), ``title`` as the technical
+        # subtitle ("Refletido na query") and ``subtitle`` mirrors the title so
+        # the UI can render both without parsing. History references the
+        # challenge by id, so a rename never touches progress.
+        legacy_title = str(legacy_title or "").strip()
+        published_title = str(challenge.title or "").strip()
+        subtitle = str(data.get("subtitle") or "").strip()
+        if not subtitle:
+            previous = str(challenge.subtitle or "").strip()
+            subtitle = previous or (published_title.split(" — ", 1)[1] if " — " in published_title else legacy_title)
+        challenge.subtitle = subtitle
+        challenge.title = subtitle or challenge.codename or published_title
         challenge.tech = data.get("tech", [])
         challenge.tags = data.get("tags", [])
         challenge.status = data.get("status", "published")
@@ -261,6 +275,7 @@ def seed_paths(db: Session, available_slugs: set[str]) -> None:
         path.estimated_hours = int(item.get("estimated_hours", 8))
         path.icon = item.get("icon", "route")
         path.prerequisites = item.get("prerequisites", [])
+        path.levels = item.get("levels", [])
         path.sort_order = index
         db.flush()
         db.execute(delete(PathChallenge).where(PathChallenge.path_id == path.id))

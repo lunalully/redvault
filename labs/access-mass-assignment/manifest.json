@@ -2,6 +2,7 @@
   "slug": "access-mass-assignment",
   "title": "Campos não listados",
   "codename": "CIVIC REGISTRY",
+  "subtitle": "Campos não listados",
   "summary": "O endpoint de perfil da Civic vincula parâmetros da request a um objeto interno de usuário. O campo de papel (role) está oculto na UI, mas não protegido pelo handler. Promova-se e abra o console do registro.",
   "category": "access",
   "difficulty": "easy",

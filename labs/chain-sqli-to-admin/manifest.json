@@ -2,6 +2,7 @@
   "slug": "chain-sqli-to-admin",
   "title": "Uma aspa basta",
   "codename": "ATLAS DIRECTORY",
+  "subtitle": "Uma aspa basta",
   "summary": "O diretório da equipe compartilha um banco de dados com o console de admin. Um UNION na busca de login vaza o código de recuperação do admin, e o formulário de recuperação confia nele sem vinculá-lo a um usuário.",
   "category": "chain",
   "difficulty": "insane",

@@ -2,6 +2,7 @@
   "slug": "machine-insurance-claims",
   "title": "Harbor Claims",
   "codename": "HARBOR",
+  "subtitle": "Harbor Claims",
   "summary": "Um portal de seguros costeiro publica material de integração de migração, aceita um role privilegiado de um formulário de perfil e renderiza a correspondência dos ajustadores como template do lado do servidor. Vá de segurado a ajustador e daí para execução como serviço.",
   "category": "chain",
   "difficulty": "hard",

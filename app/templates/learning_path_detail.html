@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% import "macros.html" as m %}
-{% block title %}{{ path.title }} · Learning Paths{% endblock %}
-{% block crumb %}LEARNING PATHS / {{ path.codename or path.domain|upper }}{% endblock %}
+{% block title %}{{ path.title }} · Programa{% endblock %}
+{% block crumb %}Aprendizagem / Programas / {{ path.codename or path.domain|upper }}{% endblock %}
 {% block page_title %}{{ path.title }}{% endblock %}
 
 {% block content %}
-<a class="detail-back" href="/learning-paths">{{ m.icon("arrow-right", 12, "rot180") }} TODAS AS TRILHAS</a>
+<a class="detail-back" href="/learning-paths">{{ m.icon("arrow-right", 12, "rot180") }} TODOS OS PROGRAMAS</a>
 
 <div class="lp-detail-hero lp-accent-{{ path.accent }}">
   <div class="lp-detail-main">
@@ -57,6 +57,21 @@
     <span>{{ pp.required_done }}/{{ pp.required_total }} obrigatórias</span>
   </div>
 </div>
+
+<div class="lp-level-bar">
+  <span class="mono-label">exibir atividades</span>
+  <div class="chip-row">
+    {% for key, label in level_labels.items() %}
+    <a class="chip {% if level_filter == key %}active{% endif %}" href="/learning-paths/{{ path.slug }}?nivel={{ key }}" {% if level_filter == key %}aria-current="true"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </div>
+  <span class="lp-level-note">As atividades avançadas são <strong>opcionais</strong>: você pode pular direto para a prática sem concluir a introdução.</span>
+</div>
+{% if level_filter != "todos" %}
+<div class="lp-level-hidden" role="status">
+  {{ m.icon("eye-off", 12) }} Algumas atividades abaixo estão ocultas pelo filtro de nível. <a href="/learning-paths/{{ path.slug }}?nivel=todos">mostrar todas</a>.
+</div>
+{% endif %}
 
 <div class="lp-layout">
   <div class="lp-modules">
@@ -137,7 +152,7 @@
             {% for item in unit_block.acts %}
             {% set act = item.act %}
             {% set st = item.state %}
-            <div class="lp-act state-{{ st }} kind-{{ act.kind }}" id="act-{{ act.id }}">
+            <div class="lp-act state-{{ st }} kind-{{ act.kind }} lp-level-{{ act.level or 'fundamentos' }} {% if item.optional_advanced %}is-optional{% endif %}" id="act-{{ act.id }}" {% if item.hidden_by_level and level_filter != "todos" %}hidden{% endif %}>
               <form method="post" action="/learning-paths/activity/{{ act.id }}/state" class="lp-act-check">
                 <input type="hidden" name="_csrf" value="{{ csrf_token }}">
                 <input type="hidden" name="state" value="{% if st == 'completed' %}not_started{% elif st == 'in_progress' %}completed{% else %}in_progress{% endif %}">
@@ -150,6 +165,7 @@
                 <div class="lp-act-top">
                   <span class="lp-act-kind">{{ kind_labels.get(act.kind, act.kind)|upper }}</span>
                   <span class="lp-act-title">{{ inline_md(act.title) }}</span>
+                  {% if act.level and act.level != "fundamentos" %}<span class="lp-level-tag lp-level-tag-{{ act.level }}">{{ act.level|upper }}{% if item.optional_advanced %} · OPCIONAL{% endif %}</span>{% endif %}
                   {% if act.equipment %}<span class="lp-equip lp-equip-{{ act.equipment }}">{{ equipment_labels.get(act.equipment, act.equipment)|upper }}</span>{% endif %}
                   <span class="lp-act-state">{{ state_labels.get(st, st) }}</span>
                 </div>

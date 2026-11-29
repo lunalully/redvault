@@ -2,6 +2,7 @@
   "slug": "access-bfla-admin",
   "title": "O endpoint oculto",
   "codename": "GRIDLINE OPS",
+  "subtitle": "O endpoint oculto",
   "summary": "A Gridline esconde da UI uma exportação administrativa, mas nunca verifica o papel (role) do chamador no endpoint. Use a conta de analista com baixo privilégio para alcançar a exportação e capturar a vault note.",
   "category": "access",
   "difficulty": "easy",

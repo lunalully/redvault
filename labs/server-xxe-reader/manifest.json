@@ -2,6 +2,7 @@
   "slug": "server-xxe-reader",
   "title": "A entidade no pedido",
   "codename": "ORDERVAULT",
+  "subtitle": "A entidade no pedido",
   "summary": "A entrada de fornecedores do Ordervault faz parsing de XML com carregamento de DTD e resolução de entidades habilitados. Uma entidade externa declarada pode puxar um arquivo local para o documento parseado e devolvê-lo na resposta.",
   "category": "server",
   "difficulty": "medium",

@@ -2,6 +2,7 @@
   "slug": "logic-refund-abuse",
   "title": "Loop de reembolso",
   "codename": "REFUND LOOP",
+  "subtitle": "Loop de reembolso",
   "summary": "O setor de reembolsos credita o pedido mais recente a cada chamada e nunca marca esse pedido como reembolsado. Repita o reembolso e o saldo cresce até o vault pass ficar acessível.",
   "category": "logic",
   "difficulty": "medium",

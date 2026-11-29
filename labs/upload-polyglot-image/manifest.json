@@ -2,6 +2,7 @@
   "slug": "upload-polyglot-image",
   "title": "Galeria de fotos do Trailmark",
   "codename": "TRAILMARK",
+  "subtitle": "Galeria de fotos do Trailmark",
   "summary": "Uma galeria de diário de campo valida imagens apenas pelos magic bytes. Um polyglot GIF com uma cauda HTML e JavaScript passa na checagem, é armazenado e servido de volta a partir da origem da galeria como um documento renderizável que consegue ler o endpoint de sessão do curador.",
   "category": "upload",
   "difficulty": "hard",

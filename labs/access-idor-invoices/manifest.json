@@ -2,6 +2,7 @@
   "slug": "access-idor-invoices",
   "title": "Acesso sequencial",
   "codename": "BRIGHTLINE BILLING",
+  "subtitle": "Acesso sequencial",
   "summary": "A rota de faturas da Brightline verifica que você está logado, mas não que a fatura pertence a você. Enumere a referência sequencial de objeto e capture o registro interno de liquidação.",
   "category": "access",
   "difficulty": "beginner",

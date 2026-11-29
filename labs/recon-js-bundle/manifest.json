@@ -2,6 +2,7 @@
   "slug": "recon-js-bundle",
   "title": "Segredos no bundle",
   "codename": "ORBITAL UI",
+  "subtitle": "Segredos no bundle",
   "summary": "Um bundle JavaScript de produção carrega uma chave de serviço interna. Recupere-a, chame o endpoint interno e prove que a fronteira do front-end não é uma fronteira de segurança.",
   "category": "recon",
   "difficulty": "beginner",

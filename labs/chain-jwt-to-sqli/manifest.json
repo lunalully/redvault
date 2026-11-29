@@ -2,6 +2,7 @@
   "slug": "chain-jwt-to-sqli",
   "title": "Assinado para dentro do banco",
   "codename": "ORCHARD TENANCY",
+  "subtitle": "Assinado para dentro do banco",
   "summary": "O Orchard assina JWTs HS256 com um segredo que aparece na própria wordlist, e sua API de tenancy concatena a claim `sub` verificada dentro do SQL. Uma regra de borda bloqueia palavras-chave SQL na query string, então a injeção precisa viajar dentro de um token reassinado — e a tabela da equipe entrega a senha do admin.",
   "category": "chain",
   "difficulty": "hard",

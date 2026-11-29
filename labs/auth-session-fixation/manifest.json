@@ -2,6 +2,7 @@
   "slug": "auth-session-fixation",
   "title": "Fixada",
   "codename": "HELIOS DESK",
+  "subtitle": "Fixada",
   "summary": "A mesa de suporte aceita um ID de sessão fornecido pelo cliente e nunca o rotaciona após a autenticação. Plante uma sessão, deixe a vítima fazer login e reutilize o mesmo identificador.",
   "category": "auth",
   "difficulty": "medium",
