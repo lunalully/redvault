@@ -1,22 +1,22 @@
 {% extends "base.html" %}
 {% import "macros.html" as m %}
-{% block title %}{{ path.title }}{% endblock %}
-{% block crumb %}Progressão / {{ path.title }}{% endblock %}
-{% block page_title %}{{ path.title }}{% endblock %}
+{% block title %}{{ lab_path.title }}{% endblock %}
+{% block crumb %}Progressão / {{ lab_path.title }}{% endblock %}
+{% block page_title %}{{ lab_path.title }}{% endblock %}
 
 {% block content %}
-<a class="detail-back" href="/paths">{{ m.icon("arrow-left", 13) }} Todas as trilhas</a>
+<a class="detail-back" href="/paths">{{ m.icon("arrow-left", 13) }} Todas as trilhas de laboratório</a>
 
 <section class="path-hero">
   <div class="path-hero-copy">
     <div class="meta-row">
-      {{ m.difficulty_badge(path.difficulty, difficulty_labels[path.difficulty]) }}
-      <span class="tag">{{ m.icon("clock", 11) }} ~{{ path.estimated_hours }}h estimadas</span>
+      {{ m.difficulty_badge(lab_path.difficulty, difficulty_labels[lab_path.difficulty]) }}
+      <span class="tag">{{ m.icon("clock", 11) }} ~{{ lab_path.estimated_hours }}h estimadas</span>
       <span class="tag">{{ progress.total }} alvos</span>
     </div>
     <span class="eyebrow">Trilha de aprendizado</span>
-    <h2>{{ path.title }}</h2>
-    <p>{{ path.description }}</p>
+    <h2>{{ lab_path.title }}</h2>
+    <p>{{ lab_path.description }}</p>
     {% if prereq_paths %}
     <div class="path-prereqs">
       <span class="mono-label">Pré-requisitos</span>
@@ -52,14 +52,14 @@
     <li class="path-step {% if row.done %}done{% elif row.progress and row.progress.status == 'in_progress' %}progress{% endif %}">
       <span class="step-number" aria-hidden="true">{% if row.done %}{{ m.icon("check", 12) }}{% else %}{{ "%02d"|format(loop.index) }}{% endif %}</span>
       <div class="step-main">
-        <strong><a href="/{% if challenge.kind == 'challenge' %}challenges{% else %}machines{% endif %}/{{ challenge.slug }}">{{ challenge.title }}</a></strong>
-        <small>{{ challenge.category.name }} · {{ difficulty_labels[challenge.difficulty] }} · {{ challenge.xp }} XP · {{ challenge.estimated_minutes }} min</small>
+        <strong><a href="/lab/{{ challenge.slug }}">{{ challenge.codename or challenge.title }}</a></strong>
+        <small>{{ challenge.subtitle or challenge.title }} · {{ challenge.category.name if challenge.category else "Geral" }} · {{ difficulty_labels[challenge.difficulty] }} · {{ challenge.xp }} XP · {{ challenge.estimated_minutes }} min</small>
       </div>
       <div class="step-side">
         <span class="step-status">
           {% if row.done %}Concluído{% elif row.progress and row.progress.status == 'in_progress' %}Em andamento{% else %}Pendente{% endif %}
         </span>
-        <a class="icon-btn" href="/{% if challenge.kind == 'challenge' %}challenges{% else %}machines{% endif %}/{{ challenge.slug }}" aria-label="Abrir {{ challenge.title }}">{{ m.icon("chevron", 14) }}</a>
+        <a class="icon-btn" href="/lab/{{ challenge.slug }}" aria-label="Abrir {{ challenge.title }}">{{ m.icon("chevron", 14) }}</a>
       </div>
     </li>
     {% endfor %}

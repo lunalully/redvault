@@ -1,15 +1,15 @@
 {% extends "base.html" %}
 {% import "macros.html" as m %}
-{% block title %}Trilhas curadas{% endblock %}
-{% block crumb %}Progressão / Trilhas curadas{% endblock %}
-{% block page_title %}Trilhas de aprendizado{% endblock %}
+{% block title %}Trilhas de laboratório{% endblock %}
+{% block crumb %}Explorar / Trilhas{% endblock %}
+{% block page_title %}Trilhas de laboratório{% endblock %}
 
 {% block content %}
 <div class="catalog-head">
   <div>
     <span class="eyebrow">Progressão curada · {{ cards|length }} sequências</span>
     <h2>Siga um método, não um menu.</h2>
-    <p>Cada trilha é uma sequência deliberada de alvos que constrói uma capacidade. Os pré-requisitos são consultivos — você pode pular para onde quiser, mas a ordem foi desenhada para que o próximo desafio faça sentido.</p>
+    <p>Cada trilha é uma sequência deliberada de alvos que constrói uma capacidade. Os pré-requisitos são consultivos — você pode pular para onde quiser, mas a ordem foi desenhada para que o próximo desafio faça sentido. A visão por nível de experiência está em <a href="/trilhas">Trilhas</a>.</p>
   </div>
   <div class="catalog-summary">
     <div class="summary-stat"><strong>{{ cards|selectattr("progress.completed", "gt", 0)|list|length }}</strong><span>Em andamento</span></div>
@@ -63,24 +63,7 @@
     </div>
   </article>
   {% else %}
-  {{ m.empty_state("route", "Nenhuma trilha cadastrada", "Adicione content/paths.json com sequências curadas de desafios.", "", "") }}
+  {{ m.empty_state("route", "Nenhuma trilha cadastrada", "Adicione content/paths.json com sequências de laboratório.", "", "") }}
   {% endfor %}
 </div>
-
-<section class="section">
-  {{ m.section_head("Como usar as trilhas", "Recomendado, não obrigatório") }}
-  <div class="grid-3">
-    {% for kicker, title, text in [
-      ("01 / Sequência", "Siga a cadeia de dependência", "As trilhas vão dos fundamentos à exploração encadeada. Labs posteriores assumem o vocabulário e os hábitos construídos antes."),
-      ("02 / Estudo livre", "Quebre a ordem quando for útil", "Nada é travado à força. Se um alvo combina com sua pergunta atual, abra. A trilha lembra o seu progresso."),
-      ("03 / Evidência", "Explore primeiro, explique depois", "Antes de enviar a flag, registre a trust boundary, a request que a cruzou e a correção que você implementaria.")
-    ] %}
-    <div class="card" style="padding:var(--space-5)">
-      <span class="mono-label">{{ kicker }}</span>
-      <h3 class="t-h4" style="margin:var(--space-2) 0 var(--space-1)">{{ title }}</h3>
-      <p class="t-sm">{{ text }}</p>
-    </div>
-    {% endfor %}
-  </div>
-</section>
 {% endblock %}

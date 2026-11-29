@@ -114,11 +114,11 @@ def test_navigation_has_the_new_hierarchy(session):
 
 
 def test_legacy_routes_keep_working(session):
+    """As rotas antigas continuam acessíveis (detalhe) ou redirecionam (lista)."""
     client = session["client"]
     redirects = {
         "/challenges": "/desafios",
         "/machines": "/trilhas",
-        "/paths": "/trilhas",
         "/environments": "/ambientes",
         "/profile": "/perfil",
     }
@@ -126,6 +126,12 @@ def test_legacy_routes_keep_working(session):
         response = client.get(old, follow_redirects=False)
         assert response.status_code in (307, 308, 303), old
         assert response.headers["location"] == new, (old, response.headers.get("location"))
+    # /paths é a lista das trilhas de laboratório (compartilhada com /trilhas).
+    assert client.get("/paths", follow_redirects=False).status_code == 200
+    # Detalhes preservam o caminho antigo.
+    assert client.get("/challenges/recon-backup-vault").status_code == 200
+    assert client.get("/machines/machine-meridian-bank").status_code == 200
+    assert client.get("/paths/web-pentest-fundamentals").status_code == 200
 
 
 # ---------------------------------------------------------------------------

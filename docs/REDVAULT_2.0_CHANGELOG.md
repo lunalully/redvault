@@ -215,6 +215,12 @@ referências — sempre a partir do manifesto, sem inventar texto.
 - **CI** (`.github/workflows/tests.yml`): instala dependências, roda
   `python run_tests.py` e valida o currículo com
   `scripts/check_learning_paths.py`.
+- **Detalhe de trilha corrompido:** `/paths/<slug>` renderizava
+  `&lt;built-in method title of str object&gt;` porque a rota passava `path` (a
+  trilha) e o template reescrevia `path.title` → `path_item.title` e `path.` →
+  `lab_path.` sobre a *string* do nome do arquivo. O detalhe passou a receber
+  `lab_path` e o índice de `/paths` voltou a existir (lista das trilhas de
+  laboratório, com o codinome de cada alvo no percurso).
 
 ## 14. Arquivos criados
 

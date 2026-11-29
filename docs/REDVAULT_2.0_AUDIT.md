@@ -365,6 +365,7 @@ campo ausente como `challenge`, o que é correto, mas deixa a intenção implíc
 | 3 | alta | Sala do laboratório em 7 etapas com bloco "Entenda" e debrief |
 | 4 | alta | Navegação por produto (Painel, Desafios, Trilhas, Aprendizagem, Ambientes, Conquistas, Perfil, Biblioteca) |
 | 5 | alta | Onboarding por nível de experiência (4 níveis) sem bloquear conteúdo |
+| 5b | média | `/paths/<slug>` renderizava `<built-in method title of str object>`: a rota passava `path` (a trilha) e o template de detalhe usava `path` como prefixo de URL, apagando o objeto |
 | 6 | média | Skill matrix derivada de laboratórios concluídos |
 | 7 | média | Página de conquistas e escada de níveis |
 | 8 | média | Filtro e marcação de nível dentro dos programas |

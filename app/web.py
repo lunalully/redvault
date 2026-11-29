@@ -376,9 +376,19 @@ async def lab_page(request: Request, slug: str, db: Session = Depends(get_db)):
 # ---------------------------------------------------------------------------
 
 @router.get("/paths", response_class=HTMLResponse)
-async def paths_index() -> RedirectResponse:
-    # Curated lab sequences now live on /trilhas, together with the programs.
-    return RedirectResponse("/trilhas", status_code=308)
+async def paths_index(request: Request, db: Session = Depends(get_db)):
+    # Trilhas de laboratório: o índice novo é /trilhas, onde elas convivem com
+    # os programas. Esta página mantém o acesso direto (e os links antigos).
+    user = current_user(request, db)
+    if not user:
+        return RedirectResponse("/login?next=/paths", status_code=303)
+    from .journey import order_lab_cards
+
+    cards = [
+        {"path": path, "progress": path_progress(db, user, path)}
+        for path in db.scalars(select(Path).order_by(Path.sort_order)).all()
+    ]
+    return render(request, db, "paths.html", user, "paths", cards=order_lab_cards(cards), card_progress=None)
 
 
 @router.get("/paths/{slug}", response_class=HTMLResponse)
@@ -410,7 +420,7 @@ async def path_detail(request: Request, slug: str, db: Session = Depends(get_db)
     related = [p for p in all_paths if p.id != path.id][:3]
     return render(
         request, db, "path_detail.html", user, "paths",
-        path=path, progress=progress, items=items, prereq_paths=prereq_paths, related=related,
+        lab_path=path, progress=progress, items=items, prereq_paths=prereq_paths, related=related,
     )
 
 
