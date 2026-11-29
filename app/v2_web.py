@@ -453,6 +453,28 @@ async def profile_onboarding(request: Request):
 # Ambientes
 # ---------------------------------------------------------------------------
 
+@router.get("/biblioteca", response_class=HTMLResponse)
+async def library_alias(request: Request, db: Session = Depends(get_db)):
+    """Alias pt-BR da biblioteca técnica (a rota canônica continua /kb)."""
+    from .kb_views import library_home
+
+    return library_home(request, db, q="", group="", tag="")
+
+
+@router.get("/biblioteca/payloads", response_class=HTMLResponse)
+async def library_payloads_alias(request: Request, db: Session = Depends(get_db)):
+    from .kb_views import payload_library
+
+    return payload_library(request, db, q="", language="", technique="", page=1)
+
+
+@router.get("/biblioteca/fontes", response_class=HTMLResponse)
+async def library_sources_alias(request: Request, db: Session = Depends(get_db)):
+    from .kb_views import sources_page
+
+    return sources_page(request, db)
+
+
 @router.get("/ambientes")
 async def environments_alias(request: Request, db: Session = Depends(get_db)):
     from .lab_manager import lab_manager

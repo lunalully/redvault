@@ -197,6 +197,25 @@ referências — sempre a partir do manifesto, sem inventar texto.
   o painel lateral e transforma a barra de etapas em navegação horizontal.
 - Tabelas de histórico com scroll horizontal acessível.
 
+## 13.1 Correções encontradas durante a validação
+
+- **Alias pt-BR da biblioteca** (`/biblioteca`, `/biblioteca/payloads`,
+  `/biblioteca/fontes`) — a navegação apontava para essas rotas e recebia 404
+  quando a base de conhecimento estava instalada.
+- **Referência de currículo quebrada:** `active-directory-pentesting` aponteava
+  para o documento `…-ad-certificates-2`, que não existe na HackTricks; com a
+  base importada o seed abortava a carga das 18 trilhas. Corrigido para
+  `…-ad-certificates-account-persistence` (também no gerador
+  `scripts/build_path_ad.py`). Validação: 1.282 documentos, 0 referências
+  quebradas.
+- **"Em andamento" honesto:** dicas vivem em `HintUnlock`, não no `Progress`;
+  um alvo em que só se abriu uma dica agora conta como atividade real.
+- **Testes ajustados ao novo layout** (rótulos e rotas), sem enfraquecer
+  nenhuma verificação.
+- **CI** (`.github/workflows/tests.yml`): instala dependências, roda
+  `python run_tests.py` e valida o currículo com
+  `scripts/check_learning_paths.py`.
+
 ## 14. Arquivos criados
 
 | Arquivo | Papel |

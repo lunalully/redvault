@@ -56,13 +56,13 @@
 </section>
 
 <nav class="room-steps" aria-label="Etapas do laboratório">
-  <a href="#etapa-briefing">{{ m.icon("file", 12) }} <span>Briefing</span></a>
-  <a href="#etapa-learn">{{ m.icon("book", 12) }} <span>Entenda</span></a>
-  <a href="#etapa-explore">{{ m.icon("terminal", 12) }} <span>Explore</span></a>
-  <a href="#etapa-execute">{{ m.icon("flag", 12) }} <span>Execute</span></a>
-  <a href="#etapa-hints">{{ m.icon("unlock", 12) }} <span>Hints</span></a>
-  <a href="#etapa-validate">{{ m.icon("check-circle", 12) }} <span>Valide</span>{% if completed %}<i class="done"></i>{% endif %}</a>
-  <a href="#etapa-debrief">{{ m.icon("brain", 12) }} <span>Debrief</span>{% if debrief_unlocked %}<i class="done"></i>{% endif %}</a>
+  <a href="#etapa-briefing"><b class="room-step-num">1</b>{{ m.icon("file", 12) }} <span>Briefing</span></a>
+  <a href="#etapa-learn"><b class="room-step-num">2</b>{{ m.icon("book", 12) }} <span>Entenda</span></a>
+  <a href="#etapa-explore"><b class="room-step-num">3</b>{{ m.icon("terminal", 12) }} <span>Explore</span></a>
+  <a href="#etapa-execute"><b class="room-step-num">4</b>{{ m.icon("flag", 12) }} <span>Execute</span></a>
+  <a href="#etapa-hints"><b class="room-step-num">5</b>{{ m.icon("unlock", 12) }} <span>Hints</span></a>
+  <a href="#etapa-validate"><b class="room-step-num">6</b>{{ m.icon("check-circle", 12) }} <span>Valide</span>{% if completed %}<i class="done"></i>{% endif %}</a>
+  <a href="#etapa-debrief"><b class="room-step-num">7</b>{{ m.icon("brain", 12) }} <span>Debrief</span>{% if debrief_unlocked %}<i class="done"></i>{% endif %}</a>
 </nav>
 
 {% if completed %}

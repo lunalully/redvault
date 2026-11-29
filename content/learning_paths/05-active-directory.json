@@ -451,7 +451,7 @@
               "kind": "theory",
               "title": "Certificados do AD — parte 2",
               "estimated_minutes": 25,
-              "kb_slug": "ht-windows-hardening-active-directory-methodology-ad-certificates-2",
+              "kb_slug": "ht-windows-hardening-active-directory-methodology-ad-certificates-account-persistence",
               "equipment": "software"
             },
             {

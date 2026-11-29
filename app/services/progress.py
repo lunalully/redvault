@@ -261,6 +261,7 @@ def stats_for(db: Session, user: User) -> dict:
         "completed_items": len(completed),
         "completion_rate": round(len(completed) / len(challenges) * 100) if challenges else 0,
         "xp": total_xp,
+        "xp_next_level_at": next_floor if next_floor > floor else None,
         "level": level,
         "level_title": title,
         "level_description": description,

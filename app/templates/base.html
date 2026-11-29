@@ -6,7 +6,8 @@
 {% set nav_ach = path.startswith(("/conquistas", "/achievements")) %}
 {% set nav_profile = path.startswith(("/perfil", "/profile", "/settings")) %}
 {% set nav_labs = path.startswith("/ambientes") or path.startswith("/environments") %}
-{% set nav_library = path.startswith(("/biblioteca", "/kb", "/academy")) %}
+{% set nav_library = path.startswith(("/biblioteca", "/kb")) %}
+{% set nav_academy = path.startswith("/academy") %}
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -91,7 +92,7 @@
         <a class="nav-item tooltip {% if nav_library %}active{% endif %}" href="/biblioteca" data-tip="Biblioteca técnica" {% if nav_library %}aria-current="page"{% endif %}>
           {{ m.icon("books", 18) }}<span>Biblioteca técnica</span>
         </a>
-        <a class="nav-item tooltip {% if path.startswith('/academy') %}active{% endif %}" href="/academy" data-tip="Academy" {% if path.startswith('/academy') %}aria-current="page"{% endif %}>
+        <a class="nav-item tooltip {% if nav_academy %}active{% endif %}" href="/academy" data-tip="Academy" {% if nav_academy %}aria-current="page"{% endif %}>
           {{ m.icon("book", 18) }}<span>Academy</span>
         </a>
         <a class="nav-item tooltip {% if path == '/settings' %}active{% endif %}" href="/settings" data-tip="Configurações" {% if path == '/settings' %}aria-current="page"{% endif %}>

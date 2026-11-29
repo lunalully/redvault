@@ -601,7 +601,7 @@ def test_dedicated_lab_pages_are_full_screen(session):
     assert '<aside class="sidebar"' not in challenge.text
     # The room page does not link to itself, and its top bar has real exits.
     assert 'href="/lab/access-idor-invoices"' not in challenge.text
-    assert 'href="/challenges"' in challenge.text
+    assert 'href="/desafios"' in challenge.text
     assert 'href="/"' in challenge.text
     assert "Página do laboratório" not in challenge.text
 

@@ -207,7 +207,7 @@ m2 = mod(
                 act("ad-m2-u1-kb-certs", "theory", "Certificados do AD — visão geral",
                     kb=AD + "ad-certificates", minutes=35),
                 act("ad-m2-u1-kb-certs2", "theory", "Certificados do AD — parte 2",
-                    kb=AD + "ad-certificates-2", minutes=25),
+                    kb=AD + "ad-certificates-account-persistence", minutes=25),
                 act("ad-m2-u1-kb-esc", "theory", "Escalada de domínio via certificados",
                     kb=AD + "ad-certificates-domain-escalation", minutes=90),
                 act("ad-m2-u1-kb-certtheft", "theory", "Roubo de certificado",

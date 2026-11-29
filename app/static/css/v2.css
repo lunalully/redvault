@@ -429,6 +429,7 @@ html.is-collapsed .nav-search span, html.is-collapsed .nav-search kbd { display:
 }
 .room-steps a:hover, .room-steps a:focus-visible { background: var(--surface-3); color: var(--text); }
 .room-steps a i.done { width: 6px; height: 6px; border-radius: 50%; background: var(--green-400); display: inline-block; }
+.room-step-num { display: none; }
 .room-flash { margin-bottom: var(--space-4); }
 
 .room-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--space-4); align-items: start; }
@@ -1003,8 +1004,14 @@ html.is-collapsed .nav-search span, html.is-collapsed .nav-search kbd { display:
   .room-summary { flex-direction: column; align-items: stretch; gap: var(--space-3); }
   .room-facts { min-width: 0; }
   .room-steps { gap: 2px; padding: var(--space-1); }
-  .room-steps a { flex: 1 0 auto; justify-content: center; }
-  .room-steps a i.done { position: absolute; top: 4px; right: 5px; }
+  .room-steps a { flex: 1 0 auto; justify-content: center; position: relative; }
+  .room-steps a i.done { position: absolute; top: 3px; right: 3px; width: 5px; height: 5px; }
+  .room-step-num {
+    position: absolute; bottom: 2px; right: 5px;
+    font-family: var(--font-mono); font-size: 9px; font-weight: 500;
+    color: var(--text-faint); line-height: 1;
+  }
+  .room-steps a svg { margin-bottom: 4px; }
   .room-badges { row-gap: var(--space-2); }
   .room-panel-head { flex-wrap: wrap; }
   .room-explore .btn-row .btn { flex: 1 1 auto; }

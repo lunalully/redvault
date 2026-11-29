@@ -12,6 +12,26 @@ O REDVAULT é uma plataforma para estudar red team na prática. Você abre o nav
 
 Tudo funciona local, sem login, sem nuvem e sem custo. Você liga a plataforma, escolhe por onde começar e vai.
 
+> **REDVAULT 2.0.** A plataforma foi reorganizada em torno de quatro perguntas: *onde eu parei?*, *o que estudar agora?*, *por que essa falha existe?* e *quais habilidades eu já pratiquei?* Comece pelo [guia de navegação](#navegação) e leia a [auditoria](docs/REDVAULT_2.0_AUDIT.md) e o [registro de mudanças](docs/REDVAULT_2.0_CHANGELOG.md).
+
+## Navegação
+
+| Seção | O que faz |
+| --- | --- |
+| **Painel** (`/`) | continuar de onde parou, estatísticas reais, recomendações por nível, último debrief |
+| **Desafios** (`/desafios`) | catálogo dos 89 alvos com busca e filtros por disciplina, dificuldade, nível e tag |
+| **Trilhas** (`/trilhas`) | 10 sequências de laboratório e os 18 programas, organizados por nível |
+| **Aprendizagem** (`/aprendizagem`) | os quatro níveis (New Recruit → Elite Operator) e o currículo de cada um |
+| **Ambientes** (`/ambientes`) | labs no ar, reset, parada e histórico |
+| **Conquistas** (`/conquistas`) | conquistas, XP e os 8 níveis |
+| **Perfil** (`/perfil`) | matriz de habilidades, recomendações e atividade |
+| **Biblioteca** (`/biblioteca`, alias pt-BR de `/kb`) | documentação técnica com busca |
+
+Cada laboratório (`/lab/<slug>`) abre uma sala em sete etapas: **briefing →
+entenda antes de atacar → explore → execute → hints → valide → debrief**. O
+debrief explica causa raiz, impacto e correção — e só aparece depois que o
+alvo é resolvido.
+
 ![Painel do REDVAULT](docs/images/painel.jpg)
 
 ## Números do projeto
@@ -51,16 +71,18 @@ O catálogo tem **97 alvos**: **89 desafios** e **8 máquinas**. Os desafios cob
 
 As 8 máquinas são cenários maiores, com começo, meio e fim. Cada uma tem três flags, uma de usuário, uma de API e uma de root, e exige encadear várias falhas até o objetivo final.
 
-| Máquina | Categoria | Foco |
-| --- | --- | --- |
-| Meridian Bank | Autenticação | JWT, IDOR, command injection |
-| Nexus Commerce | Encadeamento | acesso a objetos, escalação de privilégio |
-| Horizon Health | Encadeamento | avaliação multietapa no estilo healthcare |
-| Atlas HR | Encadeamento | portal de RH, invoices, conversor de arquivos |
-| Finch Support | Encadeamento | backup de onboarding, BOLA, reset flow |
-| Harbor Claims | Encadeamento | portal de seguros, material de migração exposto |
-| Orbit Console | Encadeamento | console SaaS, secret JWT vazado, SSRF |
-| Wayline Logistics | Encadeamento | docs de API, SSRF, command injection |
+| Codinome | Subtítulo | Categoria | Foco |
+| --- | --- | --- | --- |
+| MERIDIAN | Meridian Bank | Autenticação | JWT, IDOR, command injection |
+| NEXUS | Nexus Commerce | Encadeamento | acesso a objetos, escalação de privilégio |
+| HORIZON | Horizon Health | Encadeamento | avaliação multietapa no estilo healthcare |
+| ATLAS HR | Atlas HR | Encadeamento | portal de RH, invoices, conversor de arquivos |
+| FINCH | Finch Support | Encadeamento | backup de onboarding, BOLA, reset flow |
+| HARBOR | Harbor Claims | Encadeamento | portal de seguros, material de migração exposto |
+| ORBIT | Orbit Console | Encadeamento | console SaaS, secret JWT vazado, SSRF |
+| WAYLINE | Wayline Logistics | Encadeamento | docs de API, SSRF, command injection |
+
+Cada alvo tem um **codinome** memorável (SCOUT SEARCH, PRISM ARCHIVE, TOKENFORGE…) e um **subtítulo técnico**. Os identificadores internos (`slug`) não mudam: progresso, flags, dicas e links continuam válidos. O catálogo completo, alvo por alvo, está na [auditoria](docs/REDVAULT_2.0_AUDIT.md#34-ficha-por-alvo-nome-atual-id-categoria-dificuldade-execução-validação).
 
 Em **57 alvos**, a flag só é aceita depois que o objetivo real é cumprido. O lab precisa registrar um callback de verdade antes de a plataforma validar o valor, então não adianta tentar atalho.
 
@@ -158,7 +180,7 @@ python3 run_tests.py                  # a suíte inteira, cada módulo em seu pr
 python3 -m pytest tests/test_labs.py -q
 ```
 
-São **199 testes** em 9 módulos: testes de exploit contra cada lab, testes de plataforma, biblioteca, trilhas, modo LAN e tráfego. Os testes de plataforma usam um banco temporário e não tocam no seu progresso.
+São **206 testes** em 10 módulos: testes de exploit contra cada lab, testes de plataforma, testes da camada 2.0 (onboarding, recomendações, matriz de habilidades, salas e debrief), biblioteca, trilhas, modo LAN e tráfego. Os testes de plataforma usam um banco temporário e não tocam no seu progresso.
 
 ## Estrutura do projeto
 

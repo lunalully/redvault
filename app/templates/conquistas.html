@@ -15,7 +15,7 @@
     </div>
     <div class="bar bar-xp"><span style="width: {{ stats.level_percent }}%"></span></div>
     <div class="ach-xp-foot">
-      <span>faltam {{ stats.level_next - xp if stats.level_next > stats.level_floor else 0 }} XP para o próximo nível</span>
+      <span>{% if stats.xp_next_level_at %}faltam {{ stats.xp_next_level_at - xp }} XP para o próximo nível{% else %}nível máximo alcançado{% endif %}</span>
       <span class="mono">{{ stats.level_floor }} → {{ stats.level_next if stats.level_next > stats.level_floor else "máx" }}</span>
     </div>
   </div>
